@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulado HAS · Residência</title>
+<meta name="claude:search" content="Simulado interativo de 100 questões sobre hipertensão arterial sistêmica para residência médica, com questões no estilo ENAMED e Santa Casa BH. O estudante responde em modo estudo ou prova, lê mini-aulas comentadas, revisa erros e favoritas e vê relatório por unidade. Visual sóbrio de plataforma médica, em português. Também chamado de banco de questões, quiz ou caderno de exercícios.">
+<style>
+/* VOICE: clínico, calmo, objetivo — plataforma de estudo médico
+   IDEA: prontuário/ficha de prova — cartões limpos, régua de progresso como esfigmomanômetro
+   PICTURE: o próprio simulador (questão, alternativas, mini-aula)
+   COLOUR and TYPE: branco + carmim (PA) + azul-ardósia; fontes do sistema (offline)
+   LAYOUT: coluna única de leitura até 760px; grade de unidades na tela inicial */
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f4,#121416);--card:light-dark(#ffffff,#1b1e22);--ink:light-dark(#1b1f24,#e9e7e3);--mute:light-dark(#5c6470,#a3a9b1);--line:light-dark(#e2dfda,#2d3238);--red:light-dark(#a3162f,#ff7a8e);--redbg:light-dark(#fbeaed,#3a1a20);--blue:light-dark(#24496b,#8cb8e0);--bluebg:light-dark(#e8eff6,#1a2a3a);--ok:light-dark(#1d6b3f,#7fd6a3);--okbg:light-dark(#e6f3ec,#173426);--warn:light-dark(#8a5a00,#f2c66d);--warnbg:light-dark(#fdf3dc,#3a2f14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0 0 .4em}h1{font-size:clamp(28px,6vw,42px)}h2{font-size:22px}h3{font-size:17px}
+.wrap{max-width:820px;margin:0 auto;padding:16px max(4vw,14px) 80px}
+button,select{font:inherit;color:inherit}
+.btn{min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}.btn.s{background:var(--bluebg);border-color:transparent;color:var(--blue)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.mute{color:var(--mute)}.sm{font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--bluebg);color:var(--blue);font-weight:600}
+.tag.r{background:var(--redbg);color:var(--red)}.tag.y{background:var(--warnbg);color:var(--warn)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+.hero{background:var(--red);color:#fff;padding:28px max(4vw,14px) 24px}
+.hero .in{max-width:820px;margin:0 auto}
+.hero p{margin:.3em 0;opacity:.95}
+.gauge{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.gauge div{font-size:14px}.gauge b{display:block;font-size:28px;line-height:1.1}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px}
+.unit{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer}
+.unit input{width:20px;height:20px;margin-top:2px;accent-color:var(--red);flex:none}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--red)}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;min-height:44px;border:0;background:var(--card);cursor:pointer;font-weight:600;padding:8px}
+.seg button[aria-pressed=true]{background:var(--blue);color:var(--card)}
+select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}td.n{text-align:right;white-space:nowrap}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-weight:600}.stack td:empty{display:none}}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+</style>
+<header class="hero" id="hero"><div class="in">
+<h1>Hipertensão Arterial Sistêmica</h1>
+<p>Simulado comentado de nível residência — ENAMED e Santa Casa BH · versão 2</p>
+<p class="sm">Base: “HAS — Guia Estratégico para Residência Médica” (dez/2026), alinhado à Diretriz Brasileira de Hipertensão Arterial 2025.</p>
+<div class="gauge"><div><b>8</b>unidades</div><div><b>100</b>questões</div><div><b id="hDone">0</b>respondidas</div><div><b id="hPct">—</b>acertos na 1ª tentativa</div></div>
+</div></header>
+<main class="wrap" id="app" aria-live="polite"></main>
+<div id="modal" role="dialog" aria-modal="true" hidden></div>
+<style>
+.qhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.stem{font-size:17px;margin:10px 0 14px;white-space:pre-line}
+.opt{display:flex;gap:12px;width:100%;text-align:left;padding:12px;margin:8px 0;border:2px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;min-height:52px;font-weight:400}
+.opt .L{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--bluebg);color:var(--blue)}
+.opt[aria-pressed=true]{border-color:var(--blue)}.opt[aria-pressed=true] .L{background:var(--blue);color:var(--card)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.bad{border-color:var(--red);background:var(--redbg)}
+.opt .st{display:block;font-weight:800;font-size:13px;margin-top:4px}
+.conf{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.conf button{min-height:40px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.conf button[aria-pressed=true]{background:var(--warnbg);border-color:var(--warn);color:var(--warn);font-weight:700}
+.nav{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 0;display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;z-index:2}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.grid button{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700;position:relative}
+.grid .a{background:var(--bluebg);color:var(--blue)}.grid .k{background:var(--okbg);color:var(--ok)}.grid .x{background:var(--redbg);color:var(--red)}
+.grid .cur{outline:3px solid var(--ink)}.grid .m::after{content:"";position:absolute;top:3px;right:3px;width:8px;height:8px;border-radius:50%;background:var(--warn)}
+.lesson h4{margin:14px 0 4px;font-size:15px;color:var(--blue)}.lesson p{margin:0 0 6px}
+.verdict{padding:12px;border-radius:10px;font-weight:700;margin:10px 0}.verdict.ok{background:var(--okbg);color:var(--ok)}.verdict.bad{background:var(--redbg);color:var(--red)}
+.ana{border-left:4px solid var(--line);padding:4px 10px;margin:6px 0}.ana.c{border-color:var(--ok)}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px;z-index:9}
+#modal[hidden]{display:none}#modal .box{background:var(--card);border-radius:14px;padding:18px;max-width:460px;width:100%}
+textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px}
+</style>
+<script>
+window.QB=[];function Q(o){window.QB.push(o)}
+// Unidade 1 — Fundamentos e fisiopatologia (6)
+Q({id:"A01-Q01",a:1,sub:"Rigidez arterial × resistência periférica",comp:"Mecanismo → escolha terapêutica",est:"Base",cog:"N",passos:2,
+q:"Dois pacientes têm a mesma PA média. Paciente 1: 24 anos, obeso, PA 148/104 mmHg, FC 92 bpm. Paciente 2: 79 anos, PA 182/70 mmHg, FC 64 bpm, sem ortostatismo. Qual análise sobre o mecanismo predominante e sua implicação está correta?",
+o:[["No paciente 2 predomina rigidez aórtica: pressão de pulso alargada é risco, e BCC ou tiazídico são opções.","Correta. PAS alta com PAD baixa e pressão de pulso de 112 mmHg é o padrão da aorta rígida; BCC e tiazídico funcionam bem nesse perfil."],
+["No paciente 2 predomina aumento do débito cardíaco, e a PAD baixa indica que o risco cardiovascular dele é menor.","Errada. A FC de 64 não sugere estado hiperdinâmico, e PAD baixa com PAS alta é marcador de risco, não de proteção."],
+["No paciente 1 predomina rigidez aórtica, pois a PAD acima de 100 reflete perda de complacência dos grandes vasos.","Errada. PAD elevada no jovem reflete resistência arteriolar; a rigidez aórtica baixa a PAD."],
+["Nos dois predomina a resistência arteriolar, já que a PA média é igual e o mecanismo é o mesmo em qualquer idade.","Errada. A mesma PA média pode resultar de padrões diferentes; idade e pressão de pulso separam os mecanismos."]],c:0,
+res:"O idoso tem HAS sistólica isolada por rigidez aórtica; a pressão de pulso alargada é marcador de risco.",
+conc:"PA = DC × RVP. A PAD depende sobretudo da resistência arteriolar (jovem); a PAS depende da rigidez da aorta, que aumenta com a idade e alarga a pressão de pulso.",
+rac:"1) Calcule a pressão de pulso: paciente 1 = 44; paciente 2 = 112. 2) Pressão de pulso alargada no idoso = rigidez. 3) PAD alta no jovem = resistência arteriolar. 4) A FC normal afasta estado hiperdinâmico. A obesidade do paciente 1 é dado verdadeiro, mas não muda o mecanismo hemodinâmico perguntado.",
+pista:"PAD 70 com PAS 182 aos 79 anos.",
+muda:"Se o idoso tivesse sopro diastólico aórtico, a insuficiência aórtica entraria no diferencial da pressão de pulso alargada.",
+cmp:"HAS diastólica do jovem (resistência) × HAS sistólica isolada do idoso (rigidez).",
+arm:"Achar que PAD baixa no idoso significa risco menor.",
+regra:"Pressão de pulso alargada = rigidez arterial = risco.",
+apl:"No idoso, o tratamento precisa considerar ortostatismo: medir a PA em pé antes de intensificar.",
+bc:"Treina interpretar números do enunciado antes de escolher a conduta, como fazem os casos do ENAMED.",
+f:"Guia HAS, cap. 2, p. 4"});
+
+Q({id:"A01-Q02",a:1,sub:"Angioedema por IECA",comp:"Mecanismo → segurança",est:"ENAMED",cog:"A",passos:2,
+q:"Mulher de 52 anos, hipertensa e diabética com albuminúria de 180 mg/g, usa enalapril 20 mg 12/12 h há 8 meses. Chega ao pronto-atendimento com edema de lábios e língua, sem urticária nem prurido, iniciado há 3 horas. Após estabilização, qual é o plano para a hipertensão?",
+o:[["Manter o enalapril com anti-histamínico profilático, já que o quadro surgiu só após 8 meses de uso.","Errada. O angioedema do IECA é mediado por bradicinina, não por histamina, e pode surgir após meses de uso."],
+["Suspender o IECA de forma definitiva e reavaliar com cautela a troca por BRA, mantendo a nefroproteção.","Correta. Angioedema contraindica o IECA; o BRA não acumula bradicinina e pode ser considerado com cautela."],
+["Trocar o enalapril por captopril, de meia-vida mais curta, e manter o bloqueio do SRAA pela albuminúria.","Errada. O efeito é de classe; qualquer IECA pode repetir o angioedema."],
+["Associar losartana em dose baixa ao enalapril e reduzir a dose do IECA para diminuir a bradicinina.","Errada. IECA + BRA é proscrito e manter o IECA mantém o risco de novo angioedema."]],c:1,
+res:"Angioedema contraindica o IECA de forma definitiva; o BRA pode ser considerado com cautela para manter a nefroproteção.",
+conc:"A ECA converte angiotensina I em II e degrada a bradicinina. O IECA acumula bradicinina, que causa tosse e angioedema. O BRA age no receptor AT1 e não interfere na bradicinina.",
+rac:"1) Edema de lábio e língua sem urticária em uso de IECA: angioedema por bradicinina. 2) Contraindicação ao IECA. 3) A albuminúria exige manter o bloqueio do SRAA, logo avalia-se o BRA com cautela. O tempo de 8 meses é distrator: o angioedema não é só precoce.",
+pista:"Ausência de urticária e prurido.",
+muda:"Se fosse só tosse seca, bastaria trocar por BRA sem a mesma preocupação de segurança.",
+cmp:"Angioedema por bradicinina (IECA) × angioedema histaminérgico (urticária, prurido, responde a anti-histamínico).",
+arm:"Trocar por outro IECA ou associar IECA + BRA.",
+regra:"Angioedema com IECA: nunca mais IECA.",
+apl:"Se o BRA for contraindicado, a nefroproteção pode ser complementada com iSGLT2.",
+bc:"Exige saber o mecanismo para descartar alternativas que parecem conservadoras.",
+f:"Guia HAS, cap. 2, p. 5; cap. 6, p. 8"});
+
+Q({id:"A01-Q03",a:1,sub:"IECA/BRA na hipovolemia",comp:"Hemodinâmica glomerular",est:"ENAMED",cog:"N",passos:3,
+q:"Homem de 68 anos, hipertenso e diabético, usa losartana 100 mg e hidroclorotiazida 25 mg. Há 4 dias tem diarreia e vômitos. PA 104/62 mmHg, mucosas secas. Creatinina 2,1 mg/dL (basal 1,0), K 5,8 mEq/L. Qual explicação e conduta são mais adequadas?",
+o:[["Nefropatia diabética em progressão; manter os dois fármacos, que protegem o rim, e solicitar biópsia renal.","Errada. A queda abrupta com desidratação é hemodinâmica, não progressão crônica, e manter os fármacos agrava a LRA."],
+["Estenose bilateral de artéria renal revelada pelo BRA; manter a losartana e pedir arteriografia de urgência.","Errada. O BRA é usado há tempo; o gatilho atual é a hipovolemia, e manter a losartana com K 5,8 é inseguro."],
+["Hipovolemia com TFG dependente de angiotensina II; suspender losartana e diurético, hidratar e reavaliar.","Correta. Na hipovolemia a angiotensina II sustenta a filtração; bloqueá-la e manter o diurético derruba a TFG."],
+["Hipercalemia por excesso de potássio na dieta; trocar a losartana por enalapril e manter a hidroclorotiazida.","Errada. IECA tem o mesmo efeito renal do BRA, e o problema central é a perfusão renal."]],c:2,
+res:"Hipovolemia + BRA + diurético: lesão renal aguda hemodinâmica e hipercalemia. Suspender ambos, hidratar e reavaliar.",
+conc:"A angiotensina II contrai a arteríola eferente e mantém a pressão de filtração quando a perfusão cai. IECA/BRA dilatam a eferente: protegem o rim proteinúrico, mas reduzem a TFG quando o rim depende da angiotensina II (hipovolemia, estenose bilateral).",
+rac:"1) Diarreia, vômitos, PA baixa, mucosas secas: hipovolemia. 2) Creatinina dobrou: LRA pré-renal. 3) BRA impede a compensação pela eferente; o diurético piora o volume. 4) Conduta: suspender e repor volume.",
+pista:"Mucosas secas e PA 104/62 em hipertenso.",
+muda:"Se o paciente estivesse congesto (estase jugular, estertores), não se hidrataria: diurético EV seria a conduta.",
+cmp:"LRA hipovolêmica (hidratar, suspender SRAA/diurético) × LRA hipervolêmica (diurético EV).",
+arm:"Manter o BRA 'porque protege o rim' em qualquer situação.",
+regra:"Doente agudo desidratado: pausar IECA/BRA e diurético.",
+apl:"Após recuperação, reintroduzir a losartana com K e creatinina em 1–2 semanas.",
+bc:"Caso integrado (DM, HAS, LRA) em que o fármaco protetor vira causa de dano.",
+f:"Guia HAS, cap. 2, p. 5; cap. 8, p. 12"});
+
+Q({id:"A01-Q04",a:1,sub:"Autorregulação cerebral",comp:"Mecanismo → complicação iatrogênica",est:"Base",cog:"N",passos:2,
+q:"Hipertenso crônico de 61 anos chega confuso, com PA de 224/132 mmHg e papiledema. O plantonista infunde nitroprussiato em dose alta e, em 30 minutos, a PA cai para 118/72 mmHg. O paciente fica sonolento e surge hemiparesia esquerda. Qual a explicação mais provável?",
+o:[["Hemorragia cerebral precipitada pelo nitroprussiato, que aumenta o fluxo cerebral e rompe microaneurismas.","Errada. A complicação veio da queda da pressão, não de aumento de fluxo; o quadro é isquêmico."],
+["Isquemia cerebral por queda abaixo do limite inferior da autorregulação, que está desviado para a direita.","Correta. No hipertenso crônico a autorregulação se adapta a pressões altas; uma PA 'normal' passa a ser hipoperfusão."],
+["Intoxicação por tiocianato, que causa déficit focal agudo nos primeiros 30 minutos de infusão.","Errada. A toxicidade por cianeto/tiocianato ocorre em uso prolongado ou na DRC, não em 30 minutos."],
+["Progressão natural da encefalopatia hipertensiva, que ocorre apesar de qualquer redução da PA.","Errada. O déficit surgiu após a queda brusca, relação temporal típica de hipoperfusão iatrogênica."]],c:1,
+res:"Queda brusca da PA no hipertenso crônico provocou isquemia cerebral.",
+conc:"A curva de autorregulação do hipertenso crônico está desviada para a direita. Por isso, nas emergências, reduz-se a PA média em até 25% na primeira hora.",
+rac:"1) Emergência (encefalopatia, papiledema). 2) Redução de ~45% em 30 minutos. 3) Déficit novo após a queda: hipoperfusão.",
+pista:"Relação temporal entre a queda da PA e o déficit.",
+muda:"Numa dissecção de aorta, a queda rápida para PAS 100–120 seria a meta, não um erro.",
+cmp:"Regra geral (≤ 25% na 1ª hora) × dissecção (PAS 100–120 em 20 min).",
+arm:"Achar que baixar rápido é sempre melhor numa emergência.",
+regra:"Emergência sem condição específica: ≤ 25% na 1ª h → 160/100–110 em 2–6 h → normal em 24–48 h.",
+apl:"O mesmo raciocínio contraindica nifedipino sublingual.",
+bc:"Pede reconhecer o erro de conduta a partir da evolução descrita.",
+f:"Guia HAS, cap. 2, p. 5; cap. 7, p. 10–11"});
+
+Q({id:"A01-Q05",a:1,sub:"Aldosterona e potássio",comp:"Mecanismo → efeito adverso",est:"ENAMED",cog:"A",passos:2,
+q:"Homem de 70 anos com IC de fração reduzida e DRC (TFG 38) usa enalapril, carvedilol, espironolactona 50 mg e furosemida. Iniciou ibuprofeno há 10 dias por gonalgia. Potássio 6,4 mEq/L, ECG com ondas T apiculadas. Além do tratamento da hipercalemia, qual ajuste de longo prazo é mais adequado?",
+o:[["Suspender ibuprofeno e espironolactona, tratar a hipercalemia e reavaliar o K antes de reintroduzir.","Correta. AINE + ARM + IECA na DRC somam retenção de K; retiram-se os desencadeantes e reavalia-se."],
+["Suspender o carvedilol, principal causa de hipercalemia no esquema, e manter os demais fármacos.","Errada. O betabloqueador pode elevar pouco o K, mas não é o principal fator aqui e é pilar da IC FEr."],
+["Trocar o enalapril por losartana, que não eleva o potássio, mantendo a espironolactona e o ibuprofeno.","Errada. O BRA também eleva o K; e a combinação com AINE e ARM continua perigosa."],
+["Suspender a furosemida, que é a responsável pela hipercalemia, e aumentar a espironolactona para 100 mg.","Errada. A furosemida espolia K; suspendê-la e dobrar o ARM agravaria a hipercalemia."]],c:0,
+res:"Retirar AINE e espironolactona, tratar a hipercalemia e reintroduzir o ARM só com K seguro.",
+conc:"A aldosterona retém sódio e excreta potássio. Espironolactona, IECA/BRA e AINE reduzem a excreção de K, sobretudo na DRC. A espironolactona é contraindicada com K > 5,0.",
+rac:"1) Identifique quem eleva K: IECA, ARM, AINE (e DRC). 2) Identifique o fator novo: ibuprofeno. 3) Retire o desencadeante e o ARM até corrigir.",
+pista:"Ibuprofeno iniciado há 10 dias.",
+muda:"Com K de 5,3, bastaria retirar o AINE e reduzir a dose do ARM, sem suspender tudo.",
+cmp:"Diuréticos que espoliam K (alça, tiazídico) × que retêm K (espironolactona).",
+arm:"Culpar o diurético de alça pela hipercalemia.",
+regra:"IECA/BRA + ARM + AINE + DRC = risco máximo de hipercalemia.",
+apl:"Paciente com IC FEr não deve receber AINE para dor; preferir alternativas.",
+bc:"Caso integrado de comorbidade (IC + DRC) com fármaco interferente, padrão das provas mineiras.",
+f:"Guia HAS, cap. 2, p. 5; cap. 6, p. 8; cap. 8, p. 12"});
+
+Q({id:"A01-Q06",a:1,sub:"Simpático, renina e obesidade",comp:"Mecanismo",est:"SCBH",cog:"R",passos:1,
+q:"Sobre os mecanismos fisiopatológicos da HAS e os fármacos que os bloqueiam, é CORRETO afirmar:",
+o:[["O betabloqueador reduz a renina pelo bloqueio β1; obesidade e apneia do sono ativam o simpático.","Correta. O simpático libera renina via β1; obesidade, AOS e estresse ativam o sistema."],
+["O BRA bloqueia a degradação da bradicinina, e por isso causa tosse com a mesma frequência que o IECA.","Errada. Quem bloqueia a degradação da bradicinina é o IECA; o BRA não causa tosse."],
+["A angiotensina II dilata a arteríola eferente, o que explica a queda da TFG em uso de IECA na estenose renal.","Errada. A angiotensina II contrai a eferente; o IECA é que a dilata."],
+["A aldosterona retém potássio e excreta sódio, e a espironolactona provoca hipocalemia e hiponatremia.","Errada. A aldosterona retém sódio e excreta potássio; a espironolactona causa hipercalemia."]],c:0,
+res:"Betabloqueador reduz renina (β1); obesidade e AOS ativam o simpático.",
+conc:"Simpático: ↑ FC, vasoconstrição, libera renina. SRAA: angiotensina II contrai a eferente e estimula aldosterona. Aldosterona: retém Na, excreta K.",
+rac:"Teste cada afirmativa contra o mecanismo: quem degrada bradicinina, qual arteríola a angiotensina II contrai, o que a aldosterona faz com Na e K.",
+pista:"As três erradas invertem um mecanismo.",
+muda:"Se a pergunta fosse sobre efeito adverso do BRA, a resposta seria K↑ e Cr↑, sem tosse.",
+cmp:"IECA (bradicinina ↑) × BRA (receptor AT1).",
+arm:"Confundir aferente com eferente.",
+regra:"Ang II contrai a eferente; aldosterona troca Na por K.",
+apl:"Por isso a AOS não tratada contribui para HAS resistente.",
+bc:"Afirmativas em que o erro é um mecanismo invertido, não uma palavra absoluta.",
+f:"Guia HAS, cap. 2, p. 4–5"});
+
+// Unidade 2 — Diagnóstico e classificação (10)
+Q({id:"A02-Q01",a:2,sub:"Classificação 2025 e conduta",comp:"Classificação → conduta",est:"SCBH",cog:"A",passos:2,
+q:"Homem de 46 anos, diabético tipo 2 há 3 anos, tem PA média de 134/86 mmHg em duas consultas com técnica correta. Faz MEV há 3 meses sem mudança da PA. Segundo a Diretriz Brasileira 2025, é CORRETO afirmar:",
+o:[["É pré-hipertensão de alto risco; está indicado iniciar fármaco em monoterapia, mantendo a MEV.","Correta. 130–139/80–89 com alto risco (DM) sem controle após 3 meses de MEV: fármaco, em monoterapia."],
+["É HAS estágio 1, pois no diabético o limite diagnóstico passou a ser 130/80 mmHg no consultório.","Errada. O diagnóstico no Brasil segue ≥ 140/90 para todos; 130/80 é a meta, não o critério."],
+["É pré-hipertensão; a conduta é manter só MEV, pois fármaco nessa faixa exige lesão de órgão-alvo.","Errada. O diabetes já define alto risco; não é preciso LOA para indicar fármaco após 3 meses."],
+["É pré-hipertensão de alto risco; deve-se iniciar combinação dupla em comprimido único de imediato.","Errada. Na pré-HAS de alto risco a monoterapia é a forma indicada, e após 3 meses de MEV."]],c:0,
+res:"134/86 em diabético após 3 meses de MEV: pré-hipertensão de alto risco → monoterapia + MEV.",
+conc:"Diretriz 2025: pré-HAS 120–139/80–89. Fármaco na pré-HAS só no alto risco com PA 130–139/80–89 sem controle após 3 meses de MEV, em monoterapia.",
+rac:"1) Classifique: 134/86 = pré-HAS. 2) Risco: DM = alto risco automático. 3) Tempo de MEV: 3 meses cumpridos. 4) Forma: monoterapia.",
+pista:"Diabetes + 3 meses de MEV sem efeito.",
+muda:"Se ele não fosse diabético nem tivesse outro critério de alto risco, seria só MEV.",
+cmp:"Critério diagnóstico (≥ 140/90) × meta (< 130/80).",
+arm:"Confundir meta com critério diagnóstico.",
+regra:"Pré-HAS: fármaco só no alto risco ≥ 130/80 após 3 meses, em monoterapia.",
+apl:"Com albuminúria, a monoterapia seria IECA ou BRA.",
+bc:"A Santa Casa BH coloca o erro em um número ou momento (limite, 3 meses, mono × dupla).",
+f:"Guia HAS, cap. 3, p. 5; cap. 6, p. 8"});
+
+Q({id:"A02-Q02",a:2,sub:"Quando o diagnóstico é imediato",comp:"Critério diagnóstico",est:"ENAMED",cog:"A",passos:2,
+q:"Três pacientes têm PA medida pela primeira vez na UBS, com técnica correta. I: 46 anos, PA 152/96, Sokolow-Lyon de 38 mm. II: 38 anos, PA 158/98, ansioso, exame normal. III: 66 anos, PA 146/88, AVC isquêmico há 2 anos. Em quais o diagnóstico de HAS pode ser feito já nessa consulta?",
+o:[["Somente no II, porque é o único com PA de consultório próxima de 160/100 mmHg.","Errada. O valor isolado de estágio 1–2 não dispensa confirmação; o que dispensa é LOA, DCV ou ≥ 180/110."],
+["No I e no III: um tem lesão de órgão-alvo e o outro, doença cardiovascular estabelecida.","Correta. HVE é LOA e AVC prévio é DCV estabelecida: ambos permitem diagnóstico na 1ª consulta."],
+["Nos três, porque todos têm PA acima de 140/90 mmHg medida com a técnica recomendada.","Errada. Sem LOA, DCV ou ≥ 180/110, a medida isolada precisa de confirmação (II)."],
+["Em nenhum, porque a diretriz exige MAPA ou MRPA para todos antes de fechar o diagnóstico.","Errada. As exceções (LOA, DCV, ≥ 180/110) permitem diagnóstico imediato."]],c:1,
+res:"Diagnóstico na 1ª consulta: ≥ 180/110, LOA ou DCV estabelecida.",
+conc:"Regra geral: ≥ 140/90 em ≥ 2 consultas ou confirmação por MAPA/MRPA. Exceções: ≥ 180/110, LOA (ex.: HVE) ou DCV estabelecida (ex.: AVC).",
+rac:"1) Procure as exceções em cada paciente. 2) I tem HVE (Sokolow ≥ 35 mm). 3) III tem AVC prévio. 4) II não tem exceção, apesar do valor mais alto.",
+pista:"Sokolow-Lyon ≥ 35 mm e AVC prévio.",
+muda:"Se o paciente II tivesse PA de 182/112, também seria diagnóstico imediato.",
+cmp:"Valor alto sem LOA (confirmar) × LOA/DCV com valor menor (diagnosticar).",
+arm:"Decidir pelo maior número em vez de pelo contexto.",
+regra:"Diagnóstico imediato: ≥ 180/110, LOA ou DCV.",
+apl:"No paciente II, MRPA ou MAPA define se é HAS ou avental branco.",
+bc:"Comparação entre pacientes, formato que exige aplicar a regra a cada caso.",
+f:"Guia HAS, cap. 3, p. 5; cap. 4, p. 6"});
+
+Q({id:"A02-Q03",a:2,sub:"Manguito e pseudorresistência",comp:"Técnica → conduta",est:"ENAMED",cog:"N",passos:3,
+q:"Mulher de 51 anos, IMC 43 kg/m², circunferência do braço de 45 cm, é encaminhada como 'hipertensa resistente': PA de 168/100 mmHg na UBS, medida com manguito adulto padrão, apesar de losartana 100 mg, anlodipino 10 mg e clortalidona 25 mg. Adesão confirmada por contagem de comprimidos. Qual o próximo passo mais adequado?",
+o:[["Iniciar espironolactona 25 mg, pois ela já usa três fármacos em dose plena, um deles diurético.","Errada. Antes de rotular resistência, é preciso excluir erro de técnica e avental branco."],
+["Solicitar relação aldosterona/renina e polissonografia, pois obesidade e HAS resistente sugerem secundária.","Errada. Essas investigações vêm depois de confirmar a resistência com medida correta."],
+["Repetir a medida com manguito adequado e confirmar por MAPA ou MRPA antes de mudar o esquema.","Correta. Manguito pequeno superestima a PA no obeso; a resistência só existe após medida correta."],
+["Trocar a losartana por enalapril e a clortalidona por hidroclorotiazida, que são mais potentes.","Errada. As trocas não aumentam a potência e ignoram a provável pseudorresistência."]],c:2,
+res:"Antes de qualquer mudança: medir com manguito adequado e confirmar com MAPA/MRPA.",
+conc:"Manguito deve cobrir 80–100% do braço; se pequeno, superestima a PA. Pseudorresistência inclui erro de técnica, avental branco, má adesão, doses inadequadas e interferentes.",
+rac:"1) Braço de 45 cm com manguito padrão: erro de técnica. 2) Adesão já confirmada: falta excluir técnica e avental branco. 3) Só então espironolactona e investigação de secundária.",
+pista:"'Manguito adulto padrão' em braço de 45 cm.",
+muda:"Se a MAPA com manguito adequado confirmasse PA alta, o passo seguinte seria rastrear hiperaldosteronismo e AOS e iniciar espironolactona.",
+cmp:"Resistente verdadeira × pseudorresistência.",
+arm:"Pular direto para a 4ª droga ou para exames de HAS secundária.",
+regra:"Técnica e MAPA antes de 'resistente'.",
+apl:"A obesidade também é pista para AOS: será investigada depois da confirmação.",
+bc:"Todas as alternativas são condutas reais; a questão cobra a ordem certa.",
+f:"Guia HAS, cap. 3, p. 5; cap. 6, p. 9"});
+
+Q({id:"A02-Q04",a:2,sub:"MAPA — interpretação completa",comp:"Interpretação de exame",est:"Base",cog:"N",passos:3,
+q:"Homem de 57 anos, roncador, faz MAPA de 24 h: média 24 h 128/79; vigília 131/82; sono 126/76 mmHg. Qual interpretação está correta?",
+o:[["MAPA normal, pois a média de 24 horas e a da vigília estão abaixo dos respectivos limites diagnósticos.","Errada. O sono tem limite próprio (≥ 120/70) e está acima dele."],
+["HAS de vigília, pois 131/82 supera o limite de 130/80 que se aplica a todos os períodos da MAPA.","Errada. O limite da vigília é ≥ 135/85; 130/80 é o limite de 24 h."],
+["HAS noturna sem descenso fisiológico, achado que reforça investigar apneia obstrutiva do sono.","Correta. Sono ≥ 120/70 e descenso de ~4% (non-dipper); com ronco, investigar AOS."],
+["Descenso noturno normal, pois a PA do sono ficou menor que a da vigília em ambos os componentes.","Errada. Descenso normal é de 10–20%; aqui foi de cerca de 4%."]],c:2,
+res:"HAS noturna com padrão non-dipper; com ronco, investigar AOS.",
+conc:"Limites da MAPA: 24 h ≥ 130/80; vigília ≥ 135/85; sono ≥ 120/70. Descenso fisiológico de 10–20%; < 10% = non-dipper (AOS, DRC, DM, secundária).",
+rac:"1) 24 h: 128/79 < 130/80. 2) Vigília: 131/82 < 135/85. 3) Sono: 126/76 ≥ 120/70. 4) Descenso: (131 − 126)/131 ≈ 4%. 5) Ronco → AOS.",
+pista:"Ronco e sono acima de 120/70.",
+muda:"Com sono de 112/68, a MAPA seria normal e o descenso, adequado.",
+cmp:"Limite da vigília (135/85) × limite de 24 h (130/80) × sono (120/70).",
+arm:"Aplicar 130/80 a todos os períodos.",
+regra:"MAPA: 130/80 · 135/85 · 120/70.",
+apl:"Polissonografia é o exame de confirmação da AOS.",
+bc:"Cálculo e comparação com pontos de corte próximos, o que torna o chute inútil.",
+f:"Guia HAS, cap. 3, p. 5; cap. 5, p. 7"});
+
+Q({id:"A02-Q05",a:2,sub:"Efeito do avental branco em diabética",comp:"Fenótipo → conduta integrada",est:"ENAMED",cog:"N",passos:3,
+q:"Mulher de 63 anos, diabética e hipertensa, usa metformina, glibenclamida e losartana 50 mg 12/12 h. HbA1c 6,1%. Relata tontura e sudorese ao acordar em alguns dias. PA no consultório 158/86 mmHg; MRPA de 5 dias com média 121/77 mmHg. Qual a conduta INADEQUADA?",
+o:[["Acrescentar anlodipino 5 mg para atingir a meta de PA abaixo de 130/80 mmHg no consultório.","Esta é a conduta INADEQUADA: a PA fora do consultório está na meta (efeito do avental branco)."],
+["Reduzir ou suspender a glibenclamida e trocar por fármaco com menor risco de hipoglicemia.","Adequada. HbA1c 6,1% com sintomas matinais sugere hipoglicemia por sulfonilureia."],
+["Solicitar glicemia capilar na madrugada e ao acordar para documentar as hipoglicemias.","Adequada. Documenta a hipótese de hipoglicemia noturna."],
+["Medir a PA em pé após 1 e 3 minutos para pesquisar hipotensão ortostática associada.","Adequada. Diabética com tontura deve ser avaliada para ortostatismo."]],c:0,
+res:"Inadequado: intensificar o anti-hipertensivo em efeito do avental branco.",
+conc:"No tratado, consultório alto com MRPA normal é efeito do avental branco; quem decide é a PA fora do consultório.",
+rac:"1) Pergunta pede a INADEQUADA. 2) MRPA 121/77: controlada. 3) Tontura + sudorese + HbA1c baixa com sulfonilureia: hipoglicemia. 4) Intensificar PA causaria hipotensão.",
+pista:"MRPA normal com consultório alto.",
+muda:"Se a MRPA fosse 142/88, acrescentar o BCC seria adequado.",
+cmp:"Efeito do avental branco (tratado) × HAS do avental branco (não tratado, sem fármaco).",
+arm:"Tratar o número do consultório.",
+regra:"A PA fora do consultório decide.",
+apl:"Padrão semelhante foi cobrado no PSU-MG 2022.",
+bc:"Pergunta pela INADEQUADA num caso com várias condutas corretas misturadas.",
+f:"Guia HAS, cap. 3, p. 5–6; cap. 11, p. 18"});
+
+Q({id:"A02-Q06",a:2,sub:"Hipertensão mascarada",comp:"Fenótipo",est:"ENAMED",cog:"N",passos:3,
+q:"Homem de 39 anos, tabagista, com apneia do sono não tratada, tem PA de consultório de 126/80 mmHg em três consultas. Ecocardiograma com hipertrofia ventricular esquerda e relação albumina/creatinina de 70 mg/g. Qual a interpretação e o próximo passo?",
+o:[["Provável hipertensão mascarada; confirmar com MAPA ou MRPA e tratar se a PA fora for alta.","Correta. LOA com PA de consultório normal, em fumante com AOS, é a pista clássica."],
+["PA normal de consultório; HVE e albuminúria devem ser atribuídas ao tabagismo e acompanhadas anualmente.","Errada. HVE e albuminúria são LOA da hipertensão; tabagismo não as explica."],
+["Efeito do avental branco; evitar fármacos e repetir a medida no consultório em 6 meses.","Errada. No avental branco é o consultório que está alto; aqui é o contrário."],
+["Pré-hipertensão de alto risco; iniciar monoterapia após 3 meses de MEV sem necessidade de MAPA.","Errada. 126/80 já está em pré-HAS, mas a LOA aponta para PA real mais alta: medir fora do consultório."]],c:0,
+res:"LOA com PA de consultório normal: provável mascarada → MAPA/MRPA → tratar.",
+conc:"Na mascarada, consultório normal e PA fora alta; o risco é semelhante ao da HAS sustentada. Pistas: LOA inexplicada, jovens, fumantes, DM, AOS.",
+rac:"1) LOA (HVE, albuminúria ≥ 30). 2) Consultório normal. 3) Fatores de mascarada (fumo, AOS). 4) Medir fora do consultório.",
+pista:"LOA desproporcional à PA de consultório.",
+muda:"Se a MAPA fosse normal, outras causas de HVE e albuminúria seriam investigadas.",
+cmp:"Mascarada × avental branco.",
+arm:"Tranquilizar pelo número do consultório.",
+regra:"LOA + consultório normal → MAPA/MRPA.",
+apl:"Com HAS confirmada e albuminúria, IECA/BRA entra no esquema; tratar também a AOS.",
+bc:"Quatro alternativas com rótulos diagnósticos reais; só a leitura da LOA decide.",
+f:"Guia HAS, cap. 3, p. 5; cap. 4, p. 6"});
+
+Q({id:"A02-Q07",a:2,sub:"Técnica de aferição",comp:"Técnica",est:"SCBH",cog:"R",passos:1,
+q:"Sobre a técnica de aferição da PA no consultório, é INCORRETO afirmar:",
+o:[["Fazem-se três medidas e descarta-se a primeira, usando a média das demais como valor da consulta.","Afirmativa correta (não é a resposta)."],
+["Na primeira consulta mede-se nos dois braços, e o braço de maior valor serve de referência.","Afirmativa correta (não é a resposta)."],
+["O paciente repousa de 3 a 5 minutos e não deve ter tomado café nem fumado nos 30 minutos prévios.","Afirmativa correta (não é a resposta)."],
+["O manguito deve cobrir de 40% a 60% da circunferência do braço para não superestimar a pressão.","Esta é a INCORRETA. A bolsa deve cobrir 80–100% do braço."]],c:3,
+res:"Incorreta: manguito cobrindo 40–60% do braço. O correto é 80–100%.",
+conc:"Protocolo: repouso 3–5 min; sem café ou cigarro em 30 min; sentado, costas apoiadas, pernas descruzadas, braço na altura do coração; ninguém fala; 3 medidas descartando a 1ª; 1ª consulta nos dois braços.",
+rac:"Confira cada número do protocolo; o erro está no percentual de cobertura do manguito.",
+pista:"O percentual do manguito.",
+muda:"Se a afirmativa dissesse 80–100%, todas estariam corretas e a questão não teria resposta.",
+cmp:"Manguito pequeno (superestima) × grande (subestima).",
+arm:"Procurar palavra absoluta em vez de conferir os números.",
+regra:"Manguito: 80–100% do braço.",
+apl:"No obeso, sempre conferir o tamanho do manguito antes de diagnosticar.",
+bc:"O erro está num número técnico, não numa palavra absoluta.",
+f:"Guia HAS, cap. 3, p. 5"});
+
+Q({id:"A02-Q08",a:2,sub:"Ortostatismo no consultório",comp:"Técnica → conduta",est:"ENAMED",cog:"N",passos:2,
+q:"Homem de 77 anos, diabético com neuropatia periférica, usa losartana, anlodipino e doxazosina (por HPB). PA sentado: 148/84 mmHg. Após 3 minutos em pé: 124/72 mmHg, com escurecimento visual. O residente propõe acrescentar clortalidona porque a PA sentada está acima da meta. Qual a melhor resposta?",
+o:[["Concordar, pois a meta da Diretriz 2025 é inferior a 130/80 para todos os pacientes.","Errada. A meta é individualizada no idoso com ortostatismo sintomático."],
+["Discordar: há hipotensão ortostática sintomática; revisar a doxazosina antes de tudo.","Correta. Queda de 24/12 com sintoma: hipotensão ortostática; o alfabloqueador é o primeiro a revisar."],
+["Concordar, mas trocar a doxazosina por clonidina para manter o controle da HPB e da PA.","Errada. Clonidina deve ser evitada no idoso e não trata HPB."],
+["Discordar e prescrever fludrocortisona para corrigir a queda postural da pressão.","Errada. A causa é iatrogênica; a conduta é desprescrever, não somar fármaco."]],c:1,
+res:"Hipotensão ortostática sintomática: desprescrever (revisar doxazosina), não intensificar.",
+conc:"Ortostatismo: queda ≥ 20/10 em até 3 min. Idoso, DM e polifarmácia devem ser medidos em pé. Alfabloqueador causa ortostatismo e deve ser evitado no idoso.",
+rac:"1) Queda 24/12 com sintoma. 2) Fatores: idade, neuropatia diabética, alfabloqueador. 3) Intensificar aumentaria o risco de queda.",
+pista:"Escurecimento visual ao levantar.",
+muda:"Sem queda postural, ajustar o esquema para a meta seria adequado.",
+cmp:"Meta pressórica × segurança (quedas).",
+arm:"Fludrocortisona na idosa/idoso hipertenso que cai.",
+regra:"Mede em pé antes de intensificar.",
+apl:"Para HPB, existem alternativas ao alfabloqueador a discutir com urologia.",
+bc:"Padrão ENAMED 2025: o dano do tratamento é o que decide.",
+f:"Guia HAS, cap. 3, p. 5; cap. 8, p. 12; cap. 10, p. 16"});
+
+Q({id:"A02-Q09",a:2,sub:"MRPA × ESC × Brasil",comp:"Referencial",est:"SCBH",cog:"R",passos:1,
+q:"Sobre os limites de PA fora do consultório, é CORRETO afirmar:",
+o:[["Na MRPA, o limite brasileiro de HAS é igual ao do consultório, 140/90 mmHg, por convenção.","Errada. O limite brasileiro da MRPA é ≥ 130/80."],
+["Na MAPA, o limite da vigília é ≥ 130/80 e o do sono é ≥ 125/75 mmHg, segundo a diretriz.","Errada. Vigília ≥ 135/85; sono ≥ 120/70."],
+["Na MRPA, o Brasil usa ≥ 130/80 mmHg, enquanto ESC e AHA usam ≥ 135/85 mmHg.","Correta. É a divergência entre os referenciais."],
+["Na MRPA, faz-se uma medida diária por 7 dias, sempre ao acordar, antes da medicação.","Errada. São 3 medidas pela manhã e 3 à noite por 5 dias."]],c:2,
+res:"MRPA: Brasil ≥ 130/80; ESC/AHA ≥ 135/85.",
+conc:"MRPA: 3 medidas manhã + 3 noite, 5 dias. MAPA: 24 h ≥ 130/80, vigília ≥ 135/85, sono ≥ 120/70.",
+rac:"Compare cada número com o referencial correto.",
+pista:"Divergência entre diretrizes.",
+muda:"Numa prova baseada na ESC, 135/85 seria o limite da MRPA.",
+cmp:"Brasil × ESC × AHA.",
+arm:"Valores vizinhos (125/75, 130/80, 135/85) usados como distratores.",
+regra:"Prova brasileira: MRPA ≥ 130/80.",
+apl:"A MRPA também ajuda a acompanhar o tratamento em casa.",
+bc:"Distratores numéricos vizinhos, típicos de afirmativas.",
+f:"Guia HAS, cap. 3, p. 5; cap. 9, p. 14"});
+
+Q({id:"A02-Q10",a:2,sub:"Fenótipos e decisão terapêutica",comp:"Integração diagnóstico-conduta",est:"Base",cog:"N",passos:2,
+q:"Quatro pacientes sem tratamento fizeram medidas no consultório e MAPA de 24 h. Em qual deles o início de fármaco está mais claramente indicado?",
+o:[["Consultório 152/94; MAPA 24 h 124/76; sem LOA; 45 anos, sem comorbidades.","Errada. HAS do avental branco: MEV e seguimento, sem fármaco."],
+["Consultório 128/82; MAPA 24 h 136/84; HVE ao ECG; 41 anos, fumante.","Correta. Hipertensão mascarada com LOA: tratar."],
+["Consultório 136/86; MAPA 24 h 126/78; sem LOA; 50 anos, baixo risco.","Errada. Pré-hipertensão de baixo risco com MAPA normal: MEV."],
+["Consultório 146/90; MAPA 24 h 122/74; sem LOA; 58 anos, ansiosa.","Errada. Avental branco: MEV e reavaliação."]],c:1,
+res:"Mascarada com LOA (MAPA 24 h ≥ 130/80 + HVE): tratar.",
+conc:"O risco acompanha a PA fora do consultório. Mascarada: consultório normal, fora alta → tratar. Avental branco: consultório alto, fora normal → não tratar com fármaco.",
+rac:"1) Classifique cada paciente pela MAPA. 2) Só B tem MAPA ≥ 130/80. 3) Ainda há LOA.",
+pista:"O único com MAPA alterada é o que tem o menor valor de consultório.",
+muda:"Se o paciente A tivesse MAPA de 138/86, seria HAS sustentada e teria indicação de fármaco.",
+cmp:"Avental branco × mascarada × sustentada.",
+arm:"Escolher pelo maior valor de consultório.",
+regra:"Quem manda é a MAPA/MRPA.",
+apl:"No paciente B, a combinação dupla é o início habitual.",
+bc:"Distrator construído para quem decide pelo maior número.",
+f:"Guia HAS, cap. 3, p. 5"});
+
+// Unidade 3 — Avaliação inicial, risco cardiovascular e LOA (8)
+Q({id:"A03-Q01",a:3,sub:"Exames de rotina 2025",comp:"Propedêutica",est:"SCBH",cog:"A",passos:2,
+q:"Homem de 49 anos recebe o diagnóstico de HAS estágio 1 confirmada por MRPA. Sem sintomas, exame físico normal, sem pistas de causa secundária. Sobre a avaliação inicial, é CORRETO afirmar:",
+o:[["Ecocardiograma e Doppler de artérias renais são obrigatórios em todos no diagnóstico.","Errada. Ambos dependem do contexto (HVE/IC, suspeita de renovascular)."],
+["A relação albumina/creatinina urinária entrou na rotina inicial em 2025.","Correta. A albuminúria entrou na rotina de todo hipertenso na Diretriz 2025."],
+["A fundoscopia é rotina em todos, mesmo no estágio 1 sem diabetes nem sintomas.","Errada. Fundoscopia é indicada no estágio 3 e no diabético."],
+["Dispensa-se o ECG quando o exame físico e a ausculta cardíaca estão normais.","Errada. O ECG faz parte da rotina de todos."]],c:1,
+res:"Albuminúria (relação albumina/creatinina) é rotina para todo hipertenso desde 2025.",
+conc:"Rotina: EAS + relação albumina/creatinina, K, creatinina + TFG, glicemia/HbA1c, lipídios, ácido úrico, ECG. Conforme contexto: eco, MAPA/MRPA, ITB, carótidas, fundoscopia, TC, exames de secundária.",
+rac:"Separe rotina de conforme contexto e lembre a novidade de 2025.",
+pista:"'Passou a fazer parte… em 2025'.",
+muda:"No estágio 3 ou no diabético, a fundoscopia passa a ser indicada.",
+cmp:"Rotina universal × exames por contexto.",
+arm:"Achar que exame mais sofisticado é mais correto.",
+regra:"Rotina é urina, sangue e ECG.",
+apl:"Albuminúria ≥ 30 mg/g já classifica alto risco e indica IECA/BRA.",
+bc:"Afirmativas com exames reais; o erro está no 'quando pedir'.",
+f:"Guia HAS, cap. 4, p. 6"});
+
+Q({id:"A03-Q02",a:3,sub:"Alto risco sem calculadora",comp:"Estratificação",est:"Base",cog:"A",passos:2,
+q:"Em qual paciente hipertenso o risco cardiovascular deve ser estimado pelo escore PREVENT, por não haver critério de alto risco automático?",
+o:[["Homem de 52 anos, ex-tabagista, LDL 150 mg/dL, sem albuminúria e com ECG normal.","Correta. Nenhum critério automático; o risco deve ser calculado."],
+["Mulher de 47 anos com relação albumina/creatinina de 45 mg/g e glicemia normal.","Errada. Albuminúria ≥ 30 é LOA: alto risco automático."],
+["Homem de 58 anos com índice tornozelo-braquial de 0,82 e sem sintomas de claudicação.","Errada. ITB < 0,9 é LOA/DAP: alto risco automático."],
+["Mulher de 44 anos com hipercolesterolemia familiar e PA bem controlada com BRA.","Errada. Hipercolesterolemia familiar é alto risco automático."]],c:0,
+res:"Sem DCV, DM, DRC, HF ou LOA: calcular pelo PREVENT.",
+conc:"Alto risco automático: DCV estabelecida, DM, DRC, hipercolesterolemia familiar, LOA (HVE, albuminúria, ITB < 0,9). Demais: PREVENT.",
+rac:"1) Procure em cada alternativa um critério automático. 2) Só a A não tem.",
+pista:"ITB 0,82 sem claudicação ainda é DAP; albuminúria 45 já é LOA.",
+muda:"Se o paciente A tivesse TFG < 60, entraria no alto risco por DRC.",
+cmp:"Fator de risco (tabagismo, LDL alto) × critério de alto risco automático.",
+arm:"Achar que DAP assintomática não conta.",
+regra:"DCV, DM, DRC, HF ou LOA → alto risco direto.",
+apl:"O PREVENT foi adotado pela Diretriz 2025 e pela AHA/ACC 2025.",
+bc:"Pergunta pela exceção: exige conhecer cada critério.",
+f:"Guia HAS, cap. 4, p. 6"});
+
+Q({id:"A03-Q03",a:3,sub:"DAP: prevenção secundária",comp:"Conduta integrada",est:"ENAMED",cog:"N",passos:3,
+q:"Homem de 66 anos, hipertenso e ex-tabagista, tem claudicação em panturrilha a 200 m e ITB de 0,68. Usa losartana 50 mg; PA 142/86 mmHg; LDL 112 mg/dL. Escore PREVENT calculado pelo residente: risco intermediário. Qual a conduta mais adequada?",
+o:[["Seguir o risco intermediário do escore: estatina de moderada potência e manter a losartana.","Errada. Com DCV estabelecida não se usa calculadora; o risco já é alto."],
+["Estatina de alta potência, antiagregante e otimizar o anti-hipertensivo para PA < 130/80.","Correta. DAP é DCV estabelecida: prevenção secundária completa e meta < 130/80."],
+["Antiagregante apenas, e manter a PA abaixo de 140/90 para não piorar a claudicação.","Errada. A meta é < 130/80 e a estatina de alta potência é indicada."],
+["Encaminhar para revascularização antes de qualquer ajuste de estatina ou da pressão.","Errada. A prevenção secundária clínica vem primeiro e independe de revascularização."]],c:1,
+res:"DAP = DCV estabelecida: estatina de alta potência + antiagregante + PA < 130/80. O escore não se aplica.",
+conc:"ITB < 0,9 confirma DAP. Com DCV estabelecida não se calcula risco antes de decidir.",
+rac:"1) Claudicação + ITB 0,68 = DAP. 2) DCV estabelecida = alto risco. 3) O cálculo do residente é distrator.",
+pista:"ITB 0,68.",
+muda:"Sem DAP e sem outro critério, o PREVENT orientaria a estatina.",
+cmp:"Prevenção primária (calcular) × secundária (tratar).",
+arm:"Usar escore de risco em quem já tem DCV.",
+regra:"Com DCV estabelecida, não se calcula risco antes de decidir.",
+apl:"Padrão cobrado no PSU-MG 2023 (HAS + DAP).",
+bc:"Um dado do enunciado (o escore) foi colocado para induzir ao erro.",
+f:"Guia HAS, cap. 4, p. 6"});
+
+Q({id:"A03-Q04",a:3,sub:"LOA crônica × aguda",comp:"Gravidade",est:"ENAMED",cog:"N",passos:3,
+q:"Mulher de 62 anos, hipertensa sem uso regular de medicação, vai à UBS para renovar receita. PA de 196/118 mmHg confirmada após repouso. Relata cefaleia leve habitual. ECG com sobrecarga ventricular esquerda; creatinina 1,5 mg/dL (era 1,4 há um ano). Fundoscopia com cruzamentos arteriovenosos patológicos. Qual a conduta?",
+o:[["Encaminhar à UTI para nitroprussiato, pois há lesão de três órgãos-alvo diferentes.","Errada. As três lesões descritas são crônicas e estáveis."],
+["Anti-hipertensivo oral, ajuste do esquema e reavaliação em 1 a 7 dias, sem internação.","Correta. Elevação importante sem LOA aguda: tratamento VO e retorno precoce."],
+["Nifedipino sublingual, observação de 1 hora e alta se a PA cair abaixo de 160/100.","Errada. Nifedipino sublingual é proscrito."],
+["Internar para controle gradual da PA em 24 horas, por se tratar de urgência hipertensiva.","Errada. Não há indicação de internação, e o termo urgência foi abolido."]],c:1,
+res:"LOA crônica (HVE, Cr estável, retinopatia grau II) não é emergência: VO e retorno em 1–7 dias.",
+conc:"Emergência exige lesão aguda e progressiva. HVE, creatinina estável e Keith-Wagener I–II são LOA crônica.",
+rac:"1) PA ≥ 180/110. 2) Analise cada LOA: HVE crônica; Cr estável há um ano; KW II. 3) Cefaleia habitual não é sintoma novo. 4) Tratar VO.",
+pista:"Creatinina praticamente igual à de um ano antes; cruzamentos AV (grau II).",
+muda:"Com hemorragias e exsudatos (KW III) ou papiledema (IV), seria emergência.",
+cmp:"KW I–II (crônica) × III–IV (aguda).",
+arm:"Somar lesões crônicas e chamar de emergência.",
+regra:"Emergência = lesão aguda, não um número.",
+apl:"Alvo inicial < 160/100 nos dias seguintes.",
+bc:"Vários dados alarmantes que, analisados, são crônicos.",
+f:"Guia HAS, cap. 4, p. 6; cap. 7, p. 10"});
+
+Q({id:"A03-Q05",a:3,sub:"Retinopatia e emergência",comp:"Interpretação de achado",est:"Base",cog:"A",passos:2,
+q:"Homem de 44 anos tem PA de 232/138 mmHg, borramento visual e creatinina de 2,8 mg/dL (normal há 6 meses). À fundoscopia: hemorragias em chama de vela e exsudatos algodonosos, sem papiledema. Qual a classificação e a conduta?",
+o:[["Keith-Wagener II, lesão crônica; tratar por via oral e reavaliar em 7 dias.","Errada. Hemorragias e exsudatos são grau III."],
+["Keith-Wagener III, lesão aguda; emergência com droga EV titulável em UTI.","Correta. Grau III + LRA = emergência (hipertensão maligna)."],
+["Keith-Wagener IV, pois papiledema não é necessário para o grau máximo.","Errada. O grau IV exige papiledema."],
+["Keith-Wagener I, pois o borramento visual é inespecífico e não define gravidade.","Errada. Grau I é só estreitamento arteriolar."]],c:1,
+res:"Hemorragias + exsudatos = KW III (agudo); com LRA, emergência.",
+conc:"KW I: estreitamento; II: cruzamentos AV; III: hemorragias e exsudatos; IV: papiledema. III–IV = lesão aguda.",
+rac:"1) Classifique o fundo de olho: III. 2) Creatinina que subiu de normal para 2,8 em 6 meses: lesão renal. 3) Emergência.",
+pista:"Hemorragias em chama de vela.",
+muda:"Só cruzamentos AV e creatinina estável: tratamento VO.",
+cmp:"Grau III × grau IV (papiledema).",
+arm:"Achar que só papiledema define emergência.",
+regra:"Hemorragia, exsudato ou papiledema = agudo.",
+apl:"Na LRA/hipertensão maligna: ↓ até 25% em horas; cuidado com tiocianato se usar nitroprussiato.",
+bc:"Exige classificar o achado e associar com a função renal.",
+f:"Guia HAS, cap. 4, p. 6; cap. 7, p. 10"});
+
+Q({id:"A03-Q06",a:3,sub:"Anamnese farmacológica",comp:"Anamnese → conduta",est:"ENAMED",cog:"N",passos:2,
+q:"Homem de 58 anos, hipertenso controlado há anos com losartana 50 mg, tem PA de 164/98 mmHg há 2 meses. Adesão confirmada. Desde então trata lombalgia com nimesulida diária e usa descongestionante nasal por rinite. Exames sem alterações novas. Qual a conduta mais adequada?",
+o:[["Investigar hiperaldosteronismo, pois houve piora abrupta após os 55 anos.","Errada. Há causa farmacológica evidente; ela deve ser corrigida antes."],
+["Acrescentar anlodipino e manter a nimesulida e o descongestionante.","Errada. Tratar o efeito sem retirar a causa mantém o descontrole."],
+["Suspender AINE e descongestionante, e reavaliar a PA antes de mudar o esquema.","Correta. AINE e descongestionante elevam a PA; são as causas do descontrole."],
+["Trocar a losartana por enalapril, que tem maior potência anti-hipertensiva.","Errada. IECA e BRA têm eficácia semelhante."]],c:2,
+res:"Descontrole súbito com AINE e descongestionante: retirar os interferentes e reavaliar.",
+conc:"Sempre perguntar: AINE, corticoide, anticoncepcional, descongestionante, antidepressivos, cocaína. São causas de HAS nova e de pseudorresistência.",
+rac:"1) Piora abrupta. 2) Dois fármacos novos que elevam a PA. 3) Corrigir a causa antes de investigar ou intensificar.",
+pista:"Início da piora coincide com nimesulida e descongestionante.",
+muda:"Se a PA continuasse alta 2–4 semanas após retirar os interferentes, otimizar o esquema.",
+cmp:"Piora por interferente × piora por causa secundária.",
+arm:"Investigar secundária antes da anamnese farmacológica.",
+regra:"Descontrole súbito: primeiro remédios e substâncias.",
+apl:"AINE também reduz a eficácia do IECA/BRA e eleva o K.",
+bc:"A piora após 55 anos é uma pista de secundária colocada como distrator.",
+f:"Guia HAS, cap. 4, p. 6; cap. 5, p. 6–7; cap. 6, p. 9"});
+
+Q({id:"A03-Q07",a:3,sub:"Marcadores de LOA",comp:"Valores de referência",est:"SCBH",cog:"R",passos:1,
+q:"Sobre os marcadores de lesão de órgão-alvo crônica na HAS, é CORRETO afirmar:",
+o:[["Velocidade de onda de pulso acima de 10 m/s indica rigidez arterial e é LOA vascular.","Correta. VOP > 10 m/s é marcador de LOA vascular."],
+["Sokolow-Lyon acima de 25 mm já caracteriza hipertrofia ventricular esquerda no adulto.","Errada. O ponto de corte é ≥ 35 mm."],
+["Albuminúria só é considerada LOA a partir de 300 mg/g de creatinina urinária.","Errada. A partir de 30 mg/g já é LOA."],
+["ITB entre 1,0 e 1,2 caracteriza doença arterial periférica em hipertensos idosos.","Errada. DAP é ITB < 0,9; 1,0–1,2 é normal."]],c:0,
+res:"VOP > 10 m/s = LOA vascular.",
+conc:"LOA crônica: HVE (Sokolow ≥ 35 mm; eco), albuminúria ≥ 30 mg/g, TFG < 60, ITB < 0,9, VOP > 10 m/s, aneurisma de aorta.",
+rac:"Compare cada ponto de corte com o correto.",
+pista:"Números vizinhos nos distratores.",
+muda:"Se a alternativa B dissesse 35 mm, também estaria correta.",
+cmp:"Albuminúria (≥ 30) × proteinúria maciça.",
+arm:"Escolher pela ausência de palavras absolutas — aqui a correta também não as tem, mas uma errada usa 'só'.",
+regra:"35 mm · 30 mg/g · 0,9 · 10 m/s.",
+apl:"Qualquer um desses achados coloca o paciente em alto risco sem calculadora.",
+bc:"Pontos de corte trocados por valores plausíveis.",
+f:"Guia HAS, cap. 4, p. 6"});
+
+Q({id:"A03-Q08",a:3,sub:"Exame físico dirigido",comp:"Semiologia → hipótese",est:"Base",cog:"N",passos:2,
+q:"Na avaliação inicial de uma mulher hipertensa de 29 anos, qual achado do exame físico mudaria mais diretamente a próxima etapa da investigação?",
+o:[["Circunferência abdominal de 86 cm, com IMC de 27 kg/m².","Errada. Indica risco metabólico, mas não muda a investigação de causa."],
+["Quarta bulha à ausculta, com ictus palpável no 5º espaço.","Errada. B4 sugere HVE (LOA), mas não aponta causa secundária."],
+["Pulsos femorais fracos e atrasados em relação aos radiais.","Correta. Sugere coarctação: PA nos 4 membros e ecocardiograma."],
+["Diferença de 6 mmHg de PAS entre os braços direito e esquerdo.","Errada. Pequena diferença entre braços é comum e não é a pista principal."]],c:2,
+res:"Femorais fracos e atrasados em jovem: investigar coarctação.",
+conc:"Exame do hipertenso: IMC e cintura, PA nos dois braços e em pé, pulsos femorais, sopros, ictus, B4, fundo de olho, estigmas de Cushing. Achados de secundária mudam a investigação.",
+rac:"1) Jovem < 30 anos já pede atenção para secundária. 2) Qual achado aponta uma causa específica? Pulsos femorais.",
+pista:"Atraso radiofemoral.",
+muda:"Um sopro abdominal apontaria para renovascular (displasia fibromuscular).",
+cmp:"Achado de LOA (B4) × achado de causa (femorais fracos).",
+arm:"Confundir sinal de lesão com sinal de causa.",
+regra:"Jovem hipertenso: palpe os femorais.",
+apl:"Gradiente braço-perna ≥ 20 mmHg reforça coarctação.",
+bc:"Todos os achados são relevantes; só um muda a próxima etapa.",
+f:"Guia HAS, cap. 4, p. 6; cap. 5, p. 7"});
+
+// Unidade 4 — Hipertensão secundária (12)
+Q({id:"A04-Q01",a:4,sub:"Hiperaldosteronismo normocalêmico",comp:"Pista → triagem",est:"ENAMED",cog:"N",passos:3,
+q:"Mulher de 38 anos tem HAS estágio 2 diagnosticada há 1 ano, com pai que teve AVC aos 45 anos. Usa losartana 100 mg e anlodipino 10 mg com PA de 152/96 mmHg (MRPA confirmada, boa adesão). Potássio 4,1 mEq/L. Não ronca, IMC 24. Qual a conduta mais adequada?",
+o:[["Não investigar secundária, pois o potássio normal afasta hiperaldosteronismo primário.","Errada. A maioria dos casos de hiperaldosteronismo é normocalêmica."],
+["Solicitar relação aldosterona/renina, mantendo os fármacos que não a invalidam.","Correta. HAS antes dos 40, familiar com AVC precoce e estágio 2: rastrear."],
+["Pedir TC de adrenais como primeiro exame, para procurar adenoma produtor.","Errada. Imagem só após confirmação bioquímica; incidentalomas são comuns."],
+["Iniciar espironolactona como teste terapêutico antes de qualquer exame.","Errada. Espironolactona altera a relação aldosterona/renina e deve ser suspensa antes."]],c:1,
+res:"Rastrear hiperaldosteronismo mesmo com K normal: relação aldosterona/renina.",
+conc:"Indicações de rastreio: HAS resistente, hipocalemia, estágio 2–3, incidentaloma, AOS, FA sem causa, HAS < 40 anos ou familiar com AVC precoce. A maioria é normocalêmica.",
+rac:"1) Duas indicações presentes (idade < 40 + familiar com AVC precoce; estágio 2). 2) K normal não exclui. 3) Exame inicial: RAR, antes de imagem e sem espironolactona.",
+pista:"Pai com AVC aos 45 anos e HAS antes dos 40.",
+muda:"Se ela usasse espironolactona, seria preciso suspendê-la antes da dosagem.",
+cmp:"Triagem (RAR) → confirmação (supressão) → localização (TC/cateterismo).",
+arm:"Usar o K normal para descartar a doença.",
+regra:"K normal não exclui hiperaldosteronismo.",
+apl:"Corrigir hipocalemia antes de dosar, quando houver.",
+bc:"O dado normal (K) é colocado para induzir ao erro.",
+f:"Guia HAS, cap. 5, p. 6–7"});
+
+Q({id:"A04-Q02",a:4,sub:"Preparo e interpretação da RAR",comp:"Interpretação de exame",est:"SCBH",cog:"A",passos:2,
+q:"Homem de 50 anos com HAS resistente e K de 2,9 mEq/L teve relação aldosterona/renina normal, colhida em uso de espironolactona 50 mg e sem reposição de potássio. Sobre esse resultado, é CORRETO afirmar:",
+o:[["Ele exclui hiperaldosteronismo, pois a relação é o exame de maior sensibilidade.","Errada. O exame foi colhido em condições que o invalidam."],
+["Ele confirma hiperplasia bilateral, que dispensa teste de supressão e imagem.","Errada. O resultado normal não confirma nada; e a sequência exige supressão e imagem."],
+["Ele não é confiável: K baixo e espironolactona falseiam a relação; repetir após corrigir.","Correta. Corrigir o K e suspender a espironolactona antes de repetir."],
+["Ele indica investigar feocromocitoma, pois a hipocalemia sem hiperaldo sugere catecolaminas.","Errada. Não há paroxismos; e o exame precisa ser repetido corretamente."]],c:2,
+res:"RAR colhida com K baixo e em uso de espironolactona não é confiável: repetir após corrigir.",
+conc:"Antes da RAR: corrigir K e suspender espironolactona. Triagem positiva: RAR elevada com aldosterona ≥ 15 ng/dL.",
+rac:"1) Identifique os dois interferentes. 2) Conclua que o resultado é inválido. 3) Repita nas condições corretas.",
+pista:"'Em uso de espironolactona' e 'sem reposição'.",
+muda:"Colhida após correção, uma RAR elevada com aldosterona ≥ 15 seria triagem positiva.",
+cmp:"Resultado normal válido × resultado normal em condição inadequada.",
+arm:"Aceitar o laudo sem checar o preparo.",
+regra:"Corrigir K e suspender espironolactona antes da RAR.",
+apl:"Durante a suspensão, controlar a PA com fármacos que interferem menos.",
+bc:"Afirmativas em que o erro está na interpretação, não em palavra absoluta.",
+f:"Guia HAS, cap. 5, p. 6–7"});
+
+Q({id:"A04-Q03",a:4,sub:"Hiperaldosteronismo — localização",comp:"Sequência diagnóstica",est:"Base",cog:"A",passos:2,
+q:"Paciente de 47 anos tem hiperaldosteronismo confirmado por infusão salina. A TC mostra nódulo de 1,2 cm na adrenal direita e adrenal esquerda espessada. Ele aceita cirurgia. Qual o próximo passo?",
+o:[["Adrenalectomia direita, pois o nódulo identificado é o provável produtor de aldosterona.","Errada. Com adrenal contralateral espessada, a doença pode ser bilateral."],
+["Cateterismo de veias adrenais para confirmar se a produção é unilateral.","Correta. Em candidato a cirurgia, o cateterismo define a lateralização."],
+["Adrenalectomia bilateral, pois as duas adrenais estão alteradas na tomografia.","Errada. Doença bilateral é tratada clinicamente, não com cirurgia bilateral."],
+["Espironolactona definitiva, sem mais exames, pois a TC já sugere hiperplasia.","Errada. Se for unilateral, a cirurgia pode curar; é preciso confirmar."]],c:1,
+res:"Candidato a cirurgia: cateterismo de veias adrenais antes de operar.",
+conc:"RAR → supressão → TC → cateterismo (se candidato) → unilateral: adrenalectomia; bilateral: espironolactona/eplerenona.",
+rac:"1) Doença confirmada. 2) TC ambígua. 3) Paciente quer cirurgia: lateralizar.",
+pista:"Nódulo de um lado e espessamento do outro.",
+muda:"Se ele recusasse cirurgia, trataria com antagonista mineralocorticoide sem cateterismo.",
+cmp:"Adenoma (cirurgia) × hiperplasia bilateral (clínico).",
+arm:"Operar pela imagem.",
+regra:"Cirurgia só após lateralização.",
+apl:"Ginecomastia com espironolactona: trocar por eplerenona.",
+bc:"Todas as opções são tratamentos reais do hiperaldosteronismo.",
+f:"Guia HAS, cap. 5, p. 6"});
+
+Q({id:"A04-Q04",a:4,sub:"Renovascular aterosclerótica",comp:"Pista → exame → conduta",est:"ENAMED",cog:"N",passos:3,
+q:"Homem de 72 anos, tabagista, com DAC e claudicação, teve creatinina de 1,2 para 1,9 mg/dL 10 dias após iniciar enalapril. Tem sopro abdominal e dois episódios de edema agudo de pulmão súbito nos últimos 2 meses, com FE de 55%. Qual a sequência mais adequada?",
+o:[["Manter o enalapril, pois o aumento da creatinina até 60% é aceitável em diabéticos.","Errada. O aceitável é até ~30%; aqui foi ~58%, e ele nem é diabético."],
+["Suspender o IECA, pedir Doppler de artérias renais e discutir revascularização.","Correta. Suspeita de estenose renal; EAP flash é uma das indicações seletivas."],
+["Suspender o IECA, iniciar espironolactona e solicitar ecocardiograma com estresse.","Errada. A pista é renovascular; o eco já mostrou FE preservada."],
+["Associar losartana em dose baixa ao enalapril e repetir a creatinina em 6 meses.","Errada. IECA + BRA é proscrito e a creatinina exige ação agora."]],c:1,
+res:"Cr ↑ > 30% com IECA + sopro + EAP flash: suspender IECA, Doppler renal, considerar revascularização.",
+conc:"Renovascular aterosclerótica: tratamento clínico na maioria (CORAL, ASTRAL); revascularização em casos selecionados como EAP flash ou perda progressiva de função.",
+rac:"1) Calcule: (1,9 − 1,2)/1,2 ≈ 58%. 2) Sopro + aterosclerose difusa. 3) EAP flash com FE normal. 4) Investigar e considerar revascularização.",
+pista:"EAP súbito com FE preservada.",
+muda:"Sem EAP flash nem perda progressiva de função, o tratamento seria clínico.",
+cmp:"Aterosclerótica (clínico, exceções) × displasia fibromuscular (angioplastia).",
+arm:"Aceitar qualquer aumento de creatinina com IECA.",
+regra:"Cr ↑ > 30% com IECA/BRA: suspender e investigar.",
+apl:"Estatina e antiagregante fazem parte do tratamento clínico.",
+bc:"Cálculo de percentual e exceção à regra do tratamento clínico.",
+f:"Guia HAS, cap. 5, p. 7; cap. 6, p. 8"});
+
+Q({id:"A04-Q05",a:4,sub:"Displasia fibromuscular",comp:"Diagnóstico → tratamento",est:"Base",cog:"A",passos:2,
+q:"Mulher de 27 anos tem HAS estágio 2 de início há 4 meses, sopro abdominal e assimetria renal de 1,8 cm ao ultrassom. AngioTC mostra estenose em 'colar de contas' no terço médio da artéria renal direita. Qual o tratamento mais adequado?",
+o:[["Angioplastia sem stent da artéria renal direita.","Correta. Displasia fibromuscular: angioplastia isolada."],
+["Tratamento clínico exclusivo com IECA e estatina.","Errada. É a regra na aterosclerótica, não na displasia."],
+["Angioplastia com stent e dupla antiagregação.","Errada. O stent não é necessário na displasia."],
+["Nefrectomia direita pela assimetria renal.","Errada. Medida extrema e desnecessária."]],c:0,
+res:"Displasia fibromuscular: angioplastia sem stent.",
+conc:"Mulher jovem com 'colar de contas' no terço médio = displasia fibromuscular. Aterosclerótica: ostial, idoso, tratamento clínico.",
+rac:"1) Idade e padrão angiográfico. 2) Displasia. 3) Angioplastia sem stent.",
+pista:"'Colar de contas' em mulher jovem.",
+muda:"Lesão ostial em idoso tabagista: aterosclerótica, tratamento clínico.",
+cmp:"Displasia × aterosclerótica.",
+arm:"Aplicar CORAL/ASTRAL à displasia.",
+regra:"Jovem + colar de contas = angioplastia sem stent.",
+apl:"HAS de início < 30 anos sempre levanta suspeita de causa secundária.",
+bc:"Alternativas curtas e homogêneas: só o conteúdo decide.",
+f:"Guia HAS, cap. 5, p. 7"});
+
+Q({id:"A04-Q06",a:4,sub:"Feocromocitoma — triagem",comp:"Pista → exame",est:"ENAMED",cog:"N",passos:2,
+q:"Homem de 41 anos tem incidentaloma adrenal esquerdo de 3,5 cm, heterogêneo, achado em TC por cólica renal. PA de 146/92 mmHg, sem crises relatadas. Será submetido a colonoscopia com sedação na próxima semana. Qual a conduta mais adequada antes do procedimento?",
+o:[["Dosar metanefrinas plasmáticas livres ou urinárias, mesmo sem paroxismos.","Correta. Incidentaloma é indicação de rastrear feocromocitoma, sobretudo antes de anestesia."],
+["Liberar a sedação, pois sem paroxismos o feocromocitoma está excluído.","Errada. Incidentaloma por si já indica rastreio; crise anestésica é risco real."],
+["Iniciar propranolol para proteger contra crise durante a sedação.","Errada. Betabloqueador antes de alfa pode precipitar crise se for feocromocitoma."],
+["Realizar cintilografia com MIBG como primeiro exame de triagem.","Errada. MIBG é para localização extra-adrenal ou metástase, após bioquímica."]],c:0,
+res:"Incidentaloma adrenal: dosar metanefrinas antes de anestesia, mesmo sem paroxismos.",
+conc:"Indicações de investigar feocromocitoma: paroxismos, HAS lábil, incidentaloma, síndromes genéticas, crise com BB ou anestesia.",
+rac:"1) Incidentaloma = indicação de rastreio. 2) Procedimento com sedação = risco de crise. 3) Metanefrinas antes.",
+pista:"Incidentaloma + sedação programada.",
+muda:"Num hipertenso sem incidentaloma e sem paroxismos, metanefrinas seriam inadequadas (PSU-MG 2023).",
+cmp:"Incidentaloma (rastrear) × HAS sem pista (não rastrear).",
+arm:"Exigir paroxismos para pensar em feocromocitoma.",
+regra:"Incidentaloma adrenal → metanefrinas e RAR.",
+apl:"O incidentaloma também é indicação de rastrear hiperaldosteronismo.",
+bc:"Inverte o padrão PSU-MG: aqui a pista não é o paroxismo, é o incidentaloma.",
+f:"Guia HAS, cap. 5, p. 6–7"});
+
+Q({id:"A04-Q07",a:4,sub:"Feocromocitoma — preparo",comp:"Conduta perioperatória",est:"SCBH",cog:"A",passos:2,
+q:"Sobre o preparo pré-operatório do feocromocitoma, é CORRETO afirmar:",
+o:[["Inicia-se o betabloqueador e, após 10 a 14 dias, acrescenta-se o alfabloqueador.","Errada. A ordem é inversa: alfa antes de beta."],
+["Inicia-se doxazosina por 10–14 dias, com hidratação e sal; beta só depois, se taquicardia.","Correta. Alfabloqueio com expansão volêmica; beta só depois."],
+["Restringe-se sal e água para evitar picos hipertensivos durante a indução anestésica.","Errada. O paciente é contraído e precisa de volume e sal."],
+["Dispensa-se o alfabloqueio quando a PA basal está controlada com BCC antes da cirurgia.","Errada. O alfabloqueio é o preparo padrão."]],c:1,
+res:"Alfa (doxazosina) 10–14 dias + volume e sal → beta se taquicardia → adrenalectomia.",
+conc:"Catecolaminas causam vasoconstrição alfa e contração de volume. Beta isolado deixa o alfa sem oposição.",
+rac:"Lembre a ordem dos bloqueios e o estado volêmico.",
+pista:"Ordem dos fármacos.",
+muda:"Na crise aguda: nitroprussiato ou alfabloqueio EV, nunca BB isolado.",
+cmp:"Feocromocitoma (alfa → beta) × dissecção (beta → vasodilatador).",
+arm:"Inverter a ordem.",
+regra:"Feo: alfa antes de beta.",
+apl:"Mesma lógica na crise por cocaína.",
+bc:"Erros técnicos de sequência e de volume, não de palavra absoluta.",
+f:"Guia HAS, cap. 5, p. 7; cap. 7, p. 10"});
+
+Q({id:"A04-Q08",a:4,sub:"Síndrome de Cushing",comp:"Sequência diagnóstica",est:"Base",cog:"A",passos:2,
+q:"Mulher de 34 anos tem HAS, diabetes recente, fraqueza proximal e estrias violáceas largas. Cortisol urinário livre de 24 h elevado e ausência de supressão com dexametasona 1 mg. Nega corticoide. Qual o próximo passo?",
+o:[["Ressonância de hipófise, pois a maioria dos casos é doença de Cushing.","Errada. Antes da imagem, o ACTH define se é dependente ou independente."],
+["Dosar ACTH para separar causa dependente de independente de ACTH.","Correta. Hipercortisolismo confirmado (2 testes): próximo passo é o ACTH."],
+["Repetir a supressão com dexametasona, pois um único teste não basta.","Errada. Já há dois testes alterados (urinário e supressão)."],
+["TC de adrenais e de tórax ao mesmo tempo, para procurar tumor ectópico.","Errada. A imagem depende do resultado do ACTH."]],c:1,
+res:"Hipercortisolismo confirmado (2 de 3): dosar ACTH antes da imagem.",
+conc:"Cushing: 2 de 3 (urinário 24 h, salivar à meia-noite, dexametasona 1 mg) → ACTH → RM de hipófise ou TC de adrenais. Excluir corticoide exógeno.",
+rac:"1) Conte os testes: dois alterados. 2) Confirmado. 3) ACTH.",
+pista:"Dois testes já positivos.",
+muda:"Com apenas um teste alterado, faria um segundo de triagem.",
+cmp:"ACTH alto (hipófise/ectópico) × ACTH baixo (adrenal).",
+arm:"Pular para imagem.",
+regra:"Bioquímica → ACTH → imagem.",
+apl:"Tratamento: retirar a fonte.",
+bc:"Questão de sequência: todas as opções são exames do fluxograma.",
+f:"Guia HAS, cap. 5, p. 7"});
+
+Q({id:"A04-Q09",a:4,sub:"Investigação inicial guiada por pistas",comp:"Pista → exame",est:"ENAMED",cog:"N",passos:3,
+q:"Homem de 47 anos, IMC 33 kg/m², tem PA de 198/112 mmHg confirmada em MRPA; era normal no exame ocupacional de 8 meses atrás. Queixa sonolência diurna e cansaço; a esposa relata ronco. Nega crises de cefaleia, sudorese ou palpitação. K 3,4 mEq/L. Qual exame é INADEQUADO na investigação inicial?",
+o:[["Relação aldosterona/renina, pela HAS grave de início recente e K baixo.","Adequado. Estágio 3 recente e hipocalemia indicam rastrear."],
+["Polissonografia, pela obesidade, ronco e sonolência diurna.","Adequado. Pistas clássicas de AOS."],
+["TSH sérico, pois disfunção tireoidiana pode causar ou agravar a HAS.","Adequado. TSH faz parte da investigação inicial nesse contexto."],
+["Metanefrinas urinárias, pela gravidade da hipertensão arterial.","INADEQUADO. Sem paroxismos ou incidentaloma, metanefrinas não fazem parte da investigação inicial."]],c:3,
+res:"Inadequado: metanefrinas sem paroxismos nem incidentaloma.",
+conc:"Investigar secundária com pista e escolher o exame pela pista: RAR (resistente, K baixo, estágio 3), polissonografia (ronco), TSH, metanefrinas (paroxismos, incidentaloma).",
+rac:"1) HAS estágio 3 recente: investigar. 2) Ligue cada pista ao exame. 3) Gravidade isolada não é pista de feocromocitoma.",
+pista:"'Nega crises de cefaleia, sudorese ou palpitação'.",
+muda:"Com paroxismos ou incidentaloma, as metanefrinas seriam adequadas.",
+cmp:"Pista de hiperaldo/AOS × pista de feocromocitoma.",
+arm:"Pedir todos os exames de secundária em bloco.",
+regra:"Cada exame de secundária precisa de uma pista.",
+apl:"Padrão PSU-MG 2023, com K baixo acrescentado.",
+bc:"Pede a INADEQUADA entre exames que parecem todos razoáveis.",
+f:"Guia HAS, cap. 5, p. 7"});
+
+Q({id:"A04-Q10",a:4,sub:"Coarctação no adulto jovem",comp:"Semiologia → exame",est:"SCBH",cog:"A",passos:2,
+q:"Rapaz de 18 anos tem PA de 158/90 mmHg no membro superior direito e 126/80 mmHg na coxa. Pulsos femorais diminuídos e sopro sistólico interescapular. Sobre o caso, é CORRETO afirmar:",
+o:[["O gradiente acima de 20 mmHg e os femorais fracos sugerem coarctação; o eco é o exame inicial.","Correta. Gradiente de 32 mmHg e femorais fracos: coarctação; eco e depois angioTC/angioRM."],
+["O gradiente é fisiológico, pois a PA da perna é normalmente menor que a do braço no adolescente.","Errada. Fisiologicamente a PA da perna é igual ou maior que a do braço."],
+["O diagnóstico exige cateterismo cardíaco, pois o ecocardiograma não visualiza o arco aórtico.","Errada. Eco, angioTC e angioRM costumam bastar."],
+["Após a correção, a HAS desaparece em todos os casos e o seguimento pode ser encerrado.","Errada. Pode haver HAS residual; o seguimento continua."]],c:0,
+res:"Gradiente braço > perna ≥ 20 mmHg + femorais fracos = coarctação.",
+conc:"Coarctação: HAS em criança/jovem, PA MMSS > MMII (gradiente ≥ 20 mmHg), femorais fracos ou atrasados. Eco → angioTC/angioRM. Correção cirúrgica ou stent; seguir a HAS residual.",
+rac:"1) Gradiente de 32 mmHg. 2) Femorais fracos e sopro interescapular. 3) Coarctação.",
+pista:"PA menor na perna.",
+muda:"No RN com IC ao fechar o canal: prostaglandina E1.",
+cmp:"Coarctação × HAS primária do adolescente (obesidade).",
+arm:"Achar normal a PA da perna menor que a do braço.",
+regra:"Jovem hipertenso: medir PA nos 4 membros.",
+apl:"Coarctação apareceu 3× nas provas analisadas (Santa Casa BH 2026, IPSEMG 2×).",
+bc:"A afirmativa correta é a mais detalhada aqui, mas as erradas têm erros técnicos plausíveis.",
+f:"Guia HAS, cap. 5, p. 7; cap. 8, p. 12"});
+
+Q({id:"A04-Q11",a:4,sub:"AOS e HAS resistente",comp:"Integração",est:"Base",cog:"N",passos:2,
+q:"Homem de 55 anos com HAS resistente verdadeira, obeso, roncador e non-dipper na MAPA, teve polissonografia com apneia grave. A relação aldosterona/renina é normal, colhida corretamente. Qual plano é mais adequado?",
+o:[["CPAP e perda de peso, mantendo os anti-hipertensivos e acrescentando espironolactona.","Correta. AOS: CPAP e peso; a HAS resistente continua tratada, com espironolactona como 4ª droga."],
+["CPAP e suspensão dos anti-hipertensivos, pois a AOS tratada normaliza a PA nesses casos.","Errada. A HAS deve continuar sendo tratada normalmente."],
+["Adrenalectomia laparoscópica, pois AOS e hiperaldosteronismo costumam coexistir.","Errada. A RAR foi normal; não há indicação."],
+["Clonidina como 4ª droga, pela ação central sobre o simpático ativado na apneia.","Errada. A 4ª droga na resistente é a espironolactona; clonidina fica para refratária."]],c:0,
+res:"AOS: CPAP + perda de peso; HAS resistente segue com espironolactona.",
+conc:"AOS ativa o simpático e causa HAS resistente e non-dipper. Tratar a AOS e a HAS normalmente.",
+rac:"1) AOS confirmada. 2) Hiperaldo descartado. 3) Resistente verdadeira: 4ª droga = espironolactona.",
+pista:"RAR normal colhida corretamente.",
+muda:"Com RAR positiva e supressão confirmatória, seguiria a investigação de hiperaldosteronismo.",
+cmp:"Espironolactona (resistente) × clonidina (refratária).",
+arm:"Achar que o CPAP dispensa o tratamento da HAS.",
+regra:"AOS: CPAP + tratar a HAS normalmente.",
+apl:"Sono de 7–9 h faz parte das MEV.",
+bc:"Integra duas causas secundárias com o algoritmo da resistente.",
+f:"Guia HAS, cap. 5, p. 7; cap. 6, p. 9"});
+
+Q({id:"A04-Q12",a:4,sub:"Pistas de secundária por idade",comp:"Raciocínio por probabilidade",est:"SCBH",cog:"A",passos:2,
+q:"Sobre a hipertensão secundária, é CORRETO afirmar:",
+o:[["Hipertireoidismo tende a causar HAS diastólica, e hipotireoidismo, HAS sistólica com taquicardia.","Errada. É o inverso: hipo = diastólica; hiper = sistólica com taquicardia."],
+["Na criança predominam rim e coarctação; no idoso, estenose aterosclerótica e DRC.","Correta. A causa provável muda com a idade."],
+["A investigação deve ser feita em todo hipertenso, pois 30% dos casos são secundários.","Errada. 90–95% são primários; investiga-se com pista."],
+["Na displasia fibromuscular, o tratamento padrão é clínico, como demonstrado pelo estudo CORAL.","Errada. CORAL é da aterosclerótica; displasia faz angioplastia."]],c:1,
+res:"Causa provável por idade: criança (rim, coarctação), jovem (displasia, rim, hiperaldo), idoso (aterosclerótica, DRC).",
+conc:"Sinais de alerta: < 30 anos ou piora abrupta após 55; resistente; hipocalemia; paroxismos; LOA desproporcional; sopro; Cr ↑ > 30% com IECA/BRA; EAP súbito; ronco; PA braço > perna.",
+rac:"Confira cada afirmativa: tireoide invertida, prevalência errada, ensaio aplicado à doença errada.",
+pista:"Erros de inversão e de ensaio clínico.",
+muda:"Se a afirmativa A estivesse na ordem certa, também seria correta.",
+cmp:"Hipotireoidismo (diastólica) × hipertireoidismo (sistólica).",
+arm:"Não perceber a inversão.",
+regra:"Idade orienta a causa provável.",
+apl:"Criança com HAS: sempre pensar primeiro em rim e coarctação.",
+bc:"Afirmativas com inversões sutis, sem palavra absoluta denunciando o erro.",
+f:"Guia HAS, cap. 5, p. 6–7; cap. 2, p. 4"});
+
+// Unidade 5 — Tratamento: MEV, fármacos, metas e HAS resistente (18)
+Q({id:"A05-Q01",a:5,sub:"Início com combinação dupla",comp:"Conduta terapêutica",est:"ENAMED",cog:"A",passos:2,
+q:"Homem de 50 anos, negro, sem comorbidades, tem HAS estágio 1 confirmada por MAPA (24 h 142/90). Risco intermediário pelo PREVENT. Exames normais, sem albuminúria. Segundo a Diretriz Brasileira 2025, qual a conduta inicial mais adequada?",
+o:[["MEV isolada por 6 meses, já que o risco é intermediário e não há lesão de órgão-alvo.","Errada. No Brasil, HAS confirmada recebe fármaco ao diagnóstico, com MEV."],
+["MEV + BRA e anlodipino em dose baixa, preferencialmente em comprimido único.","Correta. Combinação dupla inicial para a maioria; BCC é boa escolha no paciente negro."],
+["MEV + anlodipino em dose máxima, já que o BCC funciona melhor em pacientes negros.","Errada. Dupla em dose baixa é preferida à monoterapia em dose alta."],
+["MEV + atenolol e hidroclorotiazida, combinação com maior experiência clínica.","Errada. BB não é 1ª linha sem indicação, e atenolol deve ser evitado."]],c:1,
+res:"HAS confirmada sem exceção para monoterapia: MEV + combinação dupla em dose baixa, em comprimido único.",
+conc:"Monoterapia só em: pré-HAS de alto risco, estágio 1 de baixo risco, ≥ 80 anos, frágil, ortostatismo sintomático. Combinações preferidas: IECA/BRA + BCC; IECA/BRA + tiazídico.",
+rac:"1) Estágio 1, risco intermediário: não é exceção. 2) Dupla em dose baixa. 3) Escolha classes adequadas (BCC no negro).",
+pista:"'Risco intermediário', não baixo.",
+muda:"Se fosse estágio 1 de baixo risco, monoterapia seria aceitável.",
+cmp:"Dupla em dose baixa × monoterapia em dose plena.",
+arm:"Adiar fármaco com 'só MEV'.",
+regra:"Maioria: dupla em comprimido único.",
+apl:"Reavaliar em ~4 semanas; sem meta, otimizar doses e depois tripla.",
+bc:"Distrator de monoterapia em paciente negro testa se você conhece a regra de 2025.",
+f:"Guia HAS, cap. 6, p. 8–9"});
+
+Q({id:"A05-Q02",a:5,sub:"Exceções da monoterapia",comp:"Individualização",est:"Base",cog:"A",passos:2,
+q:"Em qual paciente com HAS confirmada a monoterapia inicial é a escolha mais adequada?",
+o:[["Mulher de 82 anos, ativa, com HAS estágio 2 e sem ortostatismo.","Correta. ≥ 80 anos é exceção à combinação, mesmo se ativa."],
+["Homem de 60 anos com estágio 1 e diabetes com albuminúria.","Errada. Alto risco com HAS: combinação dupla."],
+["Mulher de 45 anos com estágio 2 e risco cardiovascular baixo.","Errada. Estágio 2 pede combinação."],
+["Homem de 70 anos, robusto, com estágio 1 e DRC estágio 3.","Errada. Alto risco (DRC): combinação."]],c:0,
+res:"≥ 80 anos: monoterapia, titulação lenta.",
+conc:"Monoterapia: pré-HAS de alto risco, estágio 1 de baixo risco, ≥ 80 anos, frágil, ortostatismo sintomático.",
+rac:"Compare cada paciente com a lista de exceções; só a idade ≥ 80 se encaixa.",
+pista:"82 anos.",
+muda:"Se a paciente de 45 anos tivesse estágio 1 de baixo risco, também seria monoterapia.",
+cmp:"Idade ≥ 80 (mono) × idoso de 70 com DRC (dupla).",
+arm:"Achar que 'ativa e sem ortostatismo' obriga a combinação.",
+regra:"≥ 80, frágil, ortostatismo ou estágio 1 baixo risco → mono.",
+apl:"Meta no ≥ 80 anos: individualizar, < 130/80 se tolerado.",
+bc:"Alternativas curtas e paralelas: exige conhecer a lista.",
+f:"Guia HAS, cap. 6, p. 8"});
+
+Q({id:"A05-Q03",a:5,sub:"Betabloqueador com indicação",comp:"Escolha do fármaco",est:"SCBH",cog:"A",passos:2,
+q:"Sobre o uso de betabloqueadores na HAS segundo a Diretriz Brasileira 2025, é CORRETO afirmar:",
+o:[["São de primeira linha para todos os hipertensos abaixo de 60 anos.","Errada. Deixaram de ser 1ª linha sem indicação."],
+["Nunca devem ser associados a BCC, seja ele di-hidropiridínico ou não.","Errada. BB + BCC di-hidropiridínico é associação adequada."],
+["Têm indicação na mulher que planeja gestar, exceto o atenolol.","Correta. BB (não atenolol) é opção para quem planeja gestação."],
+["O atenolol é o preferido quando há doença coronariana estabelecida.","Errada. Preferem-se carvedilol, bisoprolol ou metoprolol succinato."]],c:2,
+res:"BB (exceto atenolol) é opção na mulher que planeja gestar.",
+conc:"BB só com indicação: IC FEr, DAC/pós-IAM, FA, aorta, enxaqueca, mulher que planeja gestar. Evitar BB + verapamil/diltiazem e BB + clonidina.",
+rac:"Teste cada afirmativa: 1ª linha (não), associação com DHP (pode), atenolol (evitar).",
+pista:"'Exceto o atenolol'.",
+muda:"Se a afirmativa B falasse de BCC não di-hidropiridínico, estaria correta.",
+cmp:"BB + DHP (adequado) × BB + verapamil/diltiazem (evitar).",
+arm:"Usar 'nunca' como sinal automático de erro sem checar o conteúdo.",
+regra:"BB só com indicação; atenolol, evitar.",
+apl:"Hipertensa com enxaqueca: BB tem dupla utilidade.",
+bc:"Afirmativas com nuance de subclasse (DHP × não DHP; atenolol × outros).",
+f:"Guia HAS, cap. 6, p. 8; cap. 8, p. 12"});
+
+Q({id:"A05-Q04",a:5,sub:"Edema por BCC",comp:"Efeito adverso → conduta",est:"ENAMED",cog:"N",passos:3,
+q:"Mulher de 67 anos usa anlodipino 10 mg e clortalidona 12,5 mg. Queixa edema bilateral de tornozelos há 2 meses, pior à tarde. Sem dispneia, sem estase jugular, pulmões limpos, BNP normal. PA 128/78 mmHg. O plantonista anterior dobrou a clortalidona, sem melhora. Qual a melhor conduta?",
+o:[["Trocar a clortalidona por furosemida, mais potente para mobilizar o edema periférico.","Errada. O edema não é por retenção de volume; diurético mais forte não resolve."],
+["Reduzir o anlodipino e associar IECA ou BRA, voltando a clortalidona à dose anterior.","Correta. Edema por vasodilatação pré-capilar; IECA/BRA reduz o edema e mantém a PA."],
+["Manter o esquema e solicitar ecocardiograma para investigar IC de fração preservada.","Errada. Sem congestão e com BNP normal, IC não é a explicação."],
+["Suspender o anlodipino e manter a clortalidona em dose dobrada como monoterapia.","Errada. Mantém a dose de diurético que não trouxe benefício e aumenta seus efeitos adversos."]],c:1,
+res:"Edema do BCC: reduzir dose e associar IECA/BRA; diurético não ajuda.",
+conc:"O BCC dilata a arteríola (pré-capilar) e aumenta a pressão capilar, sem retenção de sódio. IECA/BRA dilata o lado pós-capilar e reduz o edema.",
+rac:"1) Edema sem congestão, BNP normal. 2) Dobrar diurético falhou: confirma que não é volume. 3) Ajustar o BCC e associar IECA/BRA.",
+pista:"O diurético dobrado não funcionou.",
+muda:"Com estase jugular, estertores e BNP alto, investigaria IC.",
+cmp:"Edema do BCC × edema da IC.",
+arm:"Tratar edema de BCC com diurético.",
+regra:"Troque a classe ou ajuste a dose, não some diurético.",
+apl:"Combinação IECA/BRA + BCC é preferida justamente por isso.",
+bc:"A conduta errada já tomada no caso é parte do raciocínio.",
+f:"Guia HAS, cap. 6, p. 8; cap. 9, p. 13"});
+
+Q({id:"A05-Q05",a:5,sub:"Combinações a evitar",comp:"Interação",est:"SCBH",cog:"A",passos:2,
+q:"Paciente com HAS e angina estável usa metoprolol succinato 100 mg e losartana 100 mg, com PA de 146/90 mmHg e FC de 58 bpm. Sobre o terceiro fármaco, é CORRETO afirmar:",
+o:[["Diltiazem é a melhor escolha, pois trata a angina e a PA ao mesmo tempo.","Errada. BB + diltiazem com FC 58: risco de bradicardia e BAV."],
+["Anlodipino é adequado, pois trata a angina sem somar efeito no nó AV.","Correta. BCC di-hidropiridínico combina bem com BB."],
+["Enalapril é adequado, por somar proteção cardiovascular à losartana.","Errada. IECA + BRA é proscrito."],
+["Clonidina é adequada, por reduzir a frequência e o consumo de oxigênio.","Errada. BB + clonidina deve ser evitado."]],c:1,
+res:"Com BB e FC 58: BCC di-hidropiridínico (anlodipino).",
+conc:"Evitar: IECA + BRA; BB + verapamil/diltiazem; BB + clonidina. DAC: BB + IECA/BRA; BCC se angina.",
+rac:"1) Já usa BB com FC baixa. 2) Elimine o que soma bradicardia (diltiazem, clonidina) e o que duplica SRAA (enalapril). 3) Anlodipino.",
+pista:"FC de 58 bpm.",
+muda:"Num asmático sem BB, diltiazem poderia ser opção para controle de FC.",
+cmp:"BCC DHP × não DHP.",
+arm:"Escolher diltiazem por 'tratar angina'.",
+regra:"BB + DHP sim; BB + verapamil/diltiazem não.",
+apl:"Se a PA seguir alta, acrescentar tiazídico.",
+bc:"Todos os fármacos citados têm alguma lógica; a interação decide.",
+f:"Guia HAS, cap. 6, p. 8; cap. 8, p. 12"});
+
+Q({id:"A05-Q06",a:5,sub:"Tiazídico: efeitos metabólicos",comp:"Efeito adverso",est:"Base",cog:"N",passos:2,
+q:"Mulher de 74 anos começou hidroclorotiazida 25 mg há 3 semanas, associada à losartana. Vem com confusão leve e náuseas. Qual conjunto laboratorial é o mais provável e qual a conduta?",
+o:[["Na 128, K 3,2, ácido úrico 8,1: suspender o tiazídico e corrigir os distúrbios.","Correta. Hiponatremia e hipocalemia por tiazídico, típicas da idosa."],
+["Na 148, K 5,6, ácido úrico 3,0: suspender a losartana e hidratar com soro fisiológico.","Errada. Tiazídico causa hiponatremia, hipocalemia e hiperuricemia, não o inverso."],
+["Na 138, K 4,2, cálcio 7,8: repor cálcio e manter a hidroclorotiazida na mesma dose.","Errada. Tiazídico tende a elevar o cálcio, não a reduzi-lo."],
+["Na 132, K 6,0, glicose 60: trocar a losartana por enalapril e manter o tiazídico.","Errada. Hipercalemia e hipoglicemia não são efeitos do tiazídico."]],c:0,
+res:"Idosa com tiazídico e confusão: hiponatremia (e hipocalemia); suspender e corrigir.",
+conc:"Tiazídico: K↓ Na↓ Mg↓, ácido úrico↑, glicose↑, Ca↑. Hiponatremia é especialmente comum em idosas.",
+rac:"1) Início recente de tiazídico. 2) Confusão: pense em sódio. 3) Escolha o perfil compatível.",
+pista:"Idosa + 3 semanas de tiazídico + confusão.",
+muda:"Com diurético de alça, o cálcio tenderia a cair.",
+cmp:"Tiazídico (Ca↑) × alça (Ca↓).",
+arm:"Atribuir a confusão a outra causa sem dosar sódio.",
+regra:"Idosa + tiazídico + confusão = sódio.",
+apl:"Após corrigir, trocar por BCC ou outra classe.",
+bc:"Exige reconhecer o perfil laboratorial completo, não um único item.",
+f:"Guia HAS, cap. 6, p. 8"});
+
+Q({id:"A05-Q07",a:5,sub:"Gota e escolha do fármaco",comp:"Individualização",est:"ENAMED",cog:"N",passos:3,
+q:"Homem de 61 anos, hipertenso com gota recorrente e osteopenia, usa hidroclorotiazida 25 mg + enalapril 20 mg 12/12 h. Teve tosse seca persistente desde o início do enalapril. PA 144/90 mmHg, ácido úrico 9,4 mg/dL. Qual o esquema mais adequado?",
+o:[["Losartana + anlodipino, suspendendo o tiazídico e o enalapril.","Correta. Losartana resolve a tosse e é uricosúrica; BCC é neutro para a gota."],
+["Losartana + hidroclorotiazida, pelo benefício do tiazídico na osteopenia.","Errada. A gota recorrente pesa mais que a osteopenia; o tiazídico piora a gota."],
+["Enalapril + losartana em doses menores, para reduzir a tosse do IECA.","Errada. IECA + BRA é proscrito e a tosse persistiria."],
+["Enalapril + anlodipino, suspendendo só o tiazídico e mantendo o IECA.","Errada. Mantém a tosse do IECA e perde o efeito uricosúrico da losartana."]],c:0,
+res:"Gota + tosse por IECA: losartana + anlodipino.",
+conc:"Gota → losartana/BCC; evitar tiazídico. Tosse por IECA → BRA. O benefício do tiazídico na osteoporose não compensa crises de gota.",
+rac:"1) Duas queixas: gota e tosse. 2) Retire tiazídico (gota) e IECA (tosse). 3) Losartana resolve as duas; BCC completa.",
+pista:"Tosse seca + gota recorrente.",
+muda:"Sem gota e com osteoporose, o tiazídico seria vantajoso.",
+cmp:"Losartana (uricosúrica) × outros BRA.",
+arm:"Escolher pelo benefício secundário (osteopenia) ignorando o dano principal (gota).",
+regra:"Gota → losartana/BCC.",
+apl:"Combinação em comprimido único melhora a adesão.",
+bc:"Duas comorbidades e dois efeitos adversos ao mesmo tempo, com distrator de benefício secundário.",
+f:"Guia HAS, cap. 6, p. 8"});
+
+Q({id:"A05-Q08",a:5,sub:"Hipocalemia e cirurgia eletiva",comp:"Conduta perioperatória",est:"ENAMED",cog:"A",passos:2,
+q:"Homem de 59 anos, hipertenso em uso de clortalidona 25 mg e anlodipino 10 mg, fará artroplastia de joelho eletiva amanhã. Potássio 2,8 mEq/L, magnésio 1,4 mg/dL, ECG com QT longo e onda U. PA 132/80 mmHg. Qual a conduta?",
+o:[["Operar, pois a PA está na meta e o potássio será reposto durante a anestesia.","Errada. Hipocalemia e hipomagnesemia com alteração de ECG elevam o risco de arritmia."],
+["Repor potássio e magnésio e adiar a cirurgia eletiva até a correção.","Correta. Distúrbio causado pelo tiazídico: corrigir e adiar a eletiva."],
+["Suspender o anlodipino, responsável pela hipocalemia, e manter a data.","Errada. A causa é o diurético; o BCC não espolia K."],
+["Trocar a clortalidona por furosemida e operar no dia seguinte, como previsto.","Errada. Furosemida também espolia K e Mg."]],c:1,
+res:"Hipocalemia/hipomagnesemia por tiazídico no pré-operatório: corrigir e adiar a eletiva.",
+conc:"Tiazídico: K↓, Mg↓. Hipomagnesemia dificulta a correção do K. Cirurgia eletiva espera.",
+rac:"1) K 2,8 + Mg baixo + QT longo. 2) Causa: clortalidona. 3) Eletiva: adiar.",
+pista:"'Eletiva' + ECG alterado.",
+muda:"Numa cirurgia de urgência, corrige-se e opera-se com monitorização.",
+cmp:"Eletiva (adiar) × urgência (corrigir e operar).",
+arm:"Liberar porque a PA está boa.",
+regra:"Tiazídico: dosar K (e Mg) antes de procedimentos.",
+apl:"Padrão PSU-MG 2026.",
+bc:"Pré-operatório como cenário de efeito adverso de anti-hipertensivo.",
+f:"Guia HAS, cap. 6, p. 8"});
+
+Q({id:"A05-Q09",a:5,sub:"Diurético na DRC avançada",comp:"Escolha do fármaco",est:"Base",cog:"A",passos:2,
+q:"Hipertenso com DRC (TFG 22 mL/min/1,73 m²) e albuminúria usa losartana 100 mg e anlodipino 10 mg. PA 148/92 mmHg, edema leve, K 4,8 mEq/L. Qual o acréscimo mais adequado?",
+o:[["Espironolactona 50 mg, como 4ª droga de escolha agora.","Errada. Ainda não é resistente e o risco de hipercalemia na DRC é alto."],
+["Hidroclorotiazida 25 mg, como na tripla habitual.","Errada. HCTZ perde eficácia com TFG < 30."],
+["Clortalidona ou diurético de alça, ativos com TFG < 30.","Correta. Funcionam com TFG < 30."],
+["Enalapril 20 mg, para reforçar a nefroproteção.","Errada. IECA + BRA é proscrito."]],c:2,
+res:"TFG < 30: clortalidona (exceção entre os tiazídicos) ou alça.",
+conc:"Tiazídicos perdem efeito com TFG < 30, exceto a clortalidona (CLICK). Vigiar K com IECA/BRA/ARM.",
+rac:"1) Falta o diurético da tripla. 2) TFG 22. 3) Clortalidona ou alça.",
+pista:"TFG 22.",
+muda:"Com TFG 60, a hidroclorotiazida seria adequada.",
+cmp:"Clortalidona × hidroclorotiazida na DRC.",
+arm:"Pular para espironolactona antes de completar a tripla.",
+regra:"TFG < 30 → clortalidona ou alça.",
+apl:"iSGLT2 também é indicado nessa DRC com albuminúria.",
+bc:"Alternativas curtas; só a TFG decide.",
+f:"Guia HAS, cap. 6, p. 8; cap. 8, p. 12"});
+
+Q({id:"A05-Q10",a:5,sub:"Metas pressóricas",comp:"Referencial",est:"SCBH",cog:"R",passos:1,
+q:"Sobre as metas pressóricas nas diretrizes recentes, é CORRETO afirmar:",
+o:[["A Diretriz Brasileira 2025 adota < 140/90 para baixo risco e < 130/80 para alto risco.","Errada. Essa era a regra de 2020; em 2025 a meta é única."],
+["A ESC 2024 propõe PAS 120–129 se tolerada; a Diretriz Brasileira, < 130/80 para todos.","Correta. Retrata as duas diretrizes."],
+["A AHA/ACC 2025 recomenda PAS < 120 mmHg para todos, inclusive os idosos frágeis.","Errada. A AHA/ACC 2025 recomenda < 130/80 se tolerado."],
+["O KDIGO 2021 recomenda PAS < 140 mmHg na DRC, pelo risco de lesão renal aguda.","Errada. O KDIGO sugere PAS < 120 se tolerada."]],c:1,
+res:"BR 2025: < 130/80 para todos; ESC 2024: PAS 120–129 se tolerada.",
+conc:"BR 2025 < 130/80; ESC 2024 PAS 120–129/PAD 70–79; AHA/ACC 2025 < 130/80; KDIGO 2021 PAS < 120 se tolerado.",
+rac:"Compare cada número com a diretriz citada.",
+pista:"Diretrizes diferentes com números vizinhos.",
+muda:"Numa prova que cite a diretriz de 2020, < 140/90 no baixo risco seria aceito.",
+cmp:"BR × ESC × AHA × KDIGO.",
+arm:"Responder com a meta antiga.",
+regra:"Brasil 2025: < 130/80 para todos.",
+apl:"No idoso frágil, individualizar.",
+bc:"Afirmativas de referencial, com números trocados entre diretrizes.",
+f:"Guia HAS, cap. 6, p. 9"});
+
+Q({id:"A05-Q11",a:5,sub:"MEV com números",comp:"Valores de referência",est:"Base",cog:"R",passos:1,
+q:"Paciente pergunta quanto sal pode consumir por dia. Segundo o guia, qual orientação está correta?",
+o:[["Até 2 g de sal por dia, o equivalente a uma colher de chá rasa.","Errada. O limite é de 2 g de sódio, não de sal."],
+["Até 5 g de sal por dia, o que corresponde a cerca de 2 g de sódio.","Correta. < 2 g de sódio/dia ≈ 5 g de sal."],
+["Até 10 g de sal por dia, desde que associado à dieta DASH completa.","Errada. 10 g de sal está muito acima do limite."],
+["Até 5 g de sódio por dia, que equivalem a cerca de 2 g de sal.","Errada. Inverte sódio e sal."]],c:1,
+res:"Sódio < 2 g/dia ≈ 5 g de sal.",
+conc:"MEV: sódio < 2 g/dia (5–6 mmHg), DASH (~11 mmHg), ~1 mmHg/kg perdido, ≥ 150 min/sem de aeróbico + resistido (5–8 mmHg), álcool mínimo, sono de 7–9 h.",
+rac:"Diferencie sódio de sal: sal ≈ 40% de sódio.",
+pista:"A inversão sódio × sal.",
+muda:"Na DRC ou com IECA/ARM, cuidado com substitutos de sal ricos em potássio.",
+cmp:"Sódio × sal.",
+arm:"Confundir as unidades.",
+regra:"2 g de sódio = 5 g de sal.",
+apl:"Somadas, as MEV equivalem a um fármaco.",
+bc:"Recordação com distratores de unidade trocada.",
+f:"Guia HAS, cap. 6, p. 9; cap. 9, p. 15"});
+
+Q({id:"A05-Q12",a:5,sub:"Escalonamento",comp:"Algoritmo",est:"ENAMED",cog:"N",passos:3,
+q:"Mulher de 54 anos usa olmesartana 20 mg + anlodipino 5 mg em comprimido único há 5 semanas, com adesão confirmada. MRPA 141/88 mmHg. K 4,3, creatinina normal, sem edema. Ela pergunta se precisa de 'mais um remédio'. Qual a conduta mais adequada?",
+o:[["Acrescentar espironolactona, pois já são dois fármacos sem atingir a meta.","Errada. Espironolactona é a 4ª droga, na resistente."],
+["Otimizar para doses plenas da combinação e, sem meta, acrescentar tiazídico.","Correta. Antes de um terceiro fármaco, otimizar doses; depois, a tripla."],
+["Trocar a olmesartana por enalapril, mais potente, mantendo o anlodipino.","Errada. IECA e BRA têm eficácia semelhante."],
+["Manter o esquema, pois 141/88 está adequado para uma mulher de 54 anos.","Errada. A meta é < 130/80."]],c:1,
+res:"Sem meta com dupla em dose baixa: doses plenas → tripla.",
+conc:"Algoritmo: dupla em dose baixa → sem meta em ~4 sem → doses plenas → tripla (IECA/BRA + BCC + tiazídico) → resistente: espironolactona.",
+rac:"1) 5 semanas, adesão ok, MRPA acima da meta. 2) Doses ainda baixas. 3) Otimizar antes de somar.",
+pista:"'Dose baixa' implícita (20 + 5).",
+muda:"Se já estivesse em doses plenas, a próxima etapa seria a tripla.",
+cmp:"Otimizar dose × somar classe.",
+arm:"Pular etapas.",
+regra:"Dupla → plena → tripla → resistente.",
+apl:"A tripla controla cerca de 90% dos pacientes.",
+bc:"A pergunta da paciente induz a 'mais um remédio'; a resposta é ajustar dose.",
+f:"Guia HAS, cap. 6, p. 8–9"});
+
+Q({id:"A05-Q13",a:5,sub:"Pseudorresistência",comp:"Raciocínio sequencial",est:"ENAMED",cog:"N",passos:3,
+q:"Homem de 62 anos usa losartana 100 mg, anlodipino 10 mg e clortalidona 25 mg. PA de consultório 162/98 mmHg; MRPA 124/78 mmHg. Bebe 1 dose de álcool por dia, sem AINE. Adesão confirmada pela farmácia. O residente quer iniciar espironolactona. Qual a melhor resposta?",
+o:[["Iniciar espironolactona, pois três fármacos em dose plena com diurético caracterizam resistência.","Errada. A MRPA mostra PA controlada; não há resistência."],
+["Rastrear hiperaldosteronismo antes da espironolactona, pela HAS resistente com diurético.","Errada. Sem resistência verdadeira, não há indicação de rastreio por esse motivo."],
+["Não intensificar: é efeito do avental branco, e a PA fora do consultório está controlada.","Correta. Pseudorresistência por efeito do avental branco."],
+["Suspender o álcool e reavaliar no consultório em 4 semanas antes de qualquer decisão.","Errada. Orientar sobre álcool é bom, mas a decisão depende da MRPA, que já está normal."]],c:2,
+res:"MRPA normal com consultório alto: efeito do avental branco; não intensificar.",
+conc:"Pseudorresistência: má adesão, avental branco, técnica, doses, interferentes. Resistente só com MAPA/MRPA alterada.",
+rac:"1) Adesão ok. 2) MRPA controlada. 3) Avental branco: manter.",
+pista:"MRPA 124/78.",
+muda:"Com MRPA 146/92, seria resistente verdadeira: rastrear hiperaldo e AOS e iniciar espironolactona.",
+cmp:"Resistente × pseudorresistente.",
+arm:"Decidir pela PA de consultório.",
+regra:"Resistente só depois da MAPA/MRPA.",
+apl:"Manter MRPA periódica para acompanhar.",
+bc:"Todas as alternativas são etapas reais do algoritmo da resistente.",
+f:"Guia HAS, cap. 6, p. 9; cap. 10, p. 16"});
+
+Q({id:"A05-Q14",a:5,sub:"HAS resistente — 4ª droga",comp:"Conduta terapêutica",est:"Base",cog:"N",passos:2,
+q:"Homem de 58 anos tem HAS resistente verdadeira (MAPA alta, adesão e técnica confirmadas, tripla em doses plenas). RAR normal, sem AOS. K 4,4 mEq/L, TFG 75. Após 3 meses de espironolactona 25 mg, a PA controlou, mas surgiu ginecomastia dolorosa. Qual a conduta?",
+o:[["Trocar a espironolactona pela eplerenona, que é da mesma classe.","Correta. Eplerenona tem menos efeito antiandrogênico."],
+["Suspender a espironolactona e iniciar clonidina como 4ª droga definitiva.","Errada. Clonidina é para refratária; perde-se o benefício do ARM."],
+["Manter a espironolactona e associar tamoxifeno para a ginecomastia.","Errada. Existe alternativa sem o efeito: eplerenona."],
+["Suspender a espironolactona e aumentar a clortalidona para 50 mg.","Errada. Perde o fármaco que controlou a PA e aumenta efeitos metabólicos."]],c:0,
+res:"Ginecomastia com espironolactona: trocar por eplerenona.",
+conc:"Resistente: 4ª droga = espironolactona (PATHWAY-2); eplerenona se ginecomastia. Contraindicada com K > 5,0.",
+rac:"1) ARM funcionou. 2) Efeito adverso antiandrogênico. 3) Manter a classe com eplerenona.",
+pista:"PA controlou com o ARM.",
+muda:"Com K > 5,0, nenhum ARM seria seguro.",
+cmp:"Espironolactona × eplerenona.",
+arm:"Abandonar a classe por um efeito adverso contornável.",
+regra:"Ginecomastia → eplerenona.",
+apl:"Vigiar K e creatinina com qualquer ARM.",
+bc:"Pede manejar o efeito adverso sem perder o benefício.",
+f:"Guia HAS, cap. 6, p. 8–9"});
+
+Q({id:"A05-Q15",a:5,sub:"Resistente × refratária",comp:"Definição aplicada",est:"SCBH",cog:"A",passos:2,
+q:"Paciente usa losartana, anlodipino, clortalidona, espironolactona e doxazosina, todos em dose otimizada, com MAPA de 24 h de 136/84 mmHg e adesão confirmada. É CORRETO classificá-lo como:",
+o:[["Hipertensão resistente controlada, pois a média de 24 h está próxima da meta.","Errada. 136/84 está acima de 130/80 e são cinco fármacos."],
+["Hipertensão refratária: ≥ 130/80 com cinco fármacos, incluindo espironolactona.","Correta. ≥ 5 fármacos com espironolactona e PA ≥ 130/80: refratária."],
+["Hipertensão resistente, pois a refratária exige seis ou mais fármacos em dose plena.","Errada. Refratária é ≥ 5, incluindo espironolactona."],
+["Pseudorresistência, pois a MAPA de 24 h abaixo de 140/90 descarta resistência.","Errada. O limite é ≥ 130/80, e a adesão foi confirmada."]],c:1,
+res:"≥ 5 fármacos com espironolactona e PA ≥ 130/80: refratária.",
+conc:"Resistente: ≥ 130/80 com 3–4 (com diurético) ou controlada com ≥ 4. Refratária: ≥ 130/80 com ≥ 5 (com espironolactona).",
+rac:"1) Conte os fármacos: 5. 2) Inclui espironolactona. 3) MAPA ≥ 130/80.",
+pista:"Cinco fármacos.",
+muda:"Com MAPA 124/76 nos mesmos cinco fármacos, seria resistente controlada.",
+cmp:"Resistente × refratária.",
+arm:"Usar 140/90 como limite.",
+regra:"3–4 = resistente; ≥ 5 com espironolactona = refratária.",
+apl:"Refratária: BB, clonidina, hidralazina; denervação renal em casos selecionados.",
+bc:"Definições com números vizinhos (5 × 6; 130 × 140).",
+f:"Guia HAS, cap. 6, p. 9; cap. 9, p. 15"});
+
+Q({id:"A05-Q16",a:5,sub:"Creatinina após IECA",comp:"Seguimento → cálculo",est:"ENAMED",cog:"N",passos:3,
+q:"Mulher de 60 anos, diabética com albuminúria de 260 mg/g, iniciou ramipril 5 mg. Antes: creatinina 1,10 mg/dL e K 4,7. Após 12 dias: creatinina 1,38 mg/dL e K 5,2. PA 134/82 mmHg. Qual a conduta mais adequada?",
+o:[["Suspender o ramipril, pois a creatinina subiu e o potássio passou de 5,0.","Errada. Aumento de ~25% e K 5,2 (< 5,5) são aceitáveis com vigilância."],
+["Manter o ramipril, orientar dieta e repetir K e creatinina em 1–2 semanas.","Correta. Aumento < 30% e K < 5,5: manter com monitorização."],
+["Trocar o ramipril por losartana, que não altera a hemodinâmica glomerular.","Errada. O BRA tem o mesmo efeito na creatinina."],
+["Pedir Doppler de artérias renais, pois houve aumento de creatinina com IECA.","Errada. A investigação de renovascular é indicada com aumento > 30%."]],c:1,
+res:"Cr ↑ ~25% e K 5,2: manter IECA e monitorar.",
+conc:"IECA/BRA: dosar K e Cr em 1–2 semanas; aceitar ↑ Cr até 30%; contraindicado com K > 5,5.",
+rac:"1) (1,38 − 1,10)/1,10 ≈ 25%. 2) < 30%: aceitável. 3) K 5,2 < 5,5. 4) Manter e repetir.",
+pista:"Cálculo do percentual.",
+muda:"Com creatinina de 1,50 (~36%), suspender e investigar.",
+cmp:"≤ 30% × > 30%.",
+arm:"Suspender por qualquer aumento.",
+regra:"Até 30% de Cr e K até 5,5.",
+apl:"iSGLT2 pode ser associado para nefroproteção adicional.",
+bc:"Exige cálculo com resultado perto do limite.",
+f:"Guia HAS, cap. 6, p. 8; cap. 9, p. 14"});
+
+Q({id:"A05-Q17",a:5,sub:"Inércia terapêutica",comp:"Seguimento",est:"Base",cog:"A",passos:2,
+q:"Homem de 57 anos, hipertenso com DM2, retorna a cada 6 meses com PA de 142/88 mmHg em uso de losartana 50 mg. Em cada consulta a conduta foi 'manter e reforçar dieta'. Adesão boa. Qual o principal problema e a conduta?",
+o:[["Má adesão não declarada; pedir dosagem sérica do fármaco antes de mudar.","Errada. A adesão foi verificada; o problema é a conduta."],
+["Inércia terapêutica; intensificar e reavaliar em 2–4 semanas.","Correta. Sem meta, deve-se intensificar e reavaliar a cada 2–4 semanas."],
+["HAS resistente; iniciar espironolactona como próximo passo.","Errada. Monoterapia em dose baixa não define resistência."],
+["Avental branco; suspender a losartana e observar por 3 meses.","Errada. Não há medida fora do consultório que sugira isso; e DM exige tratamento."]],c:1,
+res:"Inércia terapêutica: intensificar (combinação) e reavaliar em 2–4 semanas.",
+conc:"Reavaliar em 2–4 semanas até a meta; depois a cada 3–6 meses. Causas de descontrole: má adesão e inércia terapêutica.",
+rac:"1) Meses sem meta. 2) Nenhuma mudança de esquema. 3) Inércia. 4) Intensificar.",
+pista:"'Manter' em todas as consultas.",
+muda:"Se a MRPA fosse normal, poderia ser efeito do avental branco.",
+cmp:"Inércia (falha do médico) × má adesão (falha do paciente).",
+arm:"Rotular de resistente quem nunca recebeu tratamento adequado.",
+regra:"Sem meta: mudar algo e voltar em 2–4 semanas.",
+apl:"Comprimido único combinado ajuda a quebrar a inércia.",
+bc:"Cobra o conceito de inércia a partir da história, não por definição.",
+f:"Guia HAS, cap. 6, p. 9"});
+
+Q({id:"A05-Q18",a:5,sub:"Escolha por comorbidade",comp:"Integração",est:"SCBH",cog:"A",passos:2,
+q:"Sobre a escolha do anti-hipertensivo conforme a comorbidade, é CORRETO afirmar:",
+o:[["Na asma, o betabloqueador não seletivo é preferido por não causar broncoespasmo.","Errada. BB não seletivo deve ser evitado na asma."],
+["Na IC de fração reduzida, verapamil e diltiazem são boas opções para a PA.","Errada. BCC não DHP é contraindicado na IC FEr."],
+["No diabético com albuminúria, associa-se IECA ou BRA a um iSGLT2.","Correta. Bloqueio do SRAA + iSGLT2."],
+["Na gota, a hidroclorotiazida é preferível por reduzir o ácido úrico.","Errada. O tiazídico eleva o ácido úrico."]],c:2,
+res:"DM com albuminúria: IECA/BRA + iSGLT2.",
+conc:"DM/DRC albuminúria → IECA/BRA + iSGLT2. IC FEr → INRA/IECA/BRA + BB + espironolactona + iSGLT2. DAC → BB + IECA/BRA. Gota → losartana/BCC. Asma → evitar BB não seletivo. Negros → tiazídico/BCC.",
+rac:"Confira cada par comorbidade-fármaco.",
+pista:"Efeitos invertidos nas erradas.",
+muda:"Na DAC, o betabloqueador passa a ter indicação.",
+cmp:"Fármaco que muda prognóstico × fármaco que só baixa PA.",
+arm:"Não perceber a inversão de efeito.",
+regra:"Escolha pelo paciente: o que ajuda e o que faz mal.",
+apl:"No DM2 com DRC, finerenona pode ser acrescentada.",
+bc:"Afirmativas curtas e paralelas, com efeitos invertidos.",
+f:"Guia HAS, cap. 6, p. 8; cap. 8, p. 12"});
+
+// Unidade 6 — Crise hipertensiva (12)
+Q({id:"A06-Q01",a:6,sub:"Elevação sem LOA",comp:"Classificação → conduta",est:"ENAMED",cog:"N",passos:3,
+q:"Homem de 64 anos, hipertenso que parou a medicação há 3 semanas, vai ao PA por PA de 204/116 mmHg medida na farmácia. Refere cefaleia occipital leve, sem náuseas, déficit, dor torácica ou dispneia. Exame neurológico, cardíaco e fundoscopia normais; ECG com SVE antiga; creatinina igual à basal. Após 30 min de repouso: 192/112 mmHg. Qual a conduta?",
+o:[["Internar em UTI e iniciar nitroprussiato para reduzir 25% da PA média na primeira hora.","Errada. Sem lesão aguda, não há indicação de droga EV nem UTI."],
+["Captopril ou clonidina VO, retomar o esquema crônico e reavaliar em 1 a 7 dias.","Correta. Elevação importante sem LOA aguda: VO e retorno precoce, alvo < 160/100."],
+["Nifedipino sublingual, observação por 2 horas e alta quando a PA ficar abaixo de 140/90.","Errada. Nifedipino sublingual é proscrito e não se normaliza a PA no PS."],
+["Solicitar TC de crânio e troponina antes de qualquer conduta, pela cefaleia e pela SVE.","Errada. Cefaleia leve sem sinais neurológicos e SVE antiga não indicam esses exames."]],c:1,
+res:"Elevação importante sem LOA (antiga urgência): VO, retomar esquema, retorno em 1–7 dias.",
+conc:"Crise: PAS ≥ 180 e/ou PAD ≥ 110. Sem LOA aguda: repouso 30 min → captopril ou clonidina VO → ajustar → reavaliar em 1–7 dias (alvo < 160/100). O termo 'urgência' foi abolido em 2025.",
+rac:"1) PA ≥ 180/110 confirmada. 2) Busca de LOA aguda negativa (SVE antiga, Cr basal, fundo normal). 3) Cefaleia leve não é lesão. 4) VO.",
+pista:"SVE 'antiga' e creatinina 'igual à basal'.",
+muda:"Com déficit focal, confusão, dor torácica ou dispneia: emergência.",
+cmp:"Elevação sem LOA × emergência.",
+arm:"Tratar a cefaleia leve como encefalopatia.",
+regra:"Emergência = lesão aguda, não um número.",
+apl:"A causa mais comum é a suspensão da medicação.",
+bc:"Vinheta com dados alarmantes (cefaleia, SVE) que não mudam a classificação.",
+f:"Guia HAS, cap. 7, p. 10"});
+
+Q({id:"A06-Q02",a:6,sub:"Pseudocrise",comp:"Diferencial",est:"Base",cog:"A",passos:2,
+q:"Mulher de 45 anos chega com cólica renal intensa, agitada e chorando. PA 196/108 mmHg, FC 110 bpm. Exame neurológico normal, sem dor torácica. Qual a conduta inicial mais adequada?",
+o:[["Analgesia adequada e reavaliação da PA após o controle da dor.","Correta. Pseudocrise: tratar a causa (dor)."],
+["Captopril VO e reavaliação em 7 dias, por elevação sem LOA.","Errada. A PA alta é reativa; tratar a dor vem primeiro."],
+["Nitroprussiato EV, pela frequência cardíaca e pela PA acima de 180.","Errada. Não há lesão aguda; droga EV é desnecessária."],
+["Betabloqueador EV para controlar a taquicardia e a PA ao mesmo tempo.","Errada. Taquicardia e PA são reação à dor."]],c:0,
+res:"Pseudocrise por dor: analgesia e reavaliar.",
+conc:"Pseudocrise: PA alta por dor, ansiedade ou retenção urinária. Trata-se a causa.",
+rac:"1) Dor intensa + ansiedade. 2) Sem LOA. 3) Analgesia primeiro.",
+pista:"Cólica renal intensa.",
+muda:"Persistindo ≥ 180/110 após analgesia, segue a avaliação de crise.",
+cmp:"Pseudocrise × elevação sem LOA.",
+arm:"Medicar o número sem tratar a causa.",
+regra:"Dor/ansiedade sem LOA → tratar a causa.",
+apl:"Mesmo raciocínio para retenção urinária.",
+bc:"Alternativas curtas e paralelas.",
+f:"Guia HAS, cap. 7, p. 10"});
+
+Q({id:"A06-Q03",a:6,sub:"Encefalopatia hipertensiva",comp:"Meta temporal",est:"ENAMED",cog:"N",passos:2,
+q:"Mulher de 52 anos, hipertensa, chega sonolenta, com cefaleia intensa, vômitos e convulsão há 1 hora. PA 228/134 mmHg. TC de crânio sem hemorragia; RM com edema vasogênico occipital. Não é gestante. Qual a meta pressórica mais adequada?",
+o:[["Reduzir 20–25% na 1ª hora e chegar a ~160/100 em até 48 h.","Correta. Meta da encefalopatia hipertensiva (PRES)."],
+["Reduzir para PAS entre 100 e 120 mmHg nos primeiros 20 minutos.","Errada. Essa é a meta da dissecção de aorta."],
+["Não tratar a PA, salvo se ela passar de 220/120 mmHg.","Errada. Essa é a lógica do AVC isquêmico sem trombólise."],
+["Normalizar para menos de 130/80 em 6 horas, pelo edema cerebral.","Errada. Normalizar rápido causa isquemia."]],c:0,
+res:"Encefalopatia: ↓ 20–25% na 1ª h → ~160/100 em até 48 h.",
+conc:"Encefalopatia hipertensiva (PRES): nitroprussiato, nitroglicerina ou esmolol, com cautela com o fluxo cerebral.",
+rac:"1) Sintomas neurológicos + edema occipital = encefalopatia (PRES). 2) Lesão aguda: emergência. 3) Meta específica.",
+pista:"Edema vasogênico occipital.",
+muda:"Se fosse gestante com convulsão, seria eclâmpsia: MgSO4 e alvo obstétrico.",
+cmp:"Encefalopatia × AVC × dissecção.",
+arm:"Normalizar a PA.",
+regra:"Cada lesão tem sua meta.",
+apl:"Excluir AVC hemorrágico na TC antes de definir a meta.",
+bc:"Alternativas com as metas de outras emergências.",
+f:"Guia HAS, cap. 7, p. 10; cap. 4, p. 6"});
+
+Q({id:"A06-Q04",a:6,sub:"Dissecção no asmático",comp:"Conduta específica",est:"ENAMED",cog:"N",passos:3,
+q:"Homem de 57 anos, asmático com internação recente por broncoespasmo, tem dor torácica súbita irradiada para o dorso. PA 206/112 mmHg, FC 108 bpm. AngioTC: dissecção tipo B. Qual a conduta inicial mais adequada?",
+o:[["Diltiazem EV para FC < 60, depois vasodilatador se preciso, com PAS 100–120 em 20 min.","Correta. Asma contraindica BB: BCC não DHP controla a FC antes do vasodilatador."],
+["Nitroprussiato EV isolado, reduzindo 25% da PA média na 1ª hora e 160/100 em 6 horas.","Errada. Vasodilatador isolado gera taquicardia reflexa; e a meta é mais rápida."],
+["Esmolol EV em dose plena, pois na dissecção o benefício supera o risco de broncoespasmo.","Errada. Há alternativa sem risco respiratório (diltiazem/verapamil)."],
+["Hidralazina EV em bolus, por ser o vasodilatador mais rápido e com menor custo.","Errada. Causa taquicardia reflexa; contraindicada na dissecção isolada."]],c:0,
+res:"Dissecção + asma: diltiazem/verapamil primeiro; PAS 100–120 e FC < 60 em 20 min.",
+conc:"Dissecção: controlar FC antes do vasodilatador (reduz cisalhamento). BB é a 1ª escolha; na asma, BCC não DHP. Morfina para dor.",
+rac:"1) Dissecção. 2) FC primeiro. 3) Asma contraindica BB → diltiazem/verapamil.",
+pista:"Internação recente por broncoespasmo.",
+muda:"Sem asma: esmolol ou metoprolol EV.",
+cmp:"Dissecção (FC primeiro) × regra geral (vasodilatador).",
+arm:"Vasodilatador isolado.",
+regra:"Dissecção: FC antes do vasodilatador.",
+apl:"Tipo B costuma ser tratada clinicamente, salvo complicações.",
+bc:"Modificador (asma) que muda a primeira droga.",
+f:"Guia HAS, cap. 7, p. 10–11"});
+
+Q({id:"A06-Q05",a:6,sub:"AVC isquêmico e trombólise",comp:"Limiar pressórico",est:"ENAMED",cog:"N",passos:2,
+q:"Homem de 70 anos tem afasia e hemiparesia direita há 90 minutos. TC sem hemorragia; NIHSS 12; sem contraindicações. PA 194/108 mmHg em duas medidas. Qual a conduta em relação à PA?",
+o:[["Trombolisar sem tratar a PA, pois o limite para trombólise é 200/120 mmHg.","Errada. O limite é < 185/110."],
+["Contraindicar a trombólise, pois a PA está acima de 180/105 mmHg.","Errada. 180/105 é a meta após a trombólise; antes, reduz-se para < 185/110."],
+["Reduzir para < 185/110 com droga EV titulável e então trombolisar.","Correta. Abaixo de 185/110 a trombólise é permitida."],
+["Não tratar a PA e não trombolisar, pois só se trata se ≥ 220/120.","Errada. 220/120 vale para quem não fará trombólise."]],c:2,
+res:"Candidato a trombólise com PA ≥ 185/110: reduzir para < 185/110 e trombolisar; depois < 180/105 por 24 h.",
+conc:"AVCi com trombólise: < 185/110 antes; < 180/105 nas 24 h seguintes. Nitroprussiato (labetalol indisponível no Brasil). Sem trombólise: tratar só se ≥ 220/120.",
+rac:"1) Candidato a trombólise. 2) PAS 194 > 185. 3) Reduzir e trombolisar.",
+pista:"194 > 185.",
+muda:"Com 172/98, trombolisaria sem reduzir (padrão ENAMED 2025).",
+cmp:"185/110 (antes) × 180/105 (depois) × 220/120 (sem trombólise).",
+arm:"Confundir os três limites.",
+regra:"185/110 antes; 180/105 depois.",
+apl:"A trombectomia segue a mesma lógica de PA.",
+bc:"Os três limiares do AVC aparecem como distratores.",
+f:"Guia HAS, cap. 7, p. 10–11"});
+
+Q({id:"A06-Q06",a:6,sub:"AVC isquêmico sem trombólise",comp:"Exceção permissiva",est:"Base",cog:"A",passos:2,
+q:"Mulher de 81 anos com AVC isquêmico há 14 horas, fora de janela para trombólise e sem oclusão de grande vaso. PA 212/116 mmHg, sem outra lesão aguda. A família pede que 'baixem a pressão'. Qual a conduta?",
+o:[["Reduzir 25% na primeira hora com nitroprussiato, pela idade.","Errada. No AVCi sem trombólise, a PA alta mantém a penumbra."],
+["Não tratar agora; tratar só se ≥ 220/120, com queda de ~15% em 24 h.","Correta. Exceção permissiva do AVCi sem trombólise."],
+["Captopril VO para chegar a 160/100 mmHg nas primeiras 6 horas.","Errada. Reduzir agora prejudica a perfusão da penumbra."],
+["Normalizar em 24 horas para prevenir transformação hemorrágica.","Errada. Normalizar causa hipoperfusão."]],c:1,
+res:"AVCi sem trombólise: tolerar até 220/120.",
+conc:"A penumbra depende da pressão de perfusão; a PA alta é compensatória.",
+rac:"1) AVCi fora de janela. 2) 212/116 < 220/120. 3) Não tratar agora, explicar à família.",
+pista:"'Fora de janela'.",
+muda:"Com dissecção, EAP ou SCA associados, trataria mesmo abaixo de 220/120.",
+cmp:"AVCi sem trombólise × AVCh.",
+arm:"Ceder à pressão do número.",
+regra:"AVCi sem trombólise: só ≥ 220/120.",
+apl:"Retomar anti-hipertensivos de forma gradual depois da fase aguda.",
+bc:"O pedido da família funciona como distrator emocional.",
+f:"Guia HAS, cap. 7, p. 10; cap. 10, p. 16"});
+
+Q({id:"A06-Q07",a:6,sub:"AVC hemorrágico",comp:"Meta específica",est:"Base",cog:"A",passos:2,
+q:"Homem de 63 anos com hemorragia talâmica de 18 mL, PA 238/124 mmHg. Qual a estratégia pressórica inicial?",
+o:[["Infusão contínua com PAS < 180, sem quedas bruscas.","Correta. Com PAS > 220, infusão contínua e meta inicial < 180."],
+["Não tratar até 220/120, pois o sangramento já ocorreu.","Errada. Essa é a lógica do AVCi sem trombólise."],
+["Reduzir para PAS < 110 em 1 hora para conter o hematoma.","Errada. Queda excessiva causa isquemia."],
+["Reduzir apenas 15% em 24 horas, como no AVC isquêmico.","Errada. No AVCh a redução é mais ativa."]],c:0,
+res:"AVCh com PAS > 220: infusão contínua, meta < 180. Com PAS 150–220: alvo < 140 (não < 130).",
+conc:"AVCh: reduzir limita a expansão do hematoma, mas sem quedas bruscas.",
+rac:"1) AVCh. 2) PAS 238 > 220. 3) Infusão contínua, < 180.",
+pista:"PAS acima de 220.",
+muda:"Com PAS de 190: alvo < 140, sem ir abaixo de 130.",
+cmp:"AVCh (> 220: < 180; 150–220: < 140) × AVCi.",
+arm:"Aplicar a meta do AVCi.",
+regra:"AVCh: < 140 (ou < 180 se > 220), sem < 130.",
+apl:"Esmolol ou nitroprussiato com cautela no Brasil.",
+bc:"Duas faixas dentro do mesmo AVCh.",
+f:"Guia HAS, cap. 7, p. 10"});
+
+Q({id:"A06-Q08",a:6,sub:"SCA com sildenafila",comp:"Escolha do fármaco",est:"ENAMED",cog:"N",passos:3,
+q:"Homem de 59 anos tem dor torácica há 1 hora, ECG com infradesnível de ST e PA 188/104 mmHg, FC 96 bpm. Usou sildenafila há 10 horas. Sem sinais de IC, sem asma. Qual a melhor escolha para controlar PA e isquemia?",
+o:[["Nitroglicerina EV em dose baixa, titulando a PA para menos de 140 mmHg.","Errada. Nitrato é contraindicado após inibidor de PDE-5 (hipotensão grave)."],
+["Metoprolol EV, buscando PAS < 140 e evitando ficar abaixo de 120 mmHg.","Correta. Betabloqueador é opção na SCA quando o nitrato está contraindicado."],
+["Hidralazina EV, que reduz a pós-carga sem interagir com a sildenafila.","Errada. Taquicardia reflexa: contraindicada na SCA."],
+["Nifedipino de liberação rápida VO, como vasodilatador coronariano.","Errada. Contraindicado na SCA."]],c:1,
+res:"SCA com PDE-5 recente: sem nitrato; betabloqueador EV.",
+conc:"SCA: PAS < 140 (não < 120), PAD 70–80. Nitroglicerina EV e BB; contraindicados: hidralazina e nifedipino. Nitrato não após PDE-5 nem no IAM de VD.",
+rac:"1) SCA com PA alta. 2) Sildenafila há 10 h: sem nitrato. 3) Sem IC, BAV ou asma: BB.",
+pista:"Sildenafila.",
+muda:"Sem PDE-5, nitroglicerina EV seria a escolha principal.",
+cmp:"SCA × EAP.",
+arm:"Usar nitrato automaticamente na dor torácica.",
+regra:"SCA: sem hidralazina, sem nifedipino; sem nitrato após PDE-5.",
+apl:"No IAM de VD, nitrato também deve ser evitado.",
+bc:"Modificador farmacológico que derruba a resposta padrão.",
+f:"Guia HAS, cap. 7, p. 10–11"});
+
+Q({id:"A06-Q09",a:6,sub:"Edema agudo de pulmão",comp:"Conduta específica",est:"ENAMED",cog:"A",passos:2,
+q:"Mulher de 76 anos com DRC (TFG 35) chega com dispneia súbita, estertores difusos, SpO2 86% e PA 218/120 mmHg. Qual o conjunto inicial mais adequado?",
+o:[["Nitroglicerina EV, furosemida EV e ventilação não invasiva.","Correta. Tratamento do EAP hipertensivo."],
+["Esmolol EV e furosemida EV, para reduzir a pós-carga e a FC.","Errada. BB deve ser evitado na IC descompensada."],
+["Hidratação cuidadosa pela DRC e captopril sublingual.","Errada. Volume pioraria a congestão."],
+["Nitroprussiato por dias seguidos, sem diurético, pela DRC.","Errada. Furosemida trata a congestão; nitroprussiato prolongado na DRC acumula tiocianato."]],c:0,
+res:"EAP hipertensivo: NTG EV + furosemida EV + VNI.",
+conc:"NTG reduz pré e pós-carga; furosemida trata a congestão; VNI melhora oxigenação. Meta: redução progressiva guiada pela clínica.",
+rac:"1) EAP com PA alta. 2) Congestão: furosemida. 3) Hipoxemia: VNI. 4) Vasodilatador venoso: NTG.",
+pista:"Estertores + hipoxemia.",
+muda:"Sem congestão, furosemida não estaria indicada.",
+cmp:"EAP × SCA.",
+arm:"Betabloqueador na IC descompensada.",
+regra:"EAP: NTG + furosemida + VNI.",
+apl:"EAP flash recorrente com FE normal: pensar em estenose renal bilateral.",
+bc:"DRC como modificador que atrai para respostas erradas.",
+f:"Guia HAS, cap. 7, p. 10–11"});
+
+Q({id:"A06-Q10",a:6,sub:"Crise adrenérgica",comp:"Conduta específica",est:"SCBH",cog:"A",passos:2,
+q:"Sobre as crises adrenérgicas (cocaína, feocromocitoma, rebote de clonidina), é CORRETO afirmar:",
+o:[["Na cocaína, o benzodiazepínico vem primeiro, podendo-se associar nitrato.","Correta. Reduz o tônus simpático central."],
+["No rebote de clonidina, deve-se iniciar betabloqueador isolado de imediato.","Errada. Betabloqueador isolado deixa o alfa sem oposição."],
+["No feocromocitoma em crise, o betabloqueador EV é o tratamento de escolha.","Errada. Na crise do feocromocitoma usa-se alfabloqueio ou nitroprussiato."],
+["A meta nas crises adrenérgicas é PAS < 180 em 24 horas, como na regra geral.","Errada. A meta é PAS < 140 na 1ª hora."]],c:0,
+res:"Cocaína: benzodiazepínico ± nitrato; nunca BB isolado.",
+conc:"Crise adrenérgica: PAS < 140 na 1ª hora; graves: nitroprussiato/NTG; feocromocitoma: alfabloqueio; nunca BB isolado.",
+rac:"Confira mecanismo e meta de cada afirmativa.",
+pista:"BB isolado aparece em duas erradas.",
+muda:"Se a afirmativa B falasse em 'reintroduzir a clonidina', seria defensável.",
+cmp:"Crise adrenérgica (PAS < 140 na 1ª h) × regra geral (≤ 25% na 1ª h).",
+arm:"Usar BB para a taquicardia da cocaína.",
+regra:"Crise adrenérgica: nunca BB isolado.",
+apl:"Nunca suspender clonidina abruptamente.",
+bc:"Afirmativas sobre três causas diferentes da mesma síndrome.",
+f:"Guia HAS, cap. 7, p. 10–11"});
+
+Q({id:"A06-Q11",a:6,sub:"Nitroprussiato na DRC",comp:"Segurança farmacológica",est:"Base",cog:"N",passos:2,
+q:"Paciente com hipertensão maligna e DRC (TFG 18) recebe nitroprussiato há 4 dias. Surgem confusão, acidose metabólica com lactato alto e PA controlada. Qual a hipótese e a conduta?",
+o:[["Encefalopatia por queda rápida da PA; aumentar a dose do nitroprussiato.","Errada. A PA está controlada e há acidose láctica."],
+["Toxicidade por cianeto/tiocianato; suspender e trocar por outro agente.","Correta. Uso prolongado na DRC acumula cianeto e tiocianato."],
+["Hipercalemia induzida pelo nitroprussiato; iniciar resina e manter a infusão.","Errada. Não é o efeito adverso esperado."],
+["AVC hemorrágico; iniciar esmolol e manter o nitroprussiato associado.","Errada. Confusão com acidose láctica após dias de infusão sugere toxicidade."]],c:1,
+res:"Nitroprussiato prolongado na DRC: toxicidade por cianeto/tiocianato.",
+conc:"Nitroprussiato: arterial e venoso, ação em segundos; cianeto/tiocianato na DRC e uso prolongado.",
+rac:"1) Uso por 4 dias. 2) DRC grave. 3) Confusão + acidose láctica. 4) Toxicidade.",
+pista:"Acidose láctica após dias de infusão.",
+muda:"Sem DRC e com infusão curta, a hipótese seria menos provável.",
+cmp:"Nitroprussiato × nitroglicerina.",
+arm:"Atribuir tudo à doença de base.",
+regra:"Nitroprussiato + DRC + dias = tiocianato.",
+apl:"Na LRA/hipertensão maligna, transicionar para agentes orais assim que possível.",
+bc:"Efeito adverso de fármaco EV em contexto de comorbidade.",
+f:"Guia HAS, cap. 7, p. 10–11"});
+
+Q({id:"A06-Q12",a:6,sub:"Priorização de emergências",comp:"Raciocínio comparativo",est:"SCBH",cog:"N",passos:2,
+q:"Em qual situação a redução rápida e intensa da PA (em minutos) está indicada, como exceção à regra geral de redução gradual?",
+o:[["AVC isquêmico de 10 horas, sem trombólise, com PA de 210/118 mmHg.","Errada. Exceção permissiva: não se trata até 220/120."],
+["Dissecção aguda de aorta com PA de 186/104 mmHg e FC de 98 bpm.","Correta. Meta de PAS 100–120 e FC < 60 em 20 minutos."],
+["Elevação sem LOA, PA de 198/116 mmHg, em hipertenso que parou os remédios.","Errada. Trata-se VO, com retorno em 1–7 dias."],
+["Idosa frágil com PA de 190/96 mmHg e LOA crônica, sem sintomas novos.","Errada. Não é emergência; redução gradual por VO."]],c:1,
+res:"Dissecção: exceção de redução rápida.",
+conc:"Exceções rápidas: dissecção, EAP, AVC para trombólise, AVCh, crise adrenérgica. Exceção permissiva: AVCi sem trombólise.",
+rac:"Classifique cada situação e lembre qual tem meta rápida.",
+pista:"Dissecção.",
+muda:"Num AVCi candidato a trombólise, a redução para < 185/110 também seria rápida.",
+cmp:"Exceção rápida × exceção permissiva × sem LOA.",
+arm:"Escolher o maior número.",
+regra:"Dissecção: 100–120 em 20 min.",
+apl:"Betabloqueador primeiro, depois vasodilatador.",
+bc:"Comparação entre cenários com números parecidos.",
+f:"Guia HAS, cap. 7, p. 10"});
+
+// Unidade 7 — Síndromes hipertensivas da gestação (20)
+Q({id:"A07-Q01",a:7,sub:"Classificação pela IG",comp:"Classificação",est:"Base",cog:"A",passos:2,
+q:"Gestante de 34 anos, sem consultas prévias, inicia pré-natal com 22 semanas e PA de 150/96 mmHg em duas medidas com 4 h de intervalo. Proteinúria negativa, exames normais. Não sabe se era hipertensa. Qual a conduta classificatória mais adequada?",
+o:[["Classificar como hipertensão gestacional e reclassificar após 12 semanas pós-parto.","Correta. ≥ 20 sem sem proteinúria nem disfunção; a persistência > 12 sem pós-parto definiria HAS crônica."],
+["Classificar como HAS crônica, pois a PA se manifestou antes do terceiro trimestre.","Errada. O divisor é 20 semanas, não o terceiro trimestre."],
+["Classificar como pré-eclâmpsia, pois toda HAS após 20 semanas tem origem placentária.","Errada. Sem proteinúria e sem disfunção de órgão/placenta, não é PE."],
+["Não classificar até o parto, pois sem PA prévia nenhum diagnóstico é possível.","Errada. Classifica-se pelo critério disponível e revisa-se depois."]],c:0,
+res:"≥ 20 sem, sem proteinúria nem disfunção: hipertensão gestacional; reclassificar no pós-parto.",
+conc:"HAS crônica: prévia, < 20 sem ou persistente > 12 sem pós-parto. Gestacional: ≥ 20 sem sem proteinúria e sem disfunção. PE: ≥ 20 sem + proteinúria OU disfunção de órgão/placenta.",
+rac:"1) IG 22 sem. 2) Sem proteinúria e exames normais. 3) Gestacional, com reclassificação pós-parto.",
+pista:"Primeira medida após 20 semanas.",
+muda:"Com plaquetas < 100 mil, seria PE com gravidade.",
+cmp:"Gestacional × crônica × PE.",
+arm:"Usar trimestre em vez de 20 semanas.",
+regra:"20 semanas divide; 12 semanas pós-parto reclassifica.",
+apl:"Seguir com proteinúria e exames periódicos.",
+bc:"Gestante sem PA prévia: obriga a usar o critério de reclassificação.",
+f:"Guia HAS, cap. 8, p. 11"});
+
+Q({id:"A07-Q02",a:7,sub:"PE sem proteinúria",comp:"Definição atual",est:"SCBH",cog:"N",passos:2,
+q:"Gestante de 32 semanas tem PA de 148/96 mmHg confirmada, relação proteína/creatinina de 0,18, creatinina 1,3 mg/dL, plaquetas 160 mil, TGO normal. Assintomática. Sobre o caso, é CORRETO afirmar:",
+o:[["É hipertensão gestacional, pois a proteinúria está abaixo de 0,3.","Errada. Disfunção renal define PE mesmo sem proteinúria."],
+["É pré-eclâmpsia com gravidade, pela creatinina acima de 1,1 mg/dL.","Correta. Creatinina > 1,1 é disfunção de órgão e critério de gravidade."],
+["É pré-eclâmpsia sem gravidade, pois PA e plaquetas estão abaixo dos limites.","Errada. A creatinina > 1,1 já é gravidade."],
+["É HAS crônica descompensada, pois a creatinina indica doença renal prévia.","Errada. Não há dado de doença prévia; a alteração surgiu na gestação."]],c:1,
+res:"Creatinina > 1,1 sem proteinúria: PE com gravidade.",
+conc:"PE não exige proteinúria. Gravidade: PA ≥ 160/110; plaquetas < 100 mil; Cr > 1,1 ou dobro; TGO/TGP ≥ 2×; dor epigástrica; EAP; sintomas neurológicos/visuais.",
+rac:"1) ≥ 20 sem + HAS. 2) P/C negativa, mas Cr 1,3. 3) Disfunção = PE; Cr > 1,1 = gravidade.",
+pista:"Creatinina 1,3.",
+muda:"Com creatinina de 0,8, seria hipertensão gestacional.",
+cmp:"HG × PE sem proteinúria.",
+arm:"Definição antiga 'PE = HAS + proteinúria' (Santa Casa BH 2026).",
+regra:"Sem proteinúria pode ser PE — e grave.",
+apl:"Conduta: internar, MgSO4, controlar PA, interromper após estabilizar se ≥ 34 sem; se < 34 e estável, avaliar expectante em centro terciário.",
+bc:"Padrão Santa Casa BH 2025–2026: creatinina sem plaquetopenia também é gravidade.",
+f:"Guia HAS, cap. 8, p. 11; cap. 11, p. 17"});
+
+Q({id:"A07-Q03",a:7,sub:"Proteinúria discordante",comp:"Interpretação de exame",est:"ENAMED",cog:"N",passos:3,
+q:"Primigesta de 33 semanas, PA de 144/94 mmHg confirmada. Proteinúria de 24 h: 360 mg. Relação proteína/creatinina: 0,24. Plaquetas, creatinina e TGO normais, sem sintomas. Qual a classificação e a conduta quanto ao parto?",
+o:[["Hipertensão gestacional pela P/C < 0,3; manter pré-natal habitual até 40 semanas.","Errada. A proteinúria de 24 h ≥ 300 já caracteriza PE; e não se espera até 40 sem."],
+["PE sem gravidade; resolução com 37 semanas, se estável, com indução possível.","Correta. Basta um critério de proteinúria; sem gravidade, 37 sem."],
+["PE com gravidade pela proteinúria; internar e interromper após estabilizar.","Errada. A quantidade de proteinúria não define gravidade."],
+["PE sem gravidade; resolução com 34 semanas para evitar evolução para HELLP.","Errada. 34 semanas é o marco da PE grave."]],c:1,
+res:"Proteinúria 24 h ≥ 300 basta: PE sem gravidade → 37 sem.",
+conc:"Proteinúria: ≥ 300 mg/24 h, P/C ≥ 0,3 ou fita ≥ 2+; qualquer um basta. Proteinúria não gradua.",
+rac:"1) Dois exames discordantes; um positivo basta. 2) Sem critério de gravidade. 3) 37 semanas.",
+pista:"360 mg/24 h.",
+muda:"Com PA ≥ 160/110 ou sintomas, seria grave: ≥ 34 sem interromper.",
+cmp:"Critério diagnóstico × critério de gravidade.",
+arm:"Confundir diagnóstico com gravidade (PSU-MG 2023).",
+regra:"Proteinúria diagnostica, não gradua.",
+apl:"Sal e repouso não tratam a PE.",
+bc:"Exames discordantes e datas vizinhas (34 × 37 × 40).",
+f:"Guia HAS, cap. 8, p. 11; cap. 11, p. 17"});
+
+Q({id:"A07-Q04",a:7,sub:"Critérios de gravidade",comp:"Gravidade",est:"SCBH",cog:"A",passos:2,
+q:"Sobre os critérios de gravidade da pré-eclâmpsia, é INCORRETO afirmar:",
+o:[["Transaminases ≥ 2 vezes o normal são gravidade, mesmo com plaquetas normais.","Afirmativa correta."],
+["Dor epigástrica ou em hipocôndrio direito é sinal de gravidade.","Afirmativa correta."],
+["Proteinúria acima de 2 g em 24 horas indica gravidade e interrupção.","INCORRETA. A quantidade de proteinúria não é critério de gravidade."],
+["Edema pulmonar é critério de gravidade e indica interrupção após estabilizar.","Afirmativa correta."]],c:2,
+res:"Incorreta: proteinúria > 2 g como gravidade.",
+conc:"Gravidade: PA ≥ 160/110; plaquetas < 100 mil; Cr > 1,1 ou dobro; TGO/TGP ≥ 2×; dor epigástrica/HCD; edema pulmonar; cefaleia, escotomas.",
+rac:"Pergunta pede INCORRETA; confira cada critério.",
+pista:"Quantidade de proteinúria.",
+muda:"Se a afirmativa C falasse em 'creatinina > 1,1', estaria correta.",
+cmp:"Proteinúria (diagnóstico) × disfunção de órgão (gravidade).",
+arm:"Graduar PE pela proteína.",
+regra:"Proteinúria não gradua.",
+apl:"Santa Casa BH 2025: transaminases sem plaquetopenia também são gravidade.",
+bc:"Afirmativas homogêneas; o erro está no critério, não em palavra absoluta.",
+f:"Guia HAS, cap. 8, p. 11"});
+
+Q({id:"A07-Q05",a:7,sub:"Fisiopatologia e RCF",comp:"Mecanismo",est:"SCBH",cog:"A",passos:2,
+q:"Gestante de 30 semanas com PE apresenta feto com restrição de crescimento e Doppler de artéria umbilical alterado. Sobre a fisiopatologia, é CORRETO afirmar:",
+o:[["A RCF decorre apenas de fatores maternos, sem participação da placenta.","Errada. A RCF decorre da má placentação."],
+["A invasão trofoblástica deficiente das espiraladas explica a PE e a RCF.","Correta. Placenta isquêmica → fatores antiangiogênicos e RCF."],
+["O sFlt-1 é um fator pró-angiogênico que protege o endotélio materno.","Errada. sFlt-1 é antiangiogênico e causa disfunção endotelial."],
+["O sulfato de magnésio reverte a disfunção endotelial e cura a doença.","Errada. Só o parto cura; o magnésio previne convulsões."]],c:1,
+res:"Má remodelação das espiraladas → isquemia placentária → sFlt-1/endoglina → disfunção endotelial e RCF.",
+conc:"PE é doença endotelial sistêmica de origem placentária. Disfunção placentária (RCF) também define PE.",
+rac:"Teste cada afirmativa contra a cadeia fisiopatológica.",
+pista:"sFlt-1 'pró-angiogênico' é a inversão.",
+muda:"Se a pergunta fosse sobre o que cura a doença, a resposta seria o parto, e não o magnésio.",
+cmp:"Fatores antiangiogênicos × pró-angiogênicos.",
+arm:"'Apenas' (Santa Casa BH 2026, alternativa B).",
+regra:"Só o parto cura.",
+apl:"RCF com HAS ≥ 20 sem já permite diagnosticar PE.",
+bc:"Inversão de conceito em vez de palavra absoluta.",
+f:"Guia HAS, cap. 8, p. 11; cap. 11, p. 17"});
+
+Q({id:"A07-Q06",a:7,sub:"Gestante em BRA",comp:"Teratogenicidade → conduta",est:"ENAMED",cog:"N",passos:3,
+q:"Mulher de 37 anos, hipertensa crônica com DM2, usa losartana 100 mg e metformina. Descobre gestação de 7 semanas. PA 132/84 mmHg. Qual o plano mais adequado?",
+o:[["Manter a losartana até 20 semanas, quando começa o risco fetal do BRA.","Errada. Troca-se ao confirmar a gravidez; o risco é de bloquear o SRAA fetal."],
+["Trocar a losartana por enalapril, mais seguro no primeiro trimestre.","Errada. IECA também é proibido na gestação."],
+["Trocar por metildopa ou nifedipino e indicar AAS e cálcio a partir de 12 sem.","Correta. Troca imediata e profilaxia: HAS crônica e DM são alto risco para PE."],
+["Suspender todo anti-hipertensivo, pois a PA cai no início da gestação normal.","Errada. A PA precisa continuar controlada."]],c:2,
+res:"Gestante em BRA: trocar já (metildopa/nifedipino) + AAS 12–16 sem e cálcio.",
+conc:"Proibidos: IECA, BRA, alisquireno, espironolactona. AAS 100–150 mg à noite (12–16 até 36 sem) em alto risco + cálcio.",
+rac:"1) Gestação confirmada. 2) BRA proibido. 3) HAS crônica + DM: alto risco → AAS e cálcio.",
+pista:"Duas indicações de profilaxia (HAS crônica, DM).",
+muda:"Na mulher que só planeja gestar, a troca já seria feita antes.",
+cmp:"Permitidos × proibidos na gestação.",
+arm:"Manter o BRA 'porque a PA está boa'.",
+regra:"IECA/BRA na gestação: trocar ao confirmar.",
+apl:"No puerpério, IECA volta a ser opção, inclusive na amamentação.",
+bc:"Padrão ENAMED 2025 (gestante em IECA), com profilaxia acrescentada.",
+f:"Guia HAS, cap. 8, p. 11; cap. 9, p. 13"});
+
+Q({id:"A07-Q07",a:7,sub:"Anti-hipertensivos na gestação",comp:"Escolha do fármaco",est:"SCBH",cog:"A",passos:2,
+q:"Gestante de 26 semanas com HAS crônica usa metildopa 2 g/dia, com sonolência intensa e PA de 152/98 mmHg. Sobre o ajuste, é CORRETO afirmar:",
+o:[["Pode-se associar ou trocar para nifedipino de liberação lenta.","Correta. Nifedipino retard é alternativa segura."],
+["Pode-se associar espironolactona como poupador de potássio.","Errada. Espironolactona é proibida na gestação."],
+["Pode-se iniciar hidroclorotiazida para reduzir a volemia.","Errada. Não se inicia diurético na gestação."],
+["Pode-se trocar por atenolol, betabloqueador mais estudado.","Errada. Entre os BB, o atenolol é o que se evita."]],c:0,
+res:"Metildopa mal tolerada ou insuficiente: nifedipino retard.",
+conc:"Gestação: metildopa (1ª no Brasil), nifedipino retard, BB exceto atenolol. Proibidos: IECA, BRA, alisquireno, espironolactona; não iniciar diurético.",
+rac:"1) Efeito adverso + PA acima do alvo. 2) Escolha opção permitida.",
+pista:"Sonolência (efeito da metildopa).",
+muda:"Se ela já usasse tiazídico antes da gestação, manter poderia ser discutido; iniciar, não.",
+cmp:"Atenolol × outros BB na gestação.",
+arm:"Generalizar 'BB é permitido' para o atenolol.",
+regra:"Metildopa, nifedipino, BB (não atenolol).",
+apl:"Na crise, hidralazina EV ou nifedipino VO.",
+bc:"Alternativas de formato idêntico; só o fármaco muda.",
+f:"Guia HAS, cap. 8, p. 11; cap. 6, p. 8"});
+
+Q({id:"A07-Q08",a:7,sub:"Crise hipertensiva gestacional",comp:"Conduta de urgência",est:"ENAMED",cog:"N",passos:3,
+q:"Gestante de 36 semanas chega com PA 172/112 mmHg confirmada em 15 min, cefaleia frontal intensa e fotofobia. Reflexos presentes, FR 18, diurese 40 mL/h. Plaquetas 140 mil, TGO normal. Qual o conjunto de medidas mais adequado?",
+o:[["Hidralazina EV ou nifedipino VO, MgSO4 e interrupção após estabilizar.","Correta. PE grave com iminência ≥ 34 sem."],
+["Nitroprussiato EV para PA < 130/80, MgSO4 e conduta expectante até 37 semanas.","Errada. Não se normaliza a PA e a PE grave ≥ 34 sem é interrompida."],
+["Metildopa VO, repouso e retorno ambulatorial em 48 h com exames de controle.","Errada. Crise com sintomas neurológicos exige internação e tratamento imediato."],
+["Diazepam EV para prevenir convulsão e captopril VO para baixar a pressão.","Errada. MgSO4 é a escolha; captopril (IECA) é proibido."]],c:0,
+res:"PE grave com iminência a 36 sem: anti-hipertensivo (hidralazina/nifedipino), MgSO4, interromper após estabilizar.",
+conc:"Tratar ≥ 160/110 em 30–60 min. Alvo ~PAS 140–150/PAD 90–100. MgSO4 em PE grave, iminência, HELLP, eclâmpsia.",
+rac:"1) PA ≥ 160/110 + cefaleia e fotofobia: iminência. 2) MgSO4 + anti-hipertensivo. 3) ≥ 34 sem: interromper.",
+pista:"Cefaleia + fotofobia.",
+muda:"Com 30 semanas e quadro estabilizado, conduta expectante com corticoide em centro terciário.",
+cmp:"Crise na gestante × crise no adulto.",
+arm:"Normalizar a PA ou usar IECA.",
+regra:"≥ 160/110: tratar em até 1 hora.",
+apl:"Hidralazina 5 mg EV a cada 20 min.",
+bc:"Cada distrator contém um erro diferente (alvo, droga, local).",
+f:"Guia HAS, cap. 7, p. 10; cap. 8, p. 11"});
+
+Q({id:"A07-Q09",a:7,sub:"Alvo pressórico",comp:"Meta",est:"Base",cog:"A",passos:2,
+q:"Gestante de 31 semanas com PE grave recebeu hidralazina e está com PA de 118/70 mmHg. A CTG mostra desacelerações tardias novas. Qual a interpretação?",
+o:[["Resposta ideal, pois a meta é normalizar a PA para proteger o cérebro materno.","Errada. Na gestante não se normaliza a PA."],
+["Hipotensão relativa com hipoperfusão placentária; ajustar alvo para 140–150/90–100.","Correta. A queda excessiva compromete a perfusão placentária."],
+["Sofrimento fetal sem relação com a PA, a ser investigado por Doppler fetal isolado.","Errada. A relação temporal com a queda da PA sugere hipoperfusão."],
+["Efeito do sulfato de magnésio, que deve ser suspenso de imediato pelo risco fetal.","Errada. O magnésio não é anti-hipertensivo."]],c:1,
+res:"Queda excessiva da PA materna → hipoperfusão placentária.",
+conc:"Alvo na crise: PAS 140–150 / PAD 90–100; no seguimento, PAD ~85. Não normalizar.",
+rac:"1) PA caiu para 118/70. 2) Alteração fetal nova. 3) Hipoperfusão: corrigir o alvo.",
+pista:"Desacelerações tardias após queda da PA.",
+muda:"Com PA de 146/94 e CTG alterada, a causa seria outra.",
+cmp:"Alvo da gestante × alvo do adulto.",
+arm:"Achar que PA normal é sempre melhor.",
+regra:"Gestante: controlar, não normalizar.",
+apl:"Titular hidralazina com cuidado.",
+bc:"Questão de consequência do tratamento, não de escolha inicial.",
+f:"Guia HAS, cap. 7, p. 10; cap. 8, p. 11"});
+
+Q({id:"A07-Q10",a:7,sub:"MgSO4 — esquemas",comp:"Dose",est:"Base",cog:"R",passos:1,
+q:"Qual associação entre esquema e posologia do sulfato de magnésio está correta?",
+o:[["Zuspan: 4 g EV em 10–20 min, seguidos de 1–2 g/h EV por 24 h.","Correta."],
+["Pritchard: 4 g EV, seguidos de 2 g/h EV por 24 h, sem doses IM.","Errada. Pritchard usa 10 g IM e depois 5 g IM 4/4 h."],
+["Zuspan: 6 g IM em cada glúteo, seguidos de 5 g IM a cada 6 h.","Errada. Zuspan é EV contínuo."],
+["Pritchard: 4 g EV + 10 g IM, seguidos de 5 g IM a cada 8 h.","Errada. A manutenção é a cada 4 h."]],c:0,
+res:"Zuspan: 4 g EV + 1–2 g/h. Pritchard: 4 g EV + 10 g IM → 5 g IM 4/4 h.",
+conc:"MgSO4 até 24 h pós-parto. Checar reflexo patelar, FR ≥ 16, diurese ≥ 25 mL/h.",
+rac:"Compare dose e intervalo de cada esquema.",
+pista:"Intervalos e vias.",
+muda:"Sem bomba de infusão, usa-se Pritchard.",
+cmp:"Zuspan (EV) × Pritchard (IM).",
+arm:"Trocar o intervalo de 4 h por 6 ou 8 h.",
+regra:"Zuspan 4 + 1–2/h; Pritchard 4 EV + 10 IM → 5 IM 4/4 h.",
+apl:"Antídoto: gluconato de cálcio 10% 10 mL EV.",
+bc:"Números vizinhos em todas as alternativas.",
+f:"Guia HAS, cap. 8, p. 11; cap. 9, p. 15"});
+
+Q({id:"A07-Q11",a:7,sub:"Toxicidade do magnésio",comp:"Segurança",est:"ENAMED",cog:"N",passos:3,
+q:"Puérpera com PE grave recebe MgSO4 (Zuspan) há 10 h. Diurese das últimas 4 h: 60 mL no total. Reflexo patelar presente, FR 17 irpm, consciente. Qual a conduta?",
+o:[["Manter a infusão inalterada, pois reflexo e FR estão normais.","Errada. Diurese de 15 mL/h aumenta o risco de acúmulo."],
+["Suspender o MgSO4 e administrar gluconato de cálcio de imediato.","Errada. Não há sinais de toxicidade; o antídoto não é necessário agora."],
+["Reduzir a dose e vigiar de perto, pela diurese abaixo de 25 mL/h.","Correta. Oligúria favorece acúmulo; reduzir e vigiar."],
+["Aumentar para 2 g/h, pois a oligúria indica piora da pré-eclâmpsia.","Errada. Aumentaria o risco de intoxicação."]],c:2,
+res:"Oligúria isolada, reflexos e FR normais: reduzir dose e vigiar.",
+conc:"Antes de cada dose: reflexo presente, FR ≥ 16, diurese ≥ 25 mL/h. O Mg é eliminado pelo rim.",
+rac:"1) Diurese 60 mL/4 h = 15 mL/h. 2) Reflexo e FR normais. 3) Risco de acúmulo sem toxicidade: reduzir e vigiar.",
+pista:"Cálculo da diurese horária.",
+muda:"Com reflexo abolido ou FR < 16: suspender e gluconato de cálcio.",
+cmp:"Risco de acúmulo × toxicidade estabelecida.",
+arm:"Dar antídoto sem toxicidade ou ignorar a oligúria.",
+regra:"Reflexo, FR ≥ 16, diurese ≥ 25 mL/h.",
+apl:"A oligúria também pode indicar piora renal da PE: acompanhar creatinina.",
+bc:"Exige cálculo e gradação da resposta.",
+f:"Guia HAS, cap. 8, p. 11; cap. 9, p. 15"});
+
+Q({id:"A07-Q12",a:7,sub:"Eclâmpsia",comp:"Conduta de urgência",est:"SCBH",cog:"A",passos:2,
+q:"Gestante de 38 semanas tem convulsão tônico-clônica na sala de admissão, com PA 168/110 mmHg. Após proteger vias aéreas, é CORRETO afirmar:",
+o:[["Diazepam EV é a 1ª escolha, e o MgSO4 fica reservado para recorrências.","Errada. MgSO4 é a 1ª escolha na eclâmpsia."],
+["MgSO4 é a 1ª escolha, com anti-hipertensivo e parto após estabilizar.","Correta."],
+["Fenitoína EV é a 1ª escolha, e o parto deve ser imediato, sem estabilizar.","Errada. MgSO4 é a escolha e estabiliza-se antes do parto."],
+["MgSO4 é dispensável se a PA for bem controlada com hidralazina EV.","Errada. O MgSO4 previne convulsões; não é substituído por anti-hipertensivo."]],c:1,
+res:"Eclâmpsia: MgSO4 + anti-hipertensivo + parto após estabilizar.",
+conc:"MgSO4 previne e trata convulsões, não é anti-hipertensivo. Manter até 24 h pós-parto.",
+rac:"Identifique a droga de escolha e a sequência (estabilizar → parto).",
+pista:"Convulsão em gestante com PE.",
+muda:"Se a convulsão ocorresse no puerpério, o MgSO4 seguiria indicado, mantido até 24 h após a última crise ou o parto.",
+cmp:"MgSO4 (convulsão) × hidralazina (PA).",
+arm:"Diazepam ou fenitoína como 1ª escolha.",
+regra:"Eclâmpsia: magnésio, PA e parto após estabilizar.",
+apl:"Via de parto por indicação obstétrica.",
+bc:"Afirmativas com erro de sequência ou de fármaco.",
+f:"Guia HAS, cap. 8, p. 11; cap. 9, p. 13"});
+
+Q({id:"A07-Q13",a:7,sub:"PE grave < 34 semanas",comp:"Decisão obstétrica",est:"ENAMED",cog:"N",passos:3,
+q:"Gestante de 30 semanas, em hospital terciário, com PE e PA 164/110 mmHg que cede para 148/96 mmHg com nifedipino. Assintomática, plaquetas 180 mil, creatinina e TGO normais, CTG e Doppler normais. Qual a conduta?",
+o:[["Interromper imediatamente por cesariana, pois a PA atingiu 160/110 mmHg.","Errada. < 34 sem estável: conduta expectante."],
+["Conduta expectante internada, com corticoide e vigilância.","Correta. PE grave < 34 sem estável em centro terciário."],
+["Alta com metildopa e retorno em uma semana, pois a PA foi controlada.","Errada. PE com crise exige internação."],
+["Aguardar até 37 semanas, como na PE sem sinais de gravidade.","Errada. PE grave não vai a 37 sem; a vigilância decide o momento."]],c:1,
+res:"PE grave < 34 sem estável: expectante + corticoide em centro terciário.",
+conc:"Interrupção: sem gravidade 37 sem; grave ≥ 34 sem após estabilizar; < 34 sem estável expectante + corticoide; eclâmpsia, HELLP, EAP, DPP, sofrimento fetal: após estabilizar.",
+rac:"1) Gravidade pela PA. 2) IG 30 sem. 3) Mãe e feto estáveis. 4) Expectante + corticoide.",
+pista:"Estável em centro terciário.",
+muda:"Surgindo HELLP, EAP, DPP ou sofrimento fetal: interromper após estabilizar.",
+cmp:"< 34 sem estável × ≥ 34 sem.",
+arm:"Interromper toda PE grave.",
+regra:"< 34 estável: corticoide e vigilância.",
+apl:"MgSO4 nas situações de iminência ou parto.",
+bc:"Decisão por idade gestacional e estabilidade.",
+f:"Guia HAS, cap. 8, p. 11"});
+
+Q({id:"A07-Q14",a:7,sub:"PE grave ≥ 34 semanas",comp:"Decisão obstétrica",est:"SCBH",cog:"A",passos:2,
+q:"Gestante de 35 semanas com PE e plaquetas de 92 mil, PA controlada após hidralazina, sem sintomas. Sobre a conduta, é CORRETO afirmar:",
+o:[["Deve-se aguardar 37 semanas, pois a PA foi controlada.","Errada. Plaquetopenia é gravidade; ≥ 34 sem interrompe."],
+["Indica-se internar, MgSO4, estabilizar e interromper.","Correta. PE grave ≥ 34 sem."],
+["A via de parto deve ser obrigatoriamente a cesariana.","Errada. A via é obstétrica."],
+["Indica-se corticoide e aguardar 7 dias antes do parto.","Errada. Com ≥ 34 sem e gravidade, não se adia."]],c:1,
+res:"PE grave ≥ 34 sem: internar, MgSO4, estabilizar e interromper.",
+conc:"Plaquetas < 100 mil = gravidade.",
+rac:"1) Plaquetas 92 mil = gravidade. 2) 35 sem. 3) Interromper após estabilizar.",
+pista:"92 mil.",
+muda:"Com 31 semanas e estável, conduta expectante.",
+cmp:"≥ 34 × < 34 semanas.",
+arm:"Achar que PA controlada afasta gravidade.",
+regra:"Gravidade + ≥ 34 sem = parto após estabilizar.",
+apl:"Gabarito do padrão Santa Casa BH 2026 (alternativa D).",
+bc:"Gravidade laboratorial com PA controlada.",
+f:"Guia HAS, cap. 8, p. 11; cap. 11, p. 17"});
+
+Q({id:"A07-Q15",a:7,sub:"Síndrome HELLP",comp:"Diagnóstico laboratorial",est:"ENAMED",cog:"N",passos:3,
+q:"Gestante de 33 semanas tem dor em hipocôndrio direito e náuseas, PA 146/94 mmHg, proteinúria 1+. Exames: Hb 9,8 com esquizócitos, DHL 820 U/L, TGO 180 U/L (normal até 40), plaquetas 72 mil. Qual o diagnóstico e a conduta?",
+o:[["Hepatite viral; isolar, pedir sorologias e manter a gestação até 37 semanas.","Errada. Hemólise + TGO ≥ 2× + plaquetopenia na gestante hipertensa é HELLP."],
+["Síndrome HELLP; MgSO4, controle pressórico e interrupção após estabilizar.","Correta. HELLP indica interrupção após estabilização."],
+["PE sem gravidade, pois a PA é menor que 160/110 e a proteinúria é 1+.","Errada. HELLP não depende da PA nem da proteinúria."],
+["Esteatose aguda da gravidez; corticoide e conduta expectante por 48 h.","Errada. Os exames são típicos de HELLP (hemólise, DHL, plaquetas)."]],c:1,
+res:"Hemólise + TGO ≥ 2× + plaquetas < 100 mil = HELLP → MgSO4 e interromper após estabilizar.",
+conc:"HELLP: esquizócitos, DHL ≥ 600; TGO/TGP ≥ 2×; plaquetas < 100 mil. Pode ocorrer com PA pouco elevada e não depende da proteinúria.",
+rac:"1) Hemólise (esquizócitos, DHL 820). 2) TGO 4,5×. 3) Plaquetas 72 mil. 4) HELLP.",
+pista:"Esquizócitos + DHL ≥ 600.",
+muda:"Sem hemólise e com só plaquetopenia, seria PE grave sem HELLP completa.",
+cmp:"HELLP × hepatite × esteatose aguda.",
+arm:"Usar PA e proteinúria baixas para descartar.",
+regra:"HELLP não depende de PA alta nem de proteinúria.",
+apl:"'HELLP progride com a proteinúria' é afirmação errada (Santa Casa BH 2026).",
+bc:"Diagnóstico laboratorial com distratores de outras hepatopatias.",
+f:"Guia HAS, cap. 8, p. 11; cap. 11, p. 17"});
+
+Q({id:"A07-Q16",a:7,sub:"Profilaxia da PE",comp:"Indicação",est:"Base",cog:"A",passos:2,
+q:"Em qual gestante está indicado AAS para prevenção de pré-eclâmpsia, segundo o guia?",
+o:[["Primigesta de 28 anos, IMC 26, sem outras condições.","Errada. Um fator moderado isolado não basta."],
+["Secundigesta com lúpus e síndrome antifosfolípide.","Correta. LES/SAAF é fator de alto risco."],
+["Gestante de 24 anos com anemia ferropriva leve.","Errada. Não é fator de risco para PE."],
+["Gestante de 30 anos com parto prévio sem intercorrências.","Errada. Sem fatores de risco."]],c:1,
+res:"LES/SAAF: alto risco → AAS 100–150 mg à noite (12–16 até 36 sem) + cálcio.",
+conc:"Alto risco: PE prévia, HAS crônica, DM, DRC, LES/SAAF, gemelar; ou ≥ 2 fatores moderados.",
+rac:"Procure o fator de alto risco ou dois moderados.",
+pista:"LES/SAAF.",
+muda:"Primigesta com IMC > 30 e > 35 anos (dois moderados) teria indicação.",
+cmp:"Alto risco (1 basta) × moderado (≥ 2).",
+arm:"Indicar AAS para qualquer primigesta.",
+regra:"AAS: 1 alto ou ≥ 2 moderados.",
+apl:"Sal e repouso não previnem a PE.",
+bc:"Alternativas curtas e paralelas.",
+f:"Guia HAS, cap. 8, p. 11; cap. 9, p. 15"});
+
+Q({id:"A07-Q17",a:7,sub:"Profilaxia — dose e janela",comp:"Posologia",est:"SCBH",cog:"R",passos:1,
+q:"Sobre a profilaxia da pré-eclâmpsia com AAS e cálcio, é CORRETO afirmar:",
+o:[["AAS 100–150 mg à noite, de 12–16 a 36 sem; cálcio se baixa ingesta.","Correta."],
+["AAS 300 mg pela manhã, de 20 a 40 semanas; cálcio 500 mg/dia para todas.","Errada. Dose, horário e janela incorretos."],
+["AAS 100 mg à noite, a partir de 28 semanas; cálcio só se houver hipocalcemia.","Errada. Início entre 12 e 16 semanas."],
+["AAS 81 mg pela manhã, até o parto; cálcio contraindicado com o AAS.","Errada. Suspende-se com 36 semanas; cálcio é associado."]],c:0,
+res:"AAS 100–150 mg à noite, 12–16 → 36 sem; cálcio 1–2 g/dia se baixa ingesta.",
+conc:"Profilaxia em alto risco.",
+rac:"Confira dose, horário, início e fim.",
+pista:"Números vizinhos.",
+muda:"Em gestante sem fator de alto risco e com só um fator moderado, a profilaxia não estaria indicada pelo guia.",
+cmp:"Profilaxia (AAS, cálcio) × medidas sem efeito (sal, repouso).",
+arm:"Esquecer a janela de 12–16 semanas.",
+regra:"100–150 mg · noite · 12–16 → 36.",
+apl:"HAS crônica gestante: trocar IECA/BRA e iniciar AAS + cálcio.",
+bc:"Recordação com quatro alternativas de mesmo formato.",
+f:"Guia HAS, cap. 8, p. 11; cap. 9, p. 15"});
+
+Q({id:"A07-Q18",a:7,sub:"PE sobreposta",comp:"Classificação",est:"ENAMED",cog:"N",passos:2,
+q:"Gestante de 29 semanas com HAS crônica controlada com metildopa apresenta, em uma semana, PA de 158/104 mmHg e proteinúria nova com P/C de 0,6. Plaquetas, creatinina e TGO normais. Assintomática. Qual a classificação?",
+o:[["HAS crônica descompensada, sem nova síndrome hipertensiva.","Errada. Proteinúria nova e piora da PA definem PE sobreposta."],
+["PE sobreposta à HAS crônica, ainda sem critério de gravidade.","Correta. PA < 160/110 e exames normais."],
+["Hipertensão gestacional, pois a PA só piorou após 20 semanas.","Errada. Ela já tinha HAS crônica."],
+["Pré-eclâmpsia com gravidade, pela proteinúria acima de 0,5.","Errada. Proteinúria não gradua."]],c:1,
+res:"HAS crônica + proteinúria nova/piora: PE sobreposta, sem gravidade.",
+conc:"PE sobreposta: crônica + proteinúria nova, piora súbita da PA ou disfunção de órgão.",
+rac:"1) HAS crônica prévia. 2) Proteinúria nova. 3) PE sobreposta. 4) PA < 160/110 e exames normais: sem gravidade.",
+pista:"Proteinúria nova em hipertensa crônica.",
+muda:"Com PA ≥ 160/110, seria PE sobreposta com gravidade.",
+cmp:"PE sobreposta × HAS crônica descompensada.",
+arm:"Graduar pela proteinúria.",
+regra:"Crônica + proteinúria nova = sobreposta.",
+apl:"Vigilância materno-fetal mais intensa.",
+bc:"Classificação com quatro rótulos reais e PA perto do limite.",
+f:"Guia HAS, cap. 8, p. 11"});
+
+Q({id:"A07-Q19",a:7,sub:"Puerpério",comp:"Seguimento",est:"Base",cog:"A",passos:2,
+q:"Puérpera de 5 dias, que teve PE grave, amamenta e tem PA de 158/102 mmHg. Usava nifedipino na gestação. Qual afirmação sobre o manejo está correta?",
+o:[["A PA deveria ter normalizado no parto; investigar causa secundária de imediato.","Errada. A PA pode piorar entre o 3º e o 6º dia pós-parto."],
+["IECA pode ser usado na amamentação, e a PE prévia eleva o risco CV futuro.","Correta."],
+["IECA segue proibido durante toda a amamentação, assim como na gestação.","Errada. IECA é permitido na amamentação."],
+["A PE não deixa repercussão cardiovascular após a resolução da gestação.","Errada. Aumenta o risco cardiovascular futuro."]],c:1,
+res:"Puerpério: piora no 3º–6º dia; IECA permitido na amamentação; PE prévia eleva risco CV.",
+conc:"Se a HAS persistir > 12 semanas pós-parto, é crônica.",
+rac:"1) 5º dia: piora esperada. 2) Amamentação permite IECA. 3) Seguimento CV.",
+pista:"5º dia pós-parto.",
+muda:"Persistindo > 12 semanas, reclassificar como HAS crônica.",
+cmp:"Gestação (IECA proibido) × puerpério (permitido).",
+arm:"Manter a proibição do IECA após o parto.",
+regra:"PE prévia = marcador de risco CV.",
+apl:"MgSO4 até 24 h pós-parto.",
+bc:"Mudança de regra entre gestação e puerpério.",
+f:"Guia HAS, cap. 8, p. 11"});
+
+Q({id:"A07-Q20",a:7,sub:"Sal e repouso na PE",comp:"Erro conceitual",est:"SCBH",cog:"A",passos:2,
+q:"Gestante de 32 semanas com PE sem gravidade é acompanhada no pré-natal de alto risco. A família pergunta sobre medidas para 'segurar a doença'. É CORRETO afirmar:",
+o:[["Restrição de sal reduz o volume e trata a pré-eclâmpsia.","Errada. Sal não trata nem previne a PE."],
+["Repouso absoluto no leito impede a progressão da doença.","Errada. Repouso não trata nem previne."],
+["Só o parto cura; o seguimento vigia sinais de gravidade.","Correta."],
+["O sulfato de magnésio oral previne a evolução para eclâmpsia.","Errada. MgSO4 é EV/IM e indicado em gravidade."]],c:2,
+res:"Só o parto cura; sal e repouso não tratam a PE.",
+conc:"PE sem gravidade: seguimento de alto risco e resolução com 37 sem.",
+rac:"Confira cada medida contra o guia.",
+pista:"'Só o parto cura'.",
+muda:"Surgindo gravidade, internar e decidir pela IG.",
+cmp:"Medidas sem efeito (sal, repouso) × vigilância.",
+arm:"Aceitar medidas intuitivas.",
+regra:"Sal e repouso não tratam PE.",
+apl:"PSU-MG 2023 cobrou exatamente esse distrator.",
+bc:"A afirmativa correta contém 'só'; as erradas, não.",
+f:"Guia HAS, cap. 8, p. 11; cap. 11, p. 17"});
+
+// Unidade 8 — Populações especiais (14)
+Q({id:"A08-Q01",a:8,sub:"Idosa frágil — desprescrição",comp:"Segurança",est:"ENAMED",cog:"N",passos:3,
+q:"Mulher de 87 anos, com demência moderada e fratura de punho por queda há 1 mês, usa olmesartana 40 mg, anlodipino 10 mg, clortalidona 25 mg e clonidina 0,1 mg 12/12 h. PA sentada 132/68; em pé (3 min) 108/60 mmHg, com tontura. Na 2ª, 4ª e 6ª, a cuidadora esquece a dose da noite da clonidina. Qual a melhor conduta?",
+o:[["Retirar a clonidina gradualmente e reduzir os demais, reavaliando a PA em pé.","Correta. Desprescrever, com retirada gradual da clonidina para evitar rebote."],
+["Suspender a clonidina hoje e manter os demais fármacos nas doses atuais.","Errada. Suspensão abrupta da clonidina causa rebote; e o ortostatismo persiste."],
+["Manter o esquema e iniciar fludrocortisona para a hipotensão ortostática.","Errada. A causa é iatrogênica; a resposta é desprescrever."],
+["Manter o esquema e orientar a cuidadora a não esquecer a clonidina.","Errada. Mantém a polifarmácia que causa ortostatismo e quedas."]],c:0,
+res:"Idosa frágil com quedas e ortostatismo: desprescrever, com retirada gradual da clonidina.",
+conc:"≥ 80 anos/frágil: meta = menor PA sem sintomas; evitar alfabloqueador e clonidina. Clonidina: suspensão abrupta causa rebote (crise adrenérgica).",
+rac:"1) Queda 24/8 com sintoma. 2) Fratura recente. 3) Clonidina com tomadas irregulares: risco de rebote. 4) Retirar devagar e reduzir o restante.",
+pista:"Esquecimentos da clonidina + fratura.",
+muda:"Num idoso robusto sem ortostatismo, ajuste fino para < 130/80 seria possível.",
+cmp:"Retirada gradual × abrupta da clonidina.",
+arm:"Fludrocortisona na idosa que cai.",
+regra:"Quedas + ortostatismo → desprescrever.",
+apl:"Padrão ENAMED 2025 (duas questões de idoso na mesma prova).",
+bc:"Dois riscos ao mesmo tempo: ortostatismo e rebote.",
+f:"Guia HAS, cap. 8, p. 12; cap. 6, p. 8; cap. 7, p. 10"});
+
+Q({id:"A08-Q02",a:8,sub:"Idoso robusto",comp:"Individualização",est:"ENAMED",cog:"A",passos:2,
+q:"Homem de 81 anos, independente, joga tênis 3 vezes por semana, sem quedas. MRPA média de 158/78 mmHg, sem ortostatismo. Exames normais. Qual a conduta mais adequada?",
+o:[["Não tratar, pois acima de 80 anos o tratamento não traz benefício.","Errada. Idoso ≥ 80 se beneficia; individualiza-se."],
+["Monoterapia, titulação lenta e meta < 130/80 se tolerada.","Correta. ≥ 80 anos: monoterapia; meta individualizada."],
+["Iniciar combinação dupla em dose plena, pois ele é robusto.","Errada. ≥ 80 anos é exceção à dupla inicial."],
+["Tratar só se a PAS passar de 180 mmHg na MRPA domiciliar.","Errada. O limiar é PAS ≥ 140."]],c:1,
+res:"≥ 80 anos robusto com PAS ≥ 140: monoterapia, titulação lenta.",
+conc:"Idoso ≥ 60 (e ≥ 80): tratar a partir de PAS ≥ 140, individualizando fragilidade, ortostatismo e expectativa de vida.",
+rac:"1) Tratar (PAS 158). 2) ≥ 80: monoterapia. 3) Meta se tolerada.",
+pista:"81 anos, mesmo robusto.",
+muda:"Com 75 anos e robusto, a combinação dupla seria o início.",
+cmp:"≥ 80 robusto (mono) × 70 robusto (dupla).",
+arm:"Achar que 'robusto' anula a exceção de idade.",
+regra:"≥ 80 anos: um fármaco e devagar.",
+apl:"BCC ou tiazídico funcionam bem na HAS sistólica.",
+bc:"O distrator 'robusto' leva à combinação.",
+f:"Guia HAS, cap. 6, p. 8; cap. 8, p. 12"});
+
+Q({id:"A08-Q03",a:8,sub:"Idoso — fármacos a evitar",comp:"Escolha do fármaco",est:"SCBH",cog:"A",passos:2,
+q:"Sobre o tratamento anti-hipertensivo no idoso, é CORRETO afirmar:",
+o:[["Doxazosina é preferida no idoso com HPB, por não causar ortostatismo.","Errada. Alfabloqueador causa ortostatismo e deve ser evitado."],
+["Clonidina é boa escolha no idoso pela posologia e pelo efeito sedativo.","Errada. Clonidina deve ser evitada no idoso."],
+["Hiponatremia por tiazídico é mais frequente em mulheres idosas.","Correta."],
+["A meta no idoso frágil é a mesma do adulto, < 120/70 mmHg.","Errada. Meta individualizada: a menor PA tolerada."]],c:2,
+res:"Tiazídico: hiponatremia mais comum em idosas.",
+conc:"Idoso: medir em pé, monoterapia no ≥ 80/frágil, evitar alfabloqueador e clonidina, atenção a sódio.",
+rac:"Confira cada afirmativa contra os cuidados no idoso.",
+pista:"Efeito adverso clássico do tiazídico.",
+muda:"No idoso robusto, sem quedas, a combinação dupla e a meta < 130/80 voltam a ser adequadas.",
+cmp:"Alfabloqueador (evitar) × BCC/tiazídico (preferir com cuidado).",
+arm:"Escolher a afirmativa que 'resolve dois problemas'.",
+regra:"Idoso: sem alfa, sem clonidina.",
+apl:"Idosa com Na baixo em tiazídico: trocar de classe.",
+bc:"Afirmativas curtas, erros de conteúdo.",
+f:"Guia HAS, cap. 8, p. 12; cap. 6, p. 8"});
+
+Q({id:"A08-Q04",a:8,sub:"DM + albuminúria + DRC",comp:"Integração",est:"ENAMED",cog:"N",passos:3,
+q:"Homem de 62 anos com DM2, TFG 48, albuminúria de 420 mg/g, K 4,6 mEq/L, usa anlodipino 10 mg e metformina. PA 148/92 mmHg. Qual o plano mais completo?",
+o:[["Acrescentar IECA ou BRA e iSGLT2, com K e creatinina em 1–2 semanas.","Correta. Bloqueio do SRAA + iSGLT2 para nefroproteção."],
+["Acrescentar hidroclorotiazida, pois a TFG ainda está acima de 30.","Errada. Baixa a PA, mas não oferece nefroproteção."],
+["Acrescentar IECA e BRA juntos, pela proteinúria muito elevada.","Errada. IECA + BRA é proscrito."],
+["Acrescentar espironolactona, pois já usa BCC em dose plena.","Errada. Não é a etapa nem a escolha principal; falta o SRAA."]],c:0,
+res:"DM + DRC + albuminúria: IECA/BRA + iSGLT2.",
+conc:"Finerenona pode ser acrescentada no DM2 com DRC. Meta < 130/80.",
+rac:"1) Albuminúria alta. 2) Falta bloqueio do SRAA. 3) iSGLT2 completa a proteção.",
+pista:"Albuminúria 420 sem IECA/BRA.",
+muda:"Sem albuminúria, qualquer 1ª linha em combinação serviria.",
+cmp:"Nefroproteção × só baixar PA.",
+arm:"Somar IECA e BRA.",
+regra:"Albuminúria → SRAA + iSGLT2.",
+apl:"Aceitar ↑ Cr até 30%.",
+bc:"Caso integrado (DM, DRC, HAS) frequente nas provas.",
+f:"Guia HAS, cap. 8, p. 12; cap. 6, p. 8"});
+
+Q({id:"A08-Q05",a:8,sub:"BB no diabético",comp:"Efeito adverso",est:"Base",cog:"A",passos:2,
+q:"Diabética de 66 anos em insulina iniciou propranolol por tremor essencial. Teve dois episódios de confusão com glicemia de 48 mg/dL, sem tremor nem palpitação antes. Qual a explicação?",
+o:[["O betabloqueador mascarou os sintomas adrenérgicos da hipoglicemia.","Correta."],
+["O betabloqueador aumentou a secreção de insulina pelo pâncreas.","Errada. Não é o mecanismo."],
+["A neuropatia autonômica foi causada pelo betabloqueador.","Errada. BB não causa neuropatia."],
+["O betabloqueador reduziu a absorção de glicose intestinal.","Errada. Não é o mecanismo."]],c:0,
+res:"BB mascara sintomas adrenérgicos da hipoglicemia.",
+conc:"No DM: BB pode mascarar hipoglicemia; neuropatia autonômica favorece ortostatismo.",
+rac:"1) Hipoglicemia sem sintomas adrenérgicos. 2) BB iniciado. 3) Mascaramento.",
+pista:"'Sem tremor nem palpitação'.",
+muda:"Se a hipoglicemia viesse com tremor e palpitação, o mascaramento pelo BB não seria a explicação.",
+cmp:"Hipoglicemia mascarada × neuroglicopenia isolada.",
+arm:"Atribuir à insulina sem considerar o BB.",
+regra:"BB + insulina: atenção à hipoglicemia silenciosa.",
+apl:"Revisar doses de insulina e reconsiderar o BB.",
+bc:"Alternativas curtas e paralelas de mecanismo.",
+f:"Guia HAS, cap. 8, p. 12; cap. 6, p. 8"});
+
+Q({id:"A08-Q06",a:8,sub:"DRC agudizada hipervolêmica",comp:"Conduta de urgência",est:"ENAMED",cog:"N",passos:3,
+q:"Homem de 69 anos com DRC (Cr basal 2,0) e HAS chega com dispneia, edema +3/+4, estertores, estase jugular e PA 182/100 mmHg. Cr 3,6, K 6,2, ECG com T apiculada. Usa losartana e espironolactona. Qual conduta é mais adequada?",
+o:[["Soro fisiológico EV para recuperar a função renal e manter a losartana.","Errada. Paciente hipervolêmico; volume agravaria a congestão."],
+["Furosemida EV, suspender losartana e espironolactona e tratar a hipercalemia.","Correta. Diurético EV e retirada dos fármacos que retêm K."],
+["Espironolactona em dose maior, pela congestão, e resina para o potássio.","Errada. Agravaria a hipercalemia."],
+["Enalapril associado à losartana, para controle pressórico e renal.","Errada. IECA + BRA é proscrito."]],c:1,
+res:"DRC agudizada + hipervolemia + K 6,2: furosemida EV, suspender BRA e ARM, tratar hipercalemia.",
+conc:"IECA/BRA e espironolactona elevam K; contraindicados com K > 5,5 / > 5,0.",
+rac:"1) Congestão clara. 2) Hipercalemia com ECG. 3) Diurético e retirada dos retentores de K.",
+pista:"Estase jugular + K 6,2.",
+muda:"Paciente desidratado: hidratação seria indicada.",
+cmp:"LRA hipovolêmica × hipervolêmica.",
+arm:"'Hidratar' toda LRA.",
+regra:"Hipervolemia + K alto → diurético, nunca soro.",
+apl:"Padrão Santa Casa BH 2026.",
+bc:"Prova mineira: K e creatinina com IECA/BRA/ARM.",
+f:"Guia HAS, cap. 8, p. 12"});
+
+Q({id:"A08-Q07",a:8,sub:"IC FEr",comp:"Escolha do fármaco",est:"ENAMED",cog:"N",passos:2,
+q:"Mulher de 66 anos, hipertensa, com IC FE 32%, euvolêmica, usa losartana 50 mg e furosemida 40 mg. PA 146/90 mmHg, FC 88 bpm, K 4,3. O residente sugere anlodipino para a PA. Qual a melhor resposta?",
+o:[["Concordar, pois o anlodipino é neutro na IC e controla bem a PA.","Errada. Antes, completar os fármacos que mudam prognóstico."],
+["Preferir BB, espironolactona e iSGLT2, os pilares da IC FEr.","Correta. Pilares da IC FEr que também baixam a PA."],
+["Preferir diltiazem, que reduz a FC e a pressão ao mesmo tempo.","Errada. BCC não DHP é contraindicado na IC FEr."],
+["Preferir clortalidona, pois a paciente já tolera bem a furosemida.","Errada. Não muda prognóstico na IC FEr."]],c:1,
+res:"IC FEr: completar BB + ARM + iSGLT2 (+ INRA/IECA/BRA).",
+conc:"IC FEr: 4 pilares; alça se congestão; evitar BCC não DHP.",
+rac:"1) FE 32%. 2) Faltam três pilares. 3) Eles controlam a PA com benefício de prognóstico.",
+pista:"FE 32% sem BB, ARM e iSGLT2.",
+muda:"Com a PA alta após os 4 pilares otimizados, anlodipino poderia ser acrescentado.",
+cmp:"Prognóstico × só baixar PA.",
+arm:"Escolher o anti-hipertensivo pela PA isoladamente.",
+regra:"IC FEr: quatro pilares primeiro.",
+apl:"Considerar trocar losartana por INRA.",
+bc:"Cobrado no ENAMED, Santa Casa BH e IPSEMG.",
+f:"Guia HAS, cap. 8, p. 12; cap. 9, p. 14"});
+
+Q({id:"A08-Q08",a:8,sub:"DAC pós-IAM",comp:"Escolha do fármaco",est:"Base",cog:"A",passos:2,
+q:"Homem de 60 anos, 2 meses após IAM, tem angina aos esforços moderados, PA 148/90 mmHg, FC 76 bpm. Usa AAS, estatina e enalapril. Qual o acréscimo mais adequado?",
+o:[["Hidralazina, para reduzir a pós-carga.","Errada. Taquicardia reflexa piora a isquemia."],
+["Betabloqueador, como bisoprolol.","Correta. DAC/pós-IAM: BB + IECA/BRA."],
+["Nifedipino de liberação rápida.","Errada. Contraindicado na DAC."],
+["Doxazosina, por ação vasodilatadora.","Errada. Não é escolha na DAC."]],c:1,
+res:"Pós-IAM com angina: BB.",
+conc:"DAC: BB + IECA/BRA; BCC se angina persistir.",
+rac:"1) Pós-IAM. 2) Falta BB. 3) Bisoprolol.",
+pista:"IAM recente sem BB.",
+muda:"Com angina persistente após BB, acrescentar BCC DHP.",
+cmp:"DAC (BB indicado) × HAS não complicada.",
+arm:"Vasodilatador direto na DAC.",
+regra:"DAC: BB + IECA/BRA.",
+apl:"Meta < 130/80.",
+bc:"Alternativas curtas e paralelas.",
+f:"Guia HAS, cap. 8, p. 12"});
+
+Q({id:"A08-Q09",a:8,sub:"Mulher em idade fértil",comp:"Escolha do fármaco",est:"ENAMED",cog:"N",passos:3,
+q:"Mulher de 31 anos, hipertensa estágio 2, tem enxaqueca com aura e usa anticoncepcional combinado. Pretende engravidar em 6 meses. Usa losartana 50 mg. Qual o plano?",
+o:[["Manter losartana e ACO combinado até engravidar, trocando a losartana depois.","Errada. BRA é contraindicado na gestação e ACO combinado é contraindicado com enxaqueca com aura."],
+["Trocar losartana por enalapril, mais seguro antes da gestação, e manter o ACO.","Errada. IECA também é contraindicado; o ACO combinado também."],
+["Trocar por nifedipino ou BB (não atenolol) e suspender o ACO combinado.","Correta. Fármacos seguros para gestação; ACO combinado contraindicado."],
+["Suspender todos os anti-hipertensivos até a confirmação da gravidez.","Errada. HAS estágio 2 precisa de tratamento."]],c:2,
+res:"Planejando gestar: nifedipino/metildopa/BB (não atenolol); suspender ACO combinado.",
+conc:"IECA/BRA em idade fértil só com contracepção. ACO combinado: contraindicado com HAS não controlada e enxaqueca com aura.",
+rac:"1) Desejo de gestar. 2) Trocar BRA. 3) Enxaqueca com aura: retirar ACO combinado.",
+pista:"Enxaqueca com aura + plano de gestação.",
+muda:"Sem plano de gestar e com contracepção adequada, BRA seria aceitável.",
+cmp:"Mulher fértil sem plano × planejando gestar.",
+arm:"Trocar BRA por IECA.",
+regra:"Idade fértil: IECA/BRA só com contracepção.",
+apl:"BB também ajuda na profilaxia da enxaqueca.",
+bc:"Duas contraindicações cruzadas no mesmo caso.",
+f:"Guia HAS, cap. 8, p. 12"});
+
+Q({id:"A08-Q10",a:8,sub:"Criança — definição",comp:"Definição aplicada",est:"SCBH",cog:"A",passos:2,
+q:"Menina de 10 anos tem PA no percentil 96 para idade, sexo e estatura em uma única consulta. Sobre o caso, é CORRETO afirmar:",
+o:[["Já se diagnostica HAS, pois está acima do percentil 95.","Errada. São necessárias 3 ocasiões."],
+["Não é HAS, pois em crianças o limite é o percentil 99.","Errada. O limite é o p95."],
+["É preciso confirmar o ≥ p95 em 3 ocasiões para o diagnóstico.","Correta."],
+["Usa-se o valor fixo de 130/80 mmHg a partir dos 10 anos.","Errada. O valor fixo vale a partir dos 13 anos."]],c:2,
+res:"Criança: ≥ p95 em 3 ocasiões; ≥ 13 anos: ≥ 130/80.",
+conc:"Medir a partir dos 3 anos. Quanto menor a idade, mais provável a causa secundária.",
+rac:"1) Uma medida só. 2) Precisa de 3 ocasiões. 3) Idade < 13: percentil.",
+pista:"'Única consulta'.",
+muda:"Aos 14 anos, usaria ≥ 130/80.",
+cmp:"p95 × p85 × valor fixo.",
+arm:"Diagnosticar com medida única.",
+regra:"p95, 3 vezes; ≥ 13 anos, 130/80.",
+apl:"Padrão Santa Casa BH 2026.",
+bc:"Números vizinhos (p95, p99; 10 × 13 anos).",
+f:"Guia HAS, cap. 8, p. 12; cap. 9, p. 15"});
+
+Q({id:"A08-Q11",a:8,sub:"Coarctação neonatal",comp:"Conduta de urgência",est:"Base",cog:"A",passos:2,
+q:"Recém-nascido de 5 dias evolui com taquipneia, palidez, pulsos femorais ausentes, hepatomegalia e acidose. O eco mostra coarctação crítica com canal arterial quase fechado. Qual a medida imediata?",
+o:[["Prostaglandina E1 contínua para reabrir o canal.","Correta."],
+["Indometacina EV para fechar o canal arterial.","Errada. Agravaria o choque."],
+["Captopril VO para reduzir a pós-carga do VE.","Errada. Não resolve a obstrução."],
+["Furosemida e observação até 30 dias de vida.","Errada. É emergência."]],c:0,
+res:"Coarctação crítica neonatal: PGE1.",
+conc:"O RN com coarctação crítica descompensa quando o canal fecha.",
+rac:"1) Choque + femorais ausentes. 2) Canal fechando. 3) Reabrir.",
+pista:"Canal quase fechado.",
+muda:"No adolescente: correção eletiva (cirurgia ou stent).",
+cmp:"Neonatal × adolescente.",
+arm:"Indometacina.",
+regra:"RN com IC ao fechar o canal → PGE1.",
+apl:"Palpar femorais no exame do RN.",
+bc:"Alternativas curtas e paralelas.",
+f:"Guia HAS, cap. 5, p. 7; cap. 8, p. 12"});
+
+Q({id:"A08-Q12",a:8,sub:"GNPE",comp:"Mecanismo",est:"SCBH",cog:"A",passos:2,
+q:"Menino de 8 anos tem edema palpebral, urina cor de coca-cola e PA acima do p95, 3 semanas após impetigo. C3 baixo, ASLO normal. Sobre o caso, é CORRETO afirmar:",
+o:[["ASLO normal exclui a glomerulonefrite pós-estreptocócica no caso.","Errada. Após impetigo, a ASLO pode ser normal."],
+["A HAS decorre sobretudo de hipervolemia, e o C3 baixo é típico.","Correta."],
+["C3 baixo indica lúpus e exige biópsia renal imediata.","Errada. C3 baixo transitório é típico da GNPE."],
+["A causa mais provável da HAS nessa criança é a coarctação da aorta.","Errada. O contexto aponta para GNPE."]],c:1,
+res:"GNPE: HAS por hipervolemia, C3 baixo.",
+conc:"Na criança, doença renal é causa importante de HAS secundária.",
+rac:"1) Impetigo prévio + hematúria + edema. 2) C3 baixo. 3) GNPE.",
+pista:"Impetigo 3 semanas antes.",
+muda:"Com femorais fracos e PA braço > perna: coarctação.",
+cmp:"GNPE × lúpus × coarctação.",
+arm:"Excluir GNPE pela ASLO normal.",
+regra:"Criança: rim e coarctação primeiro.",
+apl:"Padrão Santa Casa BH 2025.",
+bc:"Dado laboratorial normal como distrator.",
+f:"Guia HAS, cap. 8, p. 12"});
+
+Q({id:"A08-Q13",a:8,sub:"Múltiplas comorbidades",comp:"Integração",est:"ENAMED",cog:"N",passos:3,
+q:"Homem de 64 anos com gota, asma, DRC (TFG 50, albuminúria 110 mg/g) e HAS (PA 150/94 mmHg) usa hidroclorotiazida e propranolol. Qual o esquema mais adequado?",
+o:[["Manter hidroclorotiazida e trocar propranolol por atenolol.","Errada. Tiazídico piora a gota; atenolol deve ser evitado."],
+["Losartana + anlodipino, suspendendo tiazídico e propranolol.","Correta. BRA para albuminúria e gota; BCC neutro; sem BB não seletivo."],
+["Enalapril + losartana, suspendendo tiazídico e propranolol.","Errada. IECA + BRA é proscrito."],
+["Diltiazem + hidroclorotiazida, suspendendo só o propranolol.","Errada. Mantém o tiazídico e não protege o rim."]],c:1,
+res:"Gota + asma + albuminúria: losartana + anlodipino.",
+conc:"Albuminúria → IECA/BRA; gota → losartana/BCC; asma → evitar BB não seletivo.",
+rac:"1) Liste comorbidades. 2) Retire o que prejudica (tiazídico, propranolol). 3) Escolha o que beneficia.",
+pista:"Três comorbidades, dois fármacos inadequados.",
+muda:"Sem gota, um tiazídico poderia ser a terceira droga.",
+cmp:"Losartana × outros BRA.",
+arm:"Manter fármaco que piora a comorbidade.",
+regra:"Escolha pelo paciente.",
+apl:"K e creatinina em 1–2 semanas.",
+bc:"Integração de várias regras num só esquema.",
+f:"Guia HAS, cap. 6, p. 8; cap. 8, p. 12"});
+
+Q({id:"A08-Q14",a:8,sub:"Comorbidades e meta",comp:"Integração",est:"SCBH",cog:"A",passos:2,
+q:"Sobre a HAS em populações especiais, é CORRETO afirmar:",
+o:[["No diabético, a meta é < 140/90 se não houver albuminúria.","Errada. A meta é < 130/80."],
+["Na DRC, aceita-se ↑ de creatinina de até 30% com IECA/BRA.","Correta."],
+["Na IC FEr, a clortalidona é a droga que mais muda o prognóstico.","Errada. Os 4 pilares mudam o prognóstico."],
+["Na criança, a HAS primária predomina abaixo dos 6 anos.","Errada. Em crianças pequenas predomina a secundária."]],c:1,
+res:"Na DRC, aceitar ↑ Cr até 30% com IECA/BRA.",
+conc:"DM: < 130/80. DRC: IECA/BRA, iSGLT2, aceitar até 30%. IC FEr: 4 pilares. Criança: quanto menor, mais secundária.",
+rac:"Confira cada afirmativa.",
+pista:"Números e conceitos trocados.",
+muda:"No diabético sem albuminúria, a meta continua < 130/80; o que muda é a obrigatoriedade de IECA/BRA.",
+cmp:"DM × DRC × IC × criança.",
+arm:"Meta antiga no diabético.",
+regra:"Até 30% de Cr; < 130/80.",
+apl:"Vigiar K com IECA/BRA/ARM.",
+bc:"Afirmativas curtas de várias populações.",
+f:"Guia HAS, cap. 8, p. 12"});
+
+</script>
+<script>
+{
+const UNITS=[
+{n:1,t:"Fundamentos e fisiopatologia",cap:"cap. 2, p. 4–5"},
+{n:2,t:"Diagnóstico e classificação",cap:"cap. 3, p. 5–6"},
+{n:3,t:"Avaliação inicial, risco cardiovascular e lesão de órgão-alvo",cap:"cap. 4, p. 6"},
+{n:4,t:"Hipertensão secundária",cap:"cap. 5, p. 6–7"},
+{n:5,t:"Tratamento: MEV, fármacos, metas e HAS resistente",cap:"cap. 6, p. 8–9"},
+{n:6,t:"Crise hipertensiva",cap:"cap. 7, p. 10–11"},
+{n:7,t:"Síndromes hipertensivas da gestação",cap:"cap. 8, p. 11"},
+{n:8,t:"Populações especiais: idoso, comorbidades, mulher fértil e criança",cap:"cap. 8, p. 12"}];
+const EST={ENAMED:"Estilo ENAMED",SCBH:"Estilo Santa Casa BH",Base:"Conceitual"};
+const L="ABCD";const KEY="simHAS_v2";const BANKV="2026-12-v2";
+const byId={};QB.forEach(q=>byId[q.id]=q);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let canSave=true,S;
+function blank(){return{v:BANKV,sess:null,first:{},hist:[],fav:{},mark:{},nb:{},results:[]}}
+function load(){try{const r=localStorage.getItem(KEY);S=r?JSON.parse(r):blank();if(!S.first)S=blank()}catch(e){canSave=false;S=blank()}}
+function save(){if(!canSave)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canSave=false;render()}}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function letterPlan(n){
+ let best=null;
+ const base=[];for(let k=0;k<4;k++)for(let i=0;i<Math.floor(n/4);i++)base.push(k);
+ const extra=shuffle([0,1,2,3]).slice(0,n%4);
+ for(let t=0;t<300;t++){const a=shuffle(base.concat(extra));let run=1,ok=true;for(let i=1;i<a.length;i++){run=a[i]===a[i-1]?run+1:1;if(run>3){ok=false;break}}best=a;if(ok)break}
+ return best}
+function newSession(qids,mode,label,isReview){
+ qids=shuffle(qids.slice());const plan=letterPlan(qids.length);const order={};
+ qids.forEach((id,i)=>{const q=byId[id];const wrong=shuffle([0,1,2,3].filter(x=>x!==q.c));const arr=[];arr[plan[i]]=q.c;let w=0;for(let p=0;p<4;p++)if(p!==plan[i])arr[p]=wrong[w++];order[id]=arr});
+ S.sess={id:Date.now(),mode,label,isReview:!!isReview,qids,order,ans:{},conf:{},confirmed:{},cur:0,done:false,started:new Date().toLocaleString("pt-BR")};
+ save();view="q";render()}
+function record(id,opt,mode){
+ const q=byId[id];const ok=opt===q.c;const conf=S.sess.conf[id]||"";const t=new Date().toLocaleString("pt-BR");
+ S.hist.push({id,opt,ok,conf,mode,t,rev:S.sess.isReview});
+ if(!S.first[id]){S.first[id]={opt,ok,conf,t};if(!ok)S.nb[id]="pendente"}
+ else if(S.sess.isReview&&ok&&S.nb[id]==="pendente")S.nb[id]="revisada"}
+let view="home",openRep=null;
+const app=document.getElementById("app");
+function stats(){const f=Object.values(S.first);const ok=f.filter(x=>x.ok).length;return{n:f.length,ok}}
+function hero(){const s=stats();document.getElementById("hDone").textContent=s.n;document.getElementById("hPct").textContent=s.n?Math.round(100*s.ok/s.n)+"%":"—"}
+function render(){hero();document.getElementById("hero").hidden=view!=="home";({home:Home,q:Quest,rep:Report,nb:Notebook,bank:Banca}[view]||Home)();window.scrollTo(0,0)}
+let selUnits=new Set(UNITS.map(u=>u.n)),mode="estudo",qty=0,styleF="all";
+function pool(){return QB.filter(q=>selUnits.has(q.a)&&(styleF==="all"||q.est===styleF)).map(q=>q.id)}
+function Home(){
+ const p=pool();const max=p.length;if(!qty||qty>max)qty=max;
+ const s=S.sess&&!S.sess.done?S.sess:null;
+ const wrong=Object.keys(S.nb).filter(k=>S.nb[k]!=="dominada");const marked=Object.keys(S.mark).filter(k=>S.mark[k]);const fav=Object.keys(S.fav).filter(k=>S.fav[k]);
+ const hc=[...new Set(S.hist.filter(h=>!h.ok&&h.conf==="alta").map(h=>h.id))];
+ app.innerHTML=`
+ ${canSave?"":`<div class="card" style="background:var(--warnbg)"><b>Progresso não será salvo.</b> Este navegador bloqueou o armazenamento local; você pode estudar normalmente, mas ao fechar a página o andamento se perde.</div>`}
+ ${s?`<div class="card"><h2>Continuar de onde parou</h2><p class="mute sm">${esc(s.label)} · modo ${s.mode} · ${Object.keys(s.ans).length}/${s.qids.length} respondidas · iniciado em ${esc(s.started)}</p><div class="row"><button class="btn p" data-a="resume">Continuar</button><button class="btn" data-a="discard">Descartar sessão</button></div></div>`:""}
+ <div class="card"><h2>Montar simulado</h2>
+ <p class="mute sm">Modo estudo corrige na hora com mini-aula. Modo prova esconde gabarito, cores e explicações até você finalizar.</p>
+ <div class="seg" role="group" aria-label="Modo"><button aria-pressed="${mode==="estudo"}" data-mode="estudo">Modo estudo</button><button aria-pressed="${mode==="prova"}" data-mode="prova">Modo prova</button></div>
+ <h3 style="margin-top:16px">Unidades</h3>
+ <div class="row" style="margin-bottom:8px"><button class="btn sm" data-a="all">Todas</button><button class="btn sm" data-a="none">Nenhuma</button></div>
+ <div class="units">${UNITS.map(u=>{const tot=QB.filter(q=>q.a===u.n);const d=tot.filter(q=>S.first[q.id]).length;return `<label class="unit"><input type="checkbox" data-u="${u.n}" ${selUnits.has(u.n)?"checked":""}><span><b>${u.n}. ${esc(u.t)}</b><br><span class="mute sm">${tot.length} questões · ${d} feitas · ${u.cap}</span><span class="bar"><i style="width:${100*d/tot.length}%"></i></span></span></label>`}).join("")}</div>
+ <div class="row" style="margin-top:14px">
+ <label class="sm">Estilo <select id="styleF"><option value="all">Todos</option><option value="ENAMED" ${styleF==="ENAMED"?"selected":""}>Estilo ENAMED (casos e conduta)</option><option value="SCBH" ${styleF==="SCBH"?"selected":""}>Estilo Santa Casa BH (é CORRETO/INCORRETO)</option><option value="Base" ${styleF==="Base"?"selected":""}>Conceituais</option></select></label>
+ <label class="sm">Questões <select id="qty">${max?Array.from({length:max},(_,i)=>i+1).filter(n=>n===max||n%5===0||n<5).map(n=>`<option ${n===qty?"selected":""}>${n}</option>`).join(""):"<option>0</option>"}</select></label>
+ </div>
+ <p class="sm mute">${max} questões disponíveis com esses filtros.</p>
+ <div class="row"><button class="btn p" data-a="custom" ${max?"":"disabled"}>Iniciar (${qty})</button><button class="btn s" data-a="full">Simulado completo · 100</button></div>
+ </div>
+ <div class="card"><h2>Revisão</h2><div class="row">
+ <button class="btn" data-a="rw" ${wrong.length?"":"disabled"}>Revisar erradas (${wrong.length})</button>
+ <button class="btn" data-a="rm" ${marked.length?"":"disabled"}>Marcadas (${marked.length})</button>
+ <button class="btn" data-a="rh" ${hc.length?"":"disabled"}>Erros com alta confiança (${hc.length})</button>
+ <button class="btn" data-a="rf" ${fav.length?"":"disabled"}>Favoritas (${fav.length})</button>
+ <button class="btn s" data-a="nb">Caderno de erros</button></div>
+ ${S.results.length?`<h3 style="margin-top:14px">Últimos resultados</h3><table><tbody>${S.results.slice(-5).reverse().map(r=>`<tr><td>${esc(r.t)}<br><span class="mute sm">${esc(r.label)} · ${r.mode}</span></td><td class="n">${r.ok}/${r.n} (${r.n?Math.round(100*r.ok/r.n):0}%)</td></tr>`).join("")}</tbody></table>`:""}
+ </div>
+ <div class="card"><h2>Como o tema cai nas provas</h2><p class="sm">Resumo da análise do guia (38 questões de HAS localizadas em mais de 1.000 questões oficiais) e de como este simulado foi calibrado.</p><button class="btn s" data-a="bank">Ver análise ENAMED × Santa Casa BH</button></div>
+ <div class="card sm mute"><b>Sobre seus dados.</b> O progresso fica salvo só neste navegador e neste endereço (armazenamento local). Outro aparelho, outro navegador ou o arquivo aberto localmente têm progresso separado. O modo prova esconde respostas na tela, mas o gabarito existe no código da página.
+ <div class="row" style="margin-top:8px"><button class="btn" data-a="reset">Reiniciar todo o progresso</button></div></div>`;
+ app.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;render()});
+ app.querySelectorAll("[data-u]").forEach(c=>c.onchange=()=>{const n=+c.dataset.u;c.checked?selUnits.add(n):selUnits.delete(n);qty=0;render()});
+ app.querySelector("#styleF").onchange=e=>{styleF=e.target.value;qty=0;render()};
+ app.querySelector("#qty").onchange=e=>{qty=+e.target.value;render()};
+ const A={resume:()=>{view="q";render()},discard:()=>ask("Descartar a sessão em andamento? As respostas já confirmadas continuam no histórico.",()=>{S.sess=null;save();render()}),
+ all:()=>{selUnits=new Set(UNITS.map(u=>u.n));qty=0;render()},none:()=>{selUnits=new Set();qty=0;render()},
+ custom:()=>startCheck(()=>newSession(shuffle(p).slice(0,qty),mode,`Personalizado · ${qty} questões`)),
+ full:()=>startCheck(()=>newSession(QB.map(q=>q.id),mode,"Simulado completo · 100 questões")),
+ rw:()=>startCheck(()=>newSession(wrong,mode,"Revisão de erradas",true)),rm:()=>startCheck(()=>newSession(marked,mode,"Revisão de marcadas",true)),
+ rh:()=>startCheck(()=>newSession(hc,mode,"Erros com alta confiança",true)),rf:()=>startCheck(()=>newSession(fav,mode,"Favoritas",true)),
+ nb:()=>{view="nb";render()},bank:()=>{view="bank";render()},
+ reset:()=>ask("Apagar todo o progresso, histórico, favoritas e caderno de erros deste navegador? Não dá para desfazer.",()=>{S=blank();save();render()})};
+ app.querySelectorAll("[data-a]").forEach(b=>b.onclick=A[b.dataset.a])}
+function startCheck(fn){if(S.sess&&!S.sess.done&&Object.keys(S.sess.ans).length)ask("Há uma sessão em andamento. Iniciar outra descarta a atual (respostas confirmadas ficam no histórico).",fn);else fn()}
+function ask(msg,yes){const m=document.getElementById("modal");m.innerHTML=`<div class="box"><p>${esc(msg)}</p><div class="row" style="justify-content:flex-end"><button class="btn" id="mN">Cancelar</button><button class="btn p" id="mY">Confirmar</button></div></div>`;m.hidden=false;const close=()=>{m.hidden=true;m.innerHTML=""};m.querySelector("#mN").onclick=close;m.querySelector("#mY").onclick=()=>{close();yes()};m.querySelector("#mY").focus()}
+function lesson(q,ord,chosen,showVerdict){
+ const ci=ord.indexOf(q.c);const ch=chosen==null?-1:ord.indexOf(chosen);
+ return `${showVerdict?`<div class="verdict ${chosen===q.c?"ok":"bad"}" role="status">${chosen==null?"Em branco.":chosen===q.c?"✓ Correta.":"✗ Incorreta. Você marcou "+L[ch]+"."} Resposta: ${L[ci]}.</div>`:""}
+ <div class="lesson"><h4>Resposta e justificativa</h4><p><b>${L[ci]}.</b> ${esc(q.res)}</p>
+ <h4>Fundamento</h4><p>${esc(q.conc)}</p>
+ <h4>Raciocínio passo a passo</h4><p>${esc(q.rac)}</p>
+ <h4>Análise das alternativas</h4>${ord.map((oi,p)=>`<div class="ana ${oi===q.c?"c":""}"><b>${L[p]}</b> — ${esc(q.o[oi][1])}</div>`).join("")}
+ <h4>Pista decisiva</h4><p>${esc(q.pista)}</p>
+ <h4>O que mudaria a resposta</h4><p>${esc(q.muda)}</p>
+ <h4>Comparação-chave</h4><p>${esc(q.cmp)}</p>
+ <h4>Armadilha</h4><p>${esc(q.arm)}</p>
+ <h4>Regra de ouro</h4><p><b>${esc(q.regra)}</b></p>
+ <h4>Aplicação</h4><p>${esc(q.apl)}</p>
+ <h4>Como a banca cobra</h4><p>${esc(q.bc)}</p>
+ <p class="sm mute">Fonte: ${esc(q.f)}</p></div>`}
+function Quest(){
+ const s=S.sess;if(!s){view="home";return render()}
+ const id=s.qids[s.cur],q=byId[id],ord=s.order[id],u=UNITS[q.a-1];
+ const chosen=s.ans[id];const locked=s.done||(s.mode==="estudo"&&s.confirmed[id]);
+ const pend=s.qids.filter(x=>s.ans[x]==null).length;
+ const revealed=locked;
+ app.innerHTML=`<div class="row" style="justify-content:space-between"><button class="btn" data-a="home">‹ Início</button><span class="sm mute">${esc(s.label)} · ${s.mode==="prova"?"Modo prova":"Modo estudo"}</span></div>
+ <div class="card"><div class="qhead"><b>Questão ${s.cur+1} de ${s.qids.length}</b><span class="row"><span class="tag">${esc(EST[q.est])}</span></span></div>
+ <p class="sm mute" style="margin:6px 0 0">Unidade ${q.a} · ${esc(u.t)} · ${esc(q.sub)}</p>
+ <div class="stem">${esc(q.q)}</div>
+ ${locked?"":`<div class="conf" role="group" aria-label="Confiança (opcional)"><span class="sm mute">Confiança (opcional):</span>${["baixa","média","alta"].map(c=>`<button aria-pressed="${s.conf[id]===c}" data-c="${c}">${c}</button>`).join("")}</div>`}
+ <div role="group" aria-label="Alternativas">${ord.map((oi,p)=>{let cls="",st="";if(revealed){if(oi===q.c){cls="ok";st="Correta"}else if(oi===chosen){cls="bad";st="Sua resposta"}}return `<button class="opt ${cls}" data-o="${oi}" aria-pressed="${chosen===oi}" ${locked?"disabled":""}><span class="L">${L[p]}</span><span>${esc(q.o[oi][0])}${st?`<span class="st">${st}</span>`:""}</span></button>`}).join("")}</div>
+ <div class="row" style="margin-top:8px">
+ ${s.mode==="estudo"&&!locked?`<button class="btn p" data-a="confirm" ${chosen==null?"disabled":""}>Confirmar resposta</button>`:""}
+ ${s.mode==="prova"&&!s.done&&chosen!=null?`<button class="btn" data-a="clear">Deixar em branco</button>`:""}
+ <button class="btn" data-a="mark" aria-pressed="${!!S.mark[id]}">${S.mark[id]?"★ Marcada para revisitar":"☆ Marcar para revisitar"}</button>
+ <button class="btn" data-a="fav" aria-pressed="${!!S.fav[id]}">${S.fav[id]?"♥ Favorita":"♡ Favoritar"}</button></div>
+ ${revealed?lesson(q,ord,chosen,true):""}
+ </div>
+ <details class="card"><summary>Mapa de questões · ${pend} pendente(s)</summary><div class="grid">${s.qids.map((x,i)=>{let c="";if(s.ans[x]!=null){if(s.done||(s.mode==="estudo"&&s.confirmed[x]))c=s.ans[x]===byId[x].c?"k":"x";else c="a"}return `<button class="${c} ${i===s.cur?"cur":""} ${S.mark[x]?"m":""}" data-g="${i}" aria-label="Questão ${i+1}">${i+1}</button>`}).join("")}</div>
+ <p class="sm mute">Azul: respondida · ${s.mode==="prova"&&!s.done?"cores de acerto aparecem só ao finalizar":"verde: certa · vermelho: errada"} · ponto: marcada.</p></details>
+ <div class="nav"><button class="btn" data-a="prev" ${s.cur?"":"disabled"}>‹ Anterior</button>
+ ${s.done?`<button class="btn s" data-a="rep">Relatório</button>`:`<button class="btn s" data-a="finish">Finalizar</button>`}
+ <button class="btn p" data-a="next" ${s.cur<s.qids.length-1?"":"disabled"}>Próxima ›</button></div>`;
+ app.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{s.ans[id]=+b.dataset.o;save();Quest()});
+ app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{s.conf[id]=s.conf[id]===b.dataset.c?undefined:b.dataset.c;save();Quest()});
+ app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{s.cur=+b.dataset.g;save();render()});
+ const A={home:()=>{view="home";render()},prev:()=>{s.cur--;save();render()},next:()=>{s.cur++;save();render()},
+ confirm:()=>{s.confirmed[id]=true;record(id,chosen,"estudo");save();Quest()},
+ clear:()=>{delete s.ans[id];save();Quest()},
+ mark:()=>{S.mark[id]=!S.mark[id];save();Quest()},fav:()=>{S.fav[id]=!S.fav[id];save();Quest()},
+ rep:()=>{view="rep";render()},
+ finish:()=>{const msg=s.mode==="prova"?(pend?`Ainda há ${pend} questão(ões) em branco. Finalizar a prova mesmo assim? Depois de finalizar, a pontuação não muda.`:"Finalizar a prova e ver a correção?"):(s.qids.filter(x=>!s.confirmed[x]).length?"Finalizar o simulado? Questões não confirmadas contarão como em branco.":"Finalizar e ver o relatório?");
+  ask(msg,()=>{s.qids.forEach(x=>{if(s.ans[x]!=null&&!s.confirmed[x]){if(s.mode==="prova"){s.confirmed[x]=true;record(x,s.ans[x],"prova")}else delete s.ans[x]}});s.done=true;const r=summ(s);S.results.push({t:new Date().toLocaleString("pt-BR"),label:s.label,mode:s.mode,n:r.n,ok:r.ok});save();view="rep";render()})}};
+ app.querySelectorAll("[data-a]").forEach(b=>b.onclick=A[b.dataset.a])}
+function summ(s){let ok=0,bad=0,blank=0;s.qids.forEach(x=>{const a=s.ans[x];if(a==null)blank++;else if(a===byId[x].c)ok++;else bad++});return{n:s.qids.length,ok,bad,blank}}
+function pct(a,b){return b?Math.round(100*a/b)+"%":"—"}
+function Report(){
+ const s=S.sess;if(!s||!s.done){view="home";return render()}
+ const r=summ(s);const g=(key)=>{const m={};s.qids.forEach(x=>{const q=byId[x];const k=key(q,x);m[k]=m[k]||{n:0,ok:0,bad:0,blank:0};m[k].n++;const a=s.ans[x];if(a==null)m[k].blank++;else if(a===q.c)m[k].ok++;else m[k].bad++});return m};
+ const byU=g(q=>q.a),byE=g(q=>EST[q.est]),byC=g((q,x)=>s.conf[x]||"não registrada");
+ const subs=g(q=>q.sub);const gaps=Object.entries(subs).filter(([k,v])=>v.bad+v.blank).sort((a,b)=>(b[1].bad+b[1].blank)-(a[1].bad+a[1].blank));
+ const strong=Object.entries(byU).filter(([k,v])=>v.n>=2&&v.ok/v.n>=.8).map(([k])=>UNITS[k-1].t);
+ const tbl=(m,lab)=>`<table class="stack"><thead><tr><th>${lab}</th><th>Acertos</th><th>Erros</th><th>Brancas</th><th>%</th></tr></thead><tbody>${Object.entries(m).map(([k,v])=>`<tr><td>${esc(lab==="Unidade"?k+". "+UNITS[k-1].t:k)}</td><td class="n">${v.ok}/${v.n}</td><td class="n">${v.bad}</td><td class="n">${v.blank}</td><td class="n">${pct(v.ok,v.n)}</td></tr>`).join("")}</tbody></table>`;
+ const plan=Object.entries(byU).filter(([k,v])=>v.bad+v.blank).sort((a,b)=>(b[1].bad+b[1].blank)-(a[1].bad+a[1].blank)).map(([k,v])=>{const ss=[...new Set(s.qids.filter(x=>byId[x].a==k&&s.ans[x]!==byId[x].c).map(x=>byId[x].sub))];return `<li><b>${esc(UNITS[k-1].t)}</b> — ${v.bad+v.blank} questão(ões) a rever. Releia o guia (${UNITS[k-1].cap}) com foco em: ${esc(ss.join("; "))}.</li>`}).join("");
+ app.innerHTML=`<div class="row" style="justify-content:space-between"><button class="btn" data-a="home">‹ Início</button><button class="btn" data-a="back">Rever questões</button></div>
+ <div class="card"><h2>Resultado</h2><p class="mute sm">${esc(s.label)} · ${s.mode==="prova"?"Modo prova":"Modo estudo"}</p>
+ <div class="gauge" style="color:var(--ink)"><div><b>${pct(r.ok,r.n)}</b>acertos (${r.ok} de ${r.n})</div><div><b>${r.bad}</b>erradas</div><div><b>${r.blank}</b>em branco</div><div><b>${pct(r.ok,r.ok+r.bad)}</b>acertos entre respondidas (${r.ok}/${r.ok+r.bad})</div></div></div>
+ <div class="card"><h3>Por unidade</h3>${tbl(byU,"Unidade")}</div>
+ <div class="card"><h3>Por estilo de banca</h3>${tbl(byE,"Estilo")}<h3 style="margin-top:14px">Por confiança declarada</h3>${tbl(byC,"Confiança")}
+ <p class="sm mute">Erros com confiança alta indicam conceito errado fixado — são a prioridade da revisão.</p></div>
+ <div class="card"><h3>Forças e lacunas</h3><p><b>Forças:</b> ${strong.length?esc(strong.join("; ")):"ainda sem unidade com ≥ 80% (mínimo de 2 questões)."}</p>
+ <p><b>Subtemas a reforçar:</b> ${gaps.length?esc(gaps.slice(0,10).map(([k,v])=>k+" ("+(v.bad+v.blank)+")").join("; ")):"nenhum — parabéns!"}</p>
+ ${plan?`<h3>Plano de revisão</h3><ol>${plan}</ol>`:""}</div>
+ <div class="card"><h3>Exportar</h3><p class="sm">Gera um CSV com cada questão, sua resposta, o gabarito e a unidade. Nada é enviado a servidores.</p><div class="row"><button class="btn s" data-a="csv">Mostrar CSV para copiar</button><button class="btn" data-a="dl">Baixar CSV</button></div><div id="csvBox"></div></div>
+ <div class="card"><h3>Correção completa</h3>${s.qids.map((x,i)=>{const q=byId[x],o=s.order[x],a=s.ans[x];return `<details ${openRep===x?"open":""}><summary>${i+1}. ${a==null?"⬜ Em branco":a===q.c?"✓ Correta":"✗ Errada"} · ${esc(q.sub)}</summary><p class="stem">${esc(q.q)}</p>${o.map((oi,p)=>`<div class="ana ${oi===q.c?"c":""}"><b>${L[p]}</b> ${esc(q.o[oi][0])}${oi===a?" <span class='tag y'>sua resposta</span>":""}</div>`).join("")}${lesson(q,o,a,false)}</details>`}).join("")}</div>`;
+ const csv=()=>"n;id;unidade;subtema;estilo;sua_resposta;gabarito;resultado;confianca\n"+s.qids.map((x,i)=>{const q=byId[x],o=s.order[x],a=s.ans[x];return [i+1,x,q.a,q.sub,EST[q.est],a==null?"":L[o.indexOf(a)],L[o.indexOf(q.c)],a==null?"branco":a===q.c?"certa":"errada",s.conf[x]||""].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";")}).join("\n");
+ const A={home:()=>{view="home";render()},back:()=>{s.cur=0;view="q";render()},
+ csv:()=>{const b=app.querySelector("#csvBox");b.innerHTML=`<textarea readonly aria-label="CSV">${esc(csv())}</textarea><button class="btn" id="cp">Copiar</button>`;b.querySelector("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(csv());b.querySelector("#cp").textContent="Copiado"}catch(e){b.querySelector("textarea").select()}}},
+ dl:()=>{try{const u=URL.createObjectURL(new Blob(["﻿"+csv()],{type:"text/csv"}));const a=document.createElement("a");a.href=u;a.download="resultado-simulado-HAS.csv";document.body.appendChild(a);a.click();a.remove()}catch(e){}A.csv()}};
+ app.querySelectorAll("[data-a]").forEach(b=>b.onclick=A[b.dataset.a])}
+function Notebook(){
+ const ids=Object.keys(S.nb);
+ app.innerHTML=`<button class="btn" data-a="home">‹ Início</button><div class="card"><h2>Caderno de erros</h2><p class="sm mute">Registra a primeira tentativa de cada questão errada. Revisões são guardadas à parte e não apagam o primeiro erro.</p>
+ ${ids.length?ids.map(id=>{const q=byId[id],f=S.first[id],h=S.hist.filter(x=>x.id===id&&x.rev);return `<details><summary>${esc(id)} · ${esc(q.sub)} · <span class="tag ${S.nb[id]==="pendente"?"r":S.nb[id]==="dominada"?"":"y"}">${S.nb[id]}</span></summary>
+ <p class="stem">${esc(q.q)}</p>${q.o.map((o,p)=>`<div class="ana ${p===q.c?"c":""}"><b>${L[p]}</b> ${esc(o[0])}</div>`).join("")}<p><b>Primeira resposta:</b> ${esc(q.o[f.opt][0])} <span class="mute sm">(${esc(f.t)}${f.conf?", confiança "+f.conf:""})</span></p><p><b>Correta:</b> ${esc(q.o[q.c][0])}</p>
+ <p class="sm"><b>Revisões:</b> ${h.length?h.map(x=>(x.ok?"✓ ":"✗ ")+esc(x.t)).join(" · "):"nenhuma ainda"}</p>
+ ${lesson(q,[0,1,2,3],null,false)}<div class="row"><button class="btn" data-s="${id}" data-v="revisada">Marcar revisada</button><button class="btn" data-s="${id}" data-v="dominada">Marcar dominada</button><button class="btn" data-s="${id}" data-v="pendente">Voltar a pendente</button></div></details>`}).join(""):"<p>Nenhum erro registrado ainda.</p>"}</div>`;
+ app.querySelector("[data-a=home]").onclick=()=>{view="home";render()};
+ app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{S.nb[b.dataset.s]=b.dataset.v;save();Notebook()})}
+function auditCard(){
+ const ABS=/\b(sempre|nunca|somente|apenas|obrigatoriamente|obrigat[óo]ri[oa]s?|qualquer|tod[oa]s?|jamais|exclusivamente|só)\b/i;
+ let lg=0,ab=0,rk=[0,0,0,0];QB.forEach(q=>{const Lz=q.o.map(o=>o[0].length);const mx=Math.max(...Lz);const t=Lz.filter(x=>x===mx).length;if(Lz[q.c]===mx)lg+=1/t;const s=[...Lz].sort((a,b)=>b-a);rk[s.indexOf(Lz[q.c])]++;const na=q.o.map((o,i)=>ABS.test(o[0])?-1:i).filter(i=>i>=0);ab+=(na.length===0||na.length===4)?.25:(na.includes(q.c)?1/na.length:0)});
+ const n=QB.length,P=x=>Math.round(100*x/n)+"%";
+ return `<h3 style="margin-top:14px">Auditoria anti-chute (calculada agora)</h3><table class="stack"><tbody><tr><td>Acerto chutando sempre a alternativa mais longa</td><td class="n">${P(lg)}</td></tr><tr><td>Acerto chutando a única sem “sempre/nunca/só…”</td><td class="n">${P(ab)}</td></tr><tr><td>Correta é a mais longa / 2ª / 3ª / mais curta</td><td class="n">${rk.map(P).join(" · ")}</td></tr><tr><td>Questões de recordação direta</td><td class="n">${P(QB.filter(q=>q.cog==="R").length)}</td></tr><tr><td>Questões com 2 ou mais passos de raciocínio</td><td class="n">${P(QB.filter(q=>q.passos>=2).length)}</td></tr></tbody></table><p class="sm mute">Chute puro dá 25%. Valores próximos disso mostram que a forma das alternativas não entrega a resposta.</p>`}
+function Banca(){
+ const tem=[["Síndromes hipertensivas da gestação",16],["Comorbidades e lesão de órgão-alvo",9],["HAS secundária (incl. coarctação)",5],["Idoso, ortostatismo, desprescrição",3],["Diagnóstico, MAPA/MRPA, fenótipos",2],["HAS na criança",2],["Efeito adverso de fármaco (isolado)",1]];
+ const cnt=k=>QB.filter(q=>q.est===k).length;
+ app.innerHTML=`<button class="btn" data-a="home">‹ Início</button>
+ <div class="card"><h2>Onde a HAS apareceu</h2><p class="sm mute">38 questões localizadas pelo guia em ENAMED 2025, Santa Casa BH (2024–26), PSU-MG (2021–26) e IPSEMG (2024–26).</p>
+ ${tem.map(([t,n])=>`<div style="margin:8px 0"><div class="row" style="justify-content:space-between"><span>${t}</span><b>${n}</b></div><div class="bar"><i style="width:${100*n/16}%"></i></div></div>`).join("")}</div>
+ <div class="card"><h2>ENAMED × Santa Casa BH</h2><table class="stack"><thead><tr><th></th><th>ENAMED</th><th>Santa Casa BH</th></tr></thead><tbody>
+ <tr><td>Formato</td><td>Caso clínico longo; pergunta a conduta</td><td>Afirmativas “é CORRETO/INCORRETO”; o erro mora numa palavra (“somente”, “sempre”)</td></tr>
+ <tr><td>Onde entra a HAS</td><td>Idoso (não tratar/desprescrever), gestante em IECA, IC FEr, AVC</td><td>Pré-eclâmpsia em todos os anos; pediatria (≥ p95, coarctação, GNPE); IC e DRC</td></tr>
+ <tr><td>O que decide</td><td>Dano do tratamento, fármaco proibido, valor-limite usado como distrator (ex.: 185/110 no AVC)</td><td>Definição atual de PE, critérios de gravidade, conduta por IG; K e creatinina com IECA/BRA/ARM</td></tr>
+ <tr><td>Não apareceu no recorte</td><td>Questão isolada de crise ou de HAS secundária</td><td>HAS isolada do adulto na clínica; crise hipertensiva</td></tr></tbody></table></div>
+ <div class="card"><h2>Leitura do enunciado em 5 passos</h2><ol><li>A PA está realmente alta? Como e quantas vezes foi medida?</li><li>Há lesão aguda de órgão-alvo?</li><li>Quem é o paciente: idoso frágil, gestante, DM, DRC, IC, criança?</li><li>Há pista de causa secundária?</li><li>Que fármaco ajuda este paciente — e qual faz mal?</li></ol></div>
+ <div class="card"><h2>Como este simulado foi calibrado</h2><p>As 100 questões são originais (não copiam provas) e foram reescritas na versão 2 para nível de residência: vinhetas com dados que distraem, modificadores que mudam a conduta padrão (comorbidade, gestação, idade, função renal) e alternativas do mesmo tamanho e formato. A distribuição dá mais peso ao que mais cai: gestação (20), tratamento e escolha do fármaco (18), populações especiais e comorbidades (14), secundária e crise (12 cada).</p>
+ <p><span class="tag">Estilo ENAMED</span> ${cnt("ENAMED")} questões: vinheta clínica longa, pergunta de conduta, distrator com valor-limite ou fármaco proibido.<br><span class="tag">Estilo Santa Casa BH</span> ${cnt("SCBH")} questões: afirmativas CORRETO/INCORRETO com palavra absoluta ou definição antiga.<br><span class="tag">Conceitual</span> ${cnt("Base")} questões: mecanismos, números e definições.</p>
+ ${auditCard()}<p class="sm mute">Limite: a frequência por banca vem do levantamento do próprio guia (ENAMED tem só a edição 2025). Não foi feita pesquisa externa adicional.</p></div>`;
+ app.querySelector("[data-a=home]").onclick=()=>{view="home";render()}}
+document.addEventListener("keydown",e=>{if(view!=="q"||!S.sess||e.target.tagName==="SELECT")return;const s=S.sess;if(e.key==="ArrowRight"&&s.cur<s.qids.length-1){s.cur++;save();render()}else if(e.key==="ArrowLeft"&&s.cur>0){s.cur--;save();render()}else if(/^[a-dA-D]$/.test(e.key)){const b=app.querySelectorAll("[data-o]")[L.indexOf(e.key.toUpperCase())];if(b&&!b.disabled)b.click()}});
+load();if(S.v!==BANKV){S=blank();save()}
+if(!canSave){}
+if(S.sess&&!S.sess.qids.every(x=>byId[x]))S.sess=null;
+render();
+}
+</script>
+</body>
+</html>
